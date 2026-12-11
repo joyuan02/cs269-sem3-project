@@ -1,0 +1,86 @@
+{
+  "scope": "post-hoc additive delay on the Step 8 trace; fixed outcomes, routes and non-request timings",
+  "observed": {
+    "solve_seconds": {
+      "initial": 26.988558599492535,
+      "updated": 15.586648500000592
+    },
+    "update_seconds": 27.5487755999784,
+    "solve_savings_seconds": 11.401910099491943,
+    "update_minus_keep_seconds": 16.146865500486456,
+    "mean_fallback_wait_seconds": 3.5310000000026776
+  },
+  "scenarios": {
+    "fallback_only": {
+      "downstream_calls_delayed": 4,
+      "update_calls_delayed": 0,
+      "extra_seconds_per_call_at_break_even": 4.036716375121614,
+      "mean_fallback_wait_at_break_even_seconds": 7.5677163751242915,
+      "slowest_fallback_wait_at_break_even_seconds": 7.833716375142103,
+      "synthesis_wait_at_break_even_seconds": 12.125,
+      "minimum_request_timeout_headroom_seconds": 67.875,
+      "minimum_affected_task_budget_headroom_seconds": 171.31577482490684
+    },
+    "all_model_calls": {
+      "downstream_calls_delayed": 4,
+      "update_calls_delayed": 1,
+      "extra_seconds_per_call_at_break_even": 5.382288500162152,
+      "mean_fallback_wait_at_break_even_seconds": 8.913288500164828,
+      "slowest_fallback_wait_at_break_even_seconds": 9.17928850018264,
+      "synthesis_wait_at_break_even_seconds": 17.50728850016215,
+      "minimum_request_timeout_headroom_seconds": 62.49271149983785,
+      "minimum_affected_task_budget_headroom_seconds": 169.9702026998663
+    }
+  },
+  "receipts": {
+    "fallback": [
+      {
+        "observed_wait_seconds": 3.797000000020489,
+        "timeout_seconds": 80.0,
+        "case": "task_01",
+        "source": "runs/version-trial-20261118/initial/fallback/task_01__mapped_builder/attempt-1.result.json",
+        "observed_episode_seconds": 4.647508799971547,
+        "task_budget_seconds": 180.0
+      },
+      {
+        "observed_wait_seconds": 3.2179999999934807,
+        "timeout_seconds": 80.0,
+        "case": "task_02",
+        "source": "runs/version-trial-20261118/initial/fallback/task_02__mapped_builder/attempt-1.result.json",
+        "observed_episode_seconds": 4.0897827000007965,
+        "task_budget_seconds": 180.0
+      },
+      {
+        "observed_wait_seconds": 3.625,
+        "timeout_seconds": 80.0,
+        "case": "task_07",
+        "source": "runs/version-trial-20261118/initial/fallback/task_07__mapped_builder/attempt-1.result.json",
+        "observed_episode_seconds": 4.4809550999780186,
+        "task_budget_seconds": 180.0
+      },
+      {
+        "observed_wait_seconds": 3.4839999999967404,
+        "timeout_seconds": 80.0,
+        "case": "task_14",
+        "source": "runs/version-trial-20261118/initial/fallback/task_14__mapped_builder/attempt-1.result.json",
+        "observed_episode_seconds": 4.320221900008619,
+        "task_budget_seconds": 180.0
+      }
+    ],
+    "synthesis": {
+      "observed_wait_seconds": 12.125,
+      "timeout_seconds": 80.0,
+      "source": "runs/update-dev-20261118/summary.json"
+    }
+  },
+  "source_sha256": {
+    "runs/version-trial-20261118/config.json": "23ae576d349247c39873f51fca6f0a6375619d1c1a2553e5ea9c4f3c4111c9a6",
+    "runs/version-trial-20261118/summary.json": "3f71c5c2409e427676c33d0dc5d0733f364599a0b2c7ba60a01027215c80fe25",
+    "runs/version-trial-20261118/audit.json": "8eb3b0b57f47e2b305f7a90b5bd42056bbbc2c5bbe7585777253347c5a904adf",
+    "runs/update-dev-20261118/summary.json": "5c49fd3a0a6aa873a5f082a61b88c8fc6cf04e5ade77a43d960ab36ffb9c2e50",
+    "runs/version-trial-20261118/initial/fallback/task_01__mapped_builder/attempt-1.result.json": "e984d951618be5cf7d06f513f29bdffa2a18f86fd69a9c7c56d2096778fc273b",
+    "runs/version-trial-20261118/initial/fallback/task_02__mapped_builder/attempt-1.result.json": "5711de3910c5985490f7e4215a5982ad158b5568f81e2d94b44cf3a8709c2ed0",
+    "runs/version-trial-20261118/initial/fallback/task_07__mapped_builder/attempt-1.result.json": "1ae1cf4f38c5d5c0a005da2596a2cef073da470856f9c858f5fc01d6632bb8b7",
+    "runs/version-trial-20261118/initial/fallback/task_14__mapped_builder/attempt-1.result.json": "73cdce6ff6da5d4de429958686c240fb7f493cbce20e5b3536d50f3b2041e2ec"
+  }
+}

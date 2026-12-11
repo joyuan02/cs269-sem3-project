@@ -1,0 +1,128 @@
+{
+  "request": {
+    "report_kind": "inventory_at_cutoff",
+    "parameters": {
+      "cutoff": "2031-02-22T13:13:44"
+    },
+    "rules": {
+      "metric": "available",
+      "missing_snapshot": 0,
+      "latest_order": [
+        "observed_at",
+        "sequence"
+      ],
+      "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+    },
+    "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+  },
+  "documentation": "tracked_pairs(sku,warehouse) lists every pair to report; keys are TEXT and leading\nzeros are significant. stock_events(event_id,sku,warehouse,event_at,sequence,delta_units)\nstores changes, not complete snapshots. Each pair starts at zero before its first\nevent. Its stock at cutoff is the sum of delta_units for events with event_at <= cutoff;\nall events at an included timestamp count. sequence orders events sharing a timestamp.\nreservations(reservation_id,sku,warehouse,quantity,created_at,released_at) stores reserved\nunits; released_at can be NULL. All amounts are integer units. Timestamps use ISO-8601\nin the same timezone.",
+  "schema": [
+    {
+      "name": "reservations",
+      "ddl": "CREATE TABLE reservations(reservation_id TEXT PRIMARY KEY,sku TEXT NOT NULL,\n              warehouse TEXT NOT NULL,quantity INTEGER NOT NULL,created_at TEXT NOT NULL,\n              released_at TEXT)",
+      "columns": [
+        {
+          "name": "reservation_id",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "sku",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "warehouse",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "quantity",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "created_at",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "released_at",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "stock_events",
+      "ddl": "CREATE TABLE stock_events(event_id TEXT PRIMARY KEY,sku TEXT NOT NULL,\n            warehouse TEXT NOT NULL,event_at TEXT NOT NULL,sequence INTEGER NOT NULL,\n            delta_units INTEGER NOT NULL)",
+      "columns": [
+        {
+          "name": "event_id",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "sku",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "warehouse",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "event_at",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "sequence",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "delta_units",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "tracked_pairs",
+      "ddl": "CREATE TABLE tracked_pairs(sku TEXT NOT NULL,warehouse TEXT NOT NULL,\n              PRIMARY KEY(sku,warehouse))",
+      "columns": [
+        {
+          "name": "sku",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "warehouse",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 2
+        }
+      ]
+    }
+  ],
+  "output_columns": [
+    "sku",
+    "warehouse",
+    "quantity"
+  ]
+}

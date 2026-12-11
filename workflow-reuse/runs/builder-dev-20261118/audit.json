@@ -1,0 +1,20 @@
+{
+  "initial_request_matches_preview_and_verified_history": true,
+  "source_snapshot_hashes_matched": true,
+  "frozen_candidate_hash_matched": true,
+  "api_calls": 0,
+  "matched_rule_checks": [
+    {
+      "family": "revenue",
+      "matched_snapshot_sha256": "2a01d76c9f7dbc51d7fbcc448c1c2d4024fdd2555f5ab89f720e8e42b706e782",
+      "old_rule_sql_rejected_under_new_rule": true,
+      "new_rule_frozen_program_reproduced": true
+    },
+    {
+      "family": "inventory",
+      "matched_snapshot_sha256": "55f8d29f95ab11bb7557076c0127aee2e478d618f09519ab5834fbcc1d69f46d",
+      "old_rule_sql_rejected_under_new_rule": true,
+      "new_rule_frozen_program_reproduced": true
+    }
+  ]
+}

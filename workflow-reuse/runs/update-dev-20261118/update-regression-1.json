@@ -1,0 +1,867 @@
+{
+  "revenue_dev_seed": {
+    "task": "revenue_dev_seed",
+    "stage": "dev",
+    "snapshot_sha256": "6ddbc09ffbccb6517d015e4c399f29c194b2b462a0b991c14146665ccd7a2e13",
+    "cache_hit": true,
+    "builder": {
+      "kind": "ok",
+      "sql": "WITH refund_totals AS (SELECT order_id, SUM(cents) AS refunded_cents FROM refunds WHERE state = 'succeeded' GROUP BY order_id), customer_totals AS (SELECT o.customer_id, SUM(o.gross_cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM orders AS o LEFT JOIN refund_totals AS r ON r.order_id = o.order_id WHERE o.state = 'paid' AND o.ordered_at >= :start AND o.ordered_at < :end GROUP BY o.customer_id) SELECT c.customer_id AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM customers AS c LEFT JOIN customer_totals AS t ON t.customer_id = c.customer_id ORDER BY c.customer_id ASC",
+      "parameters": {
+        "start": "2026-10-01T00:00:00",
+        "end": "2026-11-01T00:00:00"
+      },
+      "candidate_elapsed_seconds": 0.002453231005347334,
+      "elapsed_seconds": 0.4295074000256136
+    },
+    "status": "verified",
+    "report": {
+      "columns": [
+        "customer_id",
+        "net_cents"
+      ],
+      "rows": [
+        [
+          "C001",
+          2825
+        ],
+        [
+          "C010",
+          870
+        ],
+        [
+          "C100",
+          650
+        ],
+        [
+          "C200",
+          0
+        ]
+      ]
+    },
+    "measurement": {
+      "witness_found": true,
+      "time_to_witness_seconds": 0.902030700002797,
+      "elapsed_seconds": 0.9022243000217713,
+      "budget_seconds": 45.0,
+      "capped_solve_seconds": 0.902030700002797,
+      "primitive_counts": {
+        "inspect": 1,
+        "execute": 1,
+        "verify": 1
+      },
+      "sqlite_statements": 5,
+      "connections_opened": 2,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 3.300025127828121e-06,
+          "elapsed_seconds": 0.0010780000011436641
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.43075639999005944,
+          "elapsed_seconds": 0.4712602000217885,
+          "worker": {
+            "sql_elapsed_seconds": 0.0007038770127110183,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.47114549996331334,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.9020199999795295,
+          "elapsed_seconds": 1.1200027074664831e-05
+        }
+      ]
+    }
+  },
+  "inventory_dev_seed": {
+    "task": "inventory_dev_seed",
+    "stage": "dev",
+    "snapshot_sha256": "86c675fcc0bc0b158d84e3c3dea58e65f61e2af9d42277be7d8bf174525f57a0",
+    "cache_hit": true,
+    "builder": {
+      "kind": "ok",
+      "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2026-10-31T12:00:00"
+      },
+      "candidate_elapsed_seconds": 0.0034324709995416924,
+      "elapsed_seconds": 0.41556549997767434
+    },
+    "status": "verified",
+    "report": {
+      "columns": [
+        "sku",
+        "warehouse",
+        "quantity"
+      ],
+      "rows": [
+        [
+          "001",
+          "north",
+          11
+        ],
+        [
+          "001",
+          "south",
+          7
+        ],
+        [
+          "010",
+          "north",
+          5
+        ],
+        [
+          "042",
+          "north",
+          0
+        ],
+        [
+          "099",
+          "south",
+          0
+        ]
+      ]
+    },
+    "measurement": {
+      "witness_found": true,
+      "time_to_witness_seconds": 0.8542502000345849,
+      "elapsed_seconds": 0.8544402000261471,
+      "budget_seconds": 45.0,
+      "capped_solve_seconds": 0.8542502000345849,
+      "primitive_counts": {
+        "inspect": 1,
+        "execute": 1,
+        "verify": 1
+      },
+      "sqlite_statements": 5,
+      "connections_opened": 2,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.400018274784088e-06,
+          "elapsed_seconds": 0.0006678999634459615
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.41638310003327206,
+          "elapsed_seconds": 0.4378519000019878,
+          "worker": {
+            "sql_elapsed_seconds": 0.0003420790017116815,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4377385000116192,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.8542382000014186,
+          "elapsed_seconds": 1.2500036973506212e-05
+        }
+      ]
+    }
+  },
+  "revenue_dev_fresh": {
+    "task": "revenue_dev_fresh",
+    "stage": "dev",
+    "snapshot_sha256": "2b1facc50d826e4dab089ec596311a775f65b4137630c4d7cc93dae2ba12b8b3",
+    "cache_hit": true,
+    "builder": {
+      "kind": "ok",
+      "sql": "WITH refund_totals AS (SELECT order_id, SUM(cents) AS refunded_cents FROM refunds WHERE state = 'succeeded' GROUP BY order_id), customer_totals AS (SELECT o.customer_id, SUM(o.gross_cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM orders AS o LEFT JOIN refund_totals AS r ON r.order_id = o.order_id WHERE o.state = 'paid' AND o.ordered_at >= :start AND o.ordered_at < :end GROUP BY o.customer_id) SELECT c.customer_id AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM customers AS c LEFT JOIN customer_totals AS t ON t.customer_id = c.customer_id ORDER BY c.customer_id ASC",
+      "parameters": {
+        "start": "2026-10-01T00:00:00",
+        "end": "2026-11-01T00:00:00"
+      },
+      "candidate_elapsed_seconds": 0.0029672700038645416,
+      "elapsed_seconds": 0.41495589999249205
+    },
+    "status": "verified",
+    "report": {
+      "columns": [
+        "customer_id",
+        "net_cents"
+      ],
+      "rows": [
+        [
+          "C001",
+          2846
+        ],
+        [
+          "C010",
+          882
+        ],
+        [
+          "C100",
+          669
+        ],
+        [
+          "C200",
+          0
+        ]
+      ]
+    },
+    "measurement": {
+      "witness_found": true,
+      "time_to_witness_seconds": 0.8467029000166804,
+      "elapsed_seconds": 0.8469104000250809,
+      "budget_seconds": 45.0,
+      "capped_solve_seconds": 0.8467029000166804,
+      "primitive_counts": {
+        "inspect": 1,
+        "execute": 1,
+        "verify": 1
+      },
+      "sqlite_statements": 5,
+      "connections_opened": 2,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.100015990436077e-06,
+          "elapsed_seconds": 0.0006491999956779182
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.4157860000268556,
+          "elapsed_seconds": 0.4309034000034444,
+          "worker": {
+            "sql_elapsed_seconds": 0.0006232469895621762,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.43078789999708533,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.8466927999979816,
+          "elapsed_seconds": 1.0600022505968809e-05
+        }
+      ]
+    }
+  },
+  "inventory_dev_fresh": {
+    "task": "inventory_dev_fresh",
+    "stage": "dev",
+    "snapshot_sha256": "752931c3b5f194b2cd18a516f9b5c1a332b5baead567b0576cb3bf1c3917e8a1",
+    "cache_hit": true,
+    "builder": {
+      "kind": "ok",
+      "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2026-10-31T12:00:00"
+      },
+      "candidate_elapsed_seconds": 0.0026545290020294487,
+      "elapsed_seconds": 0.38790590001735836
+    },
+    "status": "verified",
+    "report": {
+      "columns": [
+        "sku",
+        "warehouse",
+        "quantity"
+      ],
+      "rows": [
+        [
+          "001",
+          "north",
+          13
+        ],
+        [
+          "001",
+          "south",
+          8
+        ],
+        [
+          "010",
+          "north",
+          8
+        ],
+        [
+          "042",
+          "north",
+          0
+        ],
+        [
+          "099",
+          "south",
+          0
+        ]
+      ]
+    },
+    "measurement": {
+      "witness_found": true,
+      "time_to_witness_seconds": 0.8276096000336111,
+      "elapsed_seconds": 0.8277860000380315,
+      "budget_seconds": 45.0,
+      "capped_solve_seconds": 0.8276096000336111,
+      "primitive_counts": {
+        "inspect": 1,
+        "execute": 1,
+        "verify": 1
+      },
+      "sqlite_statements": 5,
+      "connections_opened": 2,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.800021320581436e-06,
+          "elapsed_seconds": 0.0006278000073507428
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.38866280001820996,
+          "elapsed_seconds": 0.43893130001379177,
+          "worker": {
+            "sql_elapsed_seconds": 0.000467776000732556,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4388219999964349,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.8275977000012062,
+          "elapsed_seconds": 1.2400036212056875e-05
+        }
+      ]
+    }
+  },
+  "revenue_new_schema": {
+    "task": "revenue_new_schema",
+    "stage": "diagnostic",
+    "snapshot_sha256": "329676eb93bb961f9cb398d3107cfb4d709cfe9b2ddd292147aeae4e6fdfe018",
+    "cache_hit": true,
+    "builder": {
+      "kind": "ok",
+      "sql": "WITH refund_totals AS (SELECT order_key, SUM(cents) AS refunded_cents FROM reimbursements WHERE refund_state = 'succeeded' GROUP BY order_key), customer_totals AS (SELECT o.account_key, SUM(g.cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM sales AS o JOIN sale_totals AS g ON g.order_key = o.order_key LEFT JOIN refund_totals AS r ON r.order_key = o.order_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.account_key) SELECT c.account_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM accounts AS c LEFT JOIN customer_totals AS t ON t.account_key = c.account_key ORDER BY c.account_key ASC",
+      "parameters": {
+        "start": "2026-10-01T00:00:00",
+        "end": "2026-11-01T00:00:00"
+      },
+      "candidate_elapsed_seconds": 0.0035449669958325103,
+      "elapsed_seconds": 0.4008252999628894
+    },
+    "status": "verified",
+    "report": {
+      "columns": [
+        "customer_id",
+        "net_cents"
+      ],
+      "rows": [
+        [
+          "C001",
+          2867
+        ],
+        [
+          "C010",
+          894
+        ],
+        [
+          "C100",
+          688
+        ],
+        [
+          "C200",
+          0
+        ]
+      ]
+    },
+    "measurement": {
+      "witness_found": true,
+      "time_to_witness_seconds": 0.8589811999700032,
+      "elapsed_seconds": 0.8592244999599643,
+      "budget_seconds": 45.0,
+      "capped_solve_seconds": 0.8589811999700032,
+      "primitive_counts": {
+        "inspect": 1,
+        "execute": 1,
+        "verify": 1
+      },
+      "sqlite_statements": 6,
+      "connections_opened": 2,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.2999593056738377e-06,
+          "elapsed_seconds": 0.0005921000265516341
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.4015662999590859,
+          "elapsed_seconds": 0.45739769999636337,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005122370057506487,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.45722809998551384,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.8589679999859072,
+          "elapsed_seconds": 1.379998866468668e-05
+        }
+      ]
+    }
+  },
+  "inventory_new_schema": {
+    "task": "inventory_new_schema",
+    "stage": "diagnostic",
+    "snapshot_sha256": "bc260630aa369b2bbf89d024d0b7b1b7f3fe988d4ce8fc988fcc72d9c023ae47",
+    "cache_hit": true,
+    "builder": {
+      "kind": "ok",
+      "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS s JOIN stock_levels AS l ON l.observation_key = s.observation_key WHERE s.item_code = p.item_code AND s.site_code = p.site_code AND s.recorded_at <= :cutoff ORDER BY s.recorded_at DESC, s.revision DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+      "parameters": {
+        "cutoff": "2026-10-31T12:00:00"
+      },
+      "candidate_elapsed_seconds": 0.002900538995163515,
+      "elapsed_seconds": 0.41462970001157373
+    },
+    "status": "verified",
+    "report": {
+      "columns": [
+        "sku",
+        "warehouse",
+        "quantity"
+      ],
+      "rows": [
+        [
+          "001",
+          "north",
+          15
+        ],
+        [
+          "001",
+          "south",
+          9
+        ],
+        [
+          "010",
+          "north",
+          11
+        ],
+        [
+          "042",
+          "north",
+          0
+        ],
+        [
+          "099",
+          "south",
+          0
+        ]
+      ]
+    },
+    "measurement": {
+      "witness_found": true,
+      "time_to_witness_seconds": 0.8671153000323102,
+      "elapsed_seconds": 0.8673591000260785,
+      "budget_seconds": 45.0,
+      "capped_solve_seconds": 0.8671153000323102,
+      "primitive_counts": {
+        "inspect": 1,
+        "execute": 1,
+        "verify": 1
+      },
+      "sqlite_statements": 6,
+      "connections_opened": 2,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.400018274784088e-06,
+          "elapsed_seconds": 0.0026858000201173127
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.4175074000377208,
+          "elapsed_seconds": 0.449588599964045,
+          "worker": {
+            "sql_elapsed_seconds": 0.000558202009415254,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4494249999988824,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.8670999000314623,
+          "elapsed_seconds": 1.6000005416572094e-05
+        }
+      ]
+    }
+  },
+  "revenue_new_representation": {
+    "task": "revenue_new_representation",
+    "stage": "diagnostic",
+    "snapshot_sha256": "55277c0c881c47f4e79ee362949a315a7798b647557ee6e803cb7b8ec9638286",
+    "cache_hit": true,
+    "builder": {
+      "kind": "ok",
+      "sql": "WITH refund_totals AS (SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents FROM credit_notes WHERE state = 'succeeded' GROUP BY invoice_key), customer_totals AS (SELECT o.client_key, SUM(CAST(REPLACE(o.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents FROM invoices AS o LEFT JOIN refund_totals AS r ON r.invoice_key = o.invoice_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.client_key) SELECT c.client_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM clients AS c LEFT JOIN customer_totals AS t ON t.client_key = c.client_key ORDER BY c.client_key ASC",
+      "parameters": {
+        "start": "2026-10-01T00:00:00",
+        "end": "2026-11-01T00:00:00"
+      },
+      "candidate_elapsed_seconds": 0.002869386997190304,
+      "elapsed_seconds": 0.4224402999971062
+    },
+    "status": "verified",
+    "report": {
+      "columns": [
+        "customer_id",
+        "net_cents"
+      ],
+      "rows": [
+        [
+          "C001",
+          2867
+        ],
+        [
+          "C010",
+          894
+        ],
+        [
+          "C100",
+          688
+        ],
+        [
+          "C200",
+          0
+        ]
+      ]
+    },
+    "measurement": {
+      "witness_found": true,
+      "time_to_witness_seconds": 0.8600224000401795,
+      "elapsed_seconds": 0.8602696000016294,
+      "budget_seconds": 45.0,
+      "capped_solve_seconds": 0.8600224000401795,
+      "primitive_counts": {
+        "inspect": 1,
+        "execute": 1,
+        "verify": 1
+      },
+      "sqlite_statements": 5,
+      "connections_opened": 2,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.600019797682762e-06,
+          "elapsed_seconds": 0.0009997999877668917
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.4236168999923393,
+          "elapsed_seconds": 0.4363879000302404,
+          "worker": {
+            "sql_elapsed_seconds": 0.0004954949981765822,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4361104000126943,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.8600089999963529,
+          "elapsed_seconds": 1.4000048395246267e-05
+        }
+      ]
+    }
+  },
+  "inventory_new_representation": {
+    "task": "inventory_new_representation",
+    "stage": "diagnostic",
+    "snapshot_sha256": "29bb538d1ce5bf0555932abf588374cc7371af510fadd8fd46c61508157be221",
+    "cache_hit": true,
+    "builder": {
+      "kind": "ok",
+      "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2026-10-31T12:00:00"
+      },
+      "candidate_elapsed_seconds": 0.0028846240020357072,
+      "elapsed_seconds": 0.4070964000420645
+    },
+    "status": "verified",
+    "report": {
+      "columns": [
+        "sku",
+        "warehouse",
+        "quantity"
+      ],
+      "rows": [
+        [
+          "001",
+          "north",
+          15
+        ],
+        [
+          "001",
+          "south",
+          9
+        ],
+        [
+          "010",
+          "north",
+          11
+        ],
+        [
+          "042",
+          "north",
+          0
+        ],
+        [
+          "099",
+          "south",
+          0
+        ]
+      ]
+    },
+    "measurement": {
+      "witness_found": true,
+      "time_to_witness_seconds": 0.8479326000087894,
+      "elapsed_seconds": 0.8482322000199929,
+      "budget_seconds": 45.0,
+      "capped_solve_seconds": 0.8479326000087894,
+      "primitive_counts": {
+        "inspect": 1,
+        "execute": 1,
+        "verify": 1
+      },
+      "sqlite_statements": 5,
+      "connections_opened": 2,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.600019797682762e-06,
+          "elapsed_seconds": 0.0012227999977767467
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.408491000009235,
+          "elapsed_seconds": 0.43942109995987266,
+          "worker": {
+            "sql_elapsed_seconds": 0.0003798640100285411,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4392449000151828,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.8479160999995656,
+          "elapsed_seconds": 1.71000137925148e-05
+        }
+      ]
+    }
+  },
+  "revenue_new_contract": {
+    "task": "revenue_new_contract",
+    "stage": "diagnostic",
+    "snapshot_sha256": "2a01d76c9f7dbc51d7fbcc448c1c2d4024fdd2555f5ab89f720e8e42b706e782",
+    "cache_hit": false,
+    "builder": {
+      "kind": "ok",
+      "sql": "WITH refund_totals AS (SELECT order_id, SUM(cents) AS refunded_cents FROM refunds WHERE state = 'succeeded' AND created_at < :end GROUP BY order_id), customer_totals AS (SELECT o.customer_id, SUM(o.gross_cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM orders AS o LEFT JOIN refund_totals AS r ON r.order_id = o.order_id WHERE o.state = 'paid' AND o.ordered_at >= :start AND o.ordered_at < :end GROUP BY o.customer_id) SELECT c.customer_id AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM customers AS c LEFT JOIN customer_totals AS t ON t.customer_id = c.customer_id ORDER BY c.customer_id ASC",
+      "parameters": {
+        "start": "2026-10-01T00:00:00",
+        "end": "2026-11-01T00:00:00"
+      },
+      "candidate_elapsed_seconds": 0.0031018449953990057,
+      "elapsed_seconds": 0.4010198999894783
+    },
+    "status": "verified",
+    "report": {
+      "columns": [
+        "customer_id",
+        "net_cents"
+      ],
+      "rows": [
+        [
+          "C001",
+          2946
+        ],
+        [
+          "C010",
+          894
+        ],
+        [
+          "C100",
+          688
+        ],
+        [
+          "C200",
+          0
+        ]
+      ]
+    },
+    "measurement": {
+      "witness_found": true,
+      "time_to_witness_seconds": 0.8454041000222787,
+      "elapsed_seconds": 0.8456282000406645,
+      "budget_seconds": 45.0,
+      "capped_solve_seconds": 0.8454041000222787,
+      "primitive_counts": {
+        "inspect": 1,
+        "execute": 1,
+        "verify": 1
+      },
+      "sqlite_statements": 5,
+      "connections_opened": 2,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.300017513334751e-06,
+          "elapsed_seconds": 0.0012259000213816762
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.4024204000015743,
+          "elapsed_seconds": 0.44296950002899393,
+          "worker": {
+            "sql_elapsed_seconds": 0.000507610006025061,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.442803299985826,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.845393099996727,
+          "elapsed_seconds": 1.1400028597563505e-05
+        }
+      ]
+    }
+  },
+  "inventory_new_contract": {
+    "task": "inventory_new_contract",
+    "stage": "diagnostic",
+    "snapshot_sha256": "55f8d29f95ab11bb7557076c0127aee2e478d618f09519ab5834fbcc1d69f46d",
+    "cache_hit": false,
+    "builder": {
+      "kind": "ok",
+      "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2026-10-31T12:00:00"
+      },
+      "candidate_elapsed_seconds": 0.003078994996030815,
+      "elapsed_seconds": 0.4112660000100732
+    },
+    "status": "verified",
+    "report": {
+      "columns": [
+        "sku",
+        "warehouse",
+        "quantity"
+      ],
+      "rows": [
+        [
+          "001",
+          "north",
+          8
+        ],
+        [
+          "001",
+          "south",
+          8
+        ],
+        [
+          "010",
+          "north",
+          11
+        ],
+        [
+          "042",
+          "north",
+          -2
+        ],
+        [
+          "099",
+          "south",
+          0
+        ]
+      ]
+    },
+    "measurement": {
+      "witness_found": true,
+      "time_to_witness_seconds": 0.8673591000260785,
+      "elapsed_seconds": 0.8676104000187479,
+      "budget_seconds": 45.0,
+      "capped_solve_seconds": 0.8673591000260785,
+      "primitive_counts": {
+        "inspect": 1,
+        "execute": 1,
+        "verify": 1
+      },
+      "sqlite_statements": 5,
+      "connections_opened": 2,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.900022082030773e-06,
+          "elapsed_seconds": 0.000748799997381866
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.41218029998708516,
+          "elapsed_seconds": 0.45515330001944676,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005755319871241227,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.454956499976106,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.8673385000438429,
+          "elapsed_seconds": 2.1099986042827368e-05
+        }
+      ]
+    }
+  }
+}

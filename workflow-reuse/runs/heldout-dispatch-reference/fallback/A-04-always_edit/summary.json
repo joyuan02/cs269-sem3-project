@@ -1,0 +1,74 @@
+{
+  "verified": true,
+  "fatal": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "call_count": 1,
+      "invocation_status": "completed",
+      "transport": {
+        "api_request_attempts": 1,
+        "usage": null,
+        "started_at_utc": "2026-12-02T06:13:39.780851+00:00",
+        "http_status": 200,
+        "request_id": "req_d5a42cb510134acba404481577e63259",
+        "transport_status": "response_received",
+        "wall_seconds": 3.672000000020489,
+        "finished_at_utc": "2026-12-02T06:13:43.455523+00:00",
+        "call_elapsed_seconds": 3.672000000020489,
+        "requested_timeout_seconds": 80.0
+      },
+      "metadata": {
+        "id": "resp_09ed833ee6ee3bb4016b0fb71437f887d09f8ea8d42697594e",
+        "model": "gpt-6.1-sol",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 3057,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 3054
+          },
+          "output_tokens": 161,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 3218
+        },
+        "incomplete_details": null,
+        "error": null,
+        "created_at": 1796192020,
+        "refusals": []
+      },
+      "usage": {
+        "input_tokens": 3057,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 3054
+        },
+        "output_tokens": 161,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 3218
+      },
+      "execution_status": "executed",
+      "query": {
+        "sql": "WITH selected AS (\n  SELECT s.warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments AS s\n  JOIN service_commitments AS c ON c.shipment_id = s.shipment_id\n  WHERE s.state = 'dispatched'\n    AND s.dispatched_at >= :start\n    AND s.dispatched_at < :end\n    AND s.dispatched_at <= c.service_due_at\n  GROUP BY s.warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "parameters": {
+          "start": "2028-12-04T00:30:25",
+          "end": "2028-12-13T00:30:25"
+        }
+      },
+      "status": "verified",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "witness_found": true,
+  "time_to_witness_seconds": 3.969807200017385,
+  "elapsed_seconds": 3.971114200016018,
+  "budget_seconds": 180.0,
+  "capped_solve_seconds": 3.969807200017385,
+  "primitive_counts": {
+    "inspect": 1,
+    "execute": 1,
+    "verify": 1
+  },
+  "sqlite_statements": 5,
+  "connections_opened": 2,
+  "events": [
+    {
+      "operation": "inspect",
+      "status": "ok",
+      "started_seconds": 3.500026650726795e-06,
+      "elapsed_seconds": 0.0005287000094540417
+    },
+    {
+      "operation": "infer_and_check_mapping",
+      "status": "ok",
+      "started_seconds": 0.0006197000038810074,
+      "elapsed_seconds": 0.0002411000314168632
+    },
+    {
+      "operation": "execute",
+      "status": "ok",
+      "started_seconds": 3.519771600025706,
+      "elapsed_seconds": 0.4499999000108801,
+      "worker": {
+        "sql_elapsed_seconds": 0.0010338029824197292,
+        "sql_statements": 1,
+        "connections_opened": 1,
+        "elapsed_seconds": 0.44987370003946126,
+        "worker_status": "ok"
+      }
+    },
+    {
+      "operation": "verify",
+      "status": "ok",
+      "started_seconds": 3.969775400008075,
+      "elapsed_seconds": 3.23000131174922e-05
+    }
+  ],
+  "task_id": "task_04",
+  "report_kind": "inventory_at_cutoff",
+  "snapshot_sha256": "2f452f864a491f153608a2bc5ce380e73bc58d9bfa89a5fe1d4aee464b9fd74e",
+  "history_examples": 4,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "verified",
+      "transport": {
+        "api_request_attempts": 1,
+        "usage": null,
+        "started_at_utc": "2026-11-18T18:48:56.716050+00:00",
+        "http_status": 200,
+        "request_id": "req_f1023d9034824872b86bddcc2421de24",
+        "transport_status": "response_received",
+        "wall_seconds": 3.51500000001397,
+        "finished_at_utc": "2026-11-18T18:49:00.232252+00:00",
+        "call_elapsed_seconds": 3.51500000001397,
+        "requested_timeout_seconds": 80.0
+      },
+      "metadata": {
+        "id": "resp_0c04080bd755f384016afdf31ea3d887d0a31f5cbbadd56ea6",
+        "model": "gpt-6.1-sol",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 5090,
+          "input_tokens_details": {
+            "cache_write_tokens": 5087,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 5087
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 158,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 5248
+        },
+        "incomplete_details": null,
+        "error": null,
+        "created_at": 1795027742,
+        "refusals": []
+      },
+      "usage": {
+        "input_tokens": 5090,
+        "input_tokens_details": {
+          "cache_write_tokens": 5087,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 5087
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 158,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5248
+      },
+      "query": {
+        "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+        "parameters": {
+          "cutoff": "2027-02-02T23:46:44"
+        }
+      }
+    }
+  ],
+  "fatal_infrastructure_or_api": false
+}

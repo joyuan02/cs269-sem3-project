@@ -1,0 +1,63 @@
+{
+  "attempt": 1,
+  "status": "verified",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-11-18T09:57:23.589484+00:00",
+    "http_status": 200,
+    "request_id": "req_b587a8eb124941e48b8ac24f03944dd1",
+    "transport_status": "response_received",
+    "wall_seconds": 3.1709999999729916,
+    "finished_at_utc": "2026-11-18T09:57:26.764706+00:00",
+    "call_elapsed_seconds": 3.1709999999729916,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_0d41d6e67de7c6a2016afd7688eedc87d083b2972499fedd35",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 2072,
+      "input_tokens_details": {
+        "cache_write_tokens": 2069,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 2069
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 117,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 2189
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1794995848,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 2072,
+    "input_tokens_details": {
+      "cache_write_tokens": 2069,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2069
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 117,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2189
+  },
+  "query": {
+    "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS o JOIN stock_levels AS l ON l.observation_key = o.observation_key WHERE o.item_code = p.item_code AND o.site_code = p.site_code AND o.recorded_at <= :cutoff ORDER BY o.recorded_at DESC, o.revision DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+    "parameters": {
+      "cutoff": "2026-10-31T12:00:00"
+    }
+  }
+}

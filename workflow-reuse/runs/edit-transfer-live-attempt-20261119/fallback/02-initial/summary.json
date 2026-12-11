@@ -1,0 +1,73 @@
+{
+  "verified": true,
+  "fatal": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "call_count": 1,
+      "invocation_status": "completed",
+      "transport": {
+        "api_request_attempts": 1,
+        "usage": null,
+        "started_at_utc": "2026-11-20T01:12:02.098594+00:00",
+        "http_status": 200,
+        "request_id": "req_207e3b241b3e40809f8c6067ede32821",
+        "transport_status": "response_received",
+        "wall_seconds": 9.5,
+        "finished_at_utc": "2026-11-20T01:12:11.594314+00:00",
+        "call_elapsed_seconds": 9.5,
+        "requested_timeout_seconds": 80.0
+      },
+      "metadata": {
+        "id": "resp_0192f18fd8d2f253016aff9e6a97ec87d08d154af31fcb9ca9",
+        "model": "gpt-6.1-sol",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 4073,
+          "input_tokens_details": {
+            "cache_write_tokens": 4070,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 4070
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 146,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 4219
+        },
+        "incomplete_details": null,
+        "error": null,
+        "created_at": 1795137130,
+        "refusals": []
+      },
+      "usage": {
+        "input_tokens": 4073,
+        "input_tokens_details": {
+          "cache_write_tokens": 4070,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4070
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 146,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4219
+      },
+      "execution_status": "executed",
+      "query": {
+        "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+        "parameters": {
+          "cutoff": "2027-12-09T14:07:51"
+        }
+      },
+      "status": "verified",
+      "verified": true
+    }
+  ]
+}

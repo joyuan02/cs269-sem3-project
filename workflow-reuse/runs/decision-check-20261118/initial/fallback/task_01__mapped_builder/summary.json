@@ -1,0 +1,124 @@
+{
+  "witness_found": true,
+  "time_to_witness_seconds": 10.530013899959158,
+  "elapsed_seconds": 10.532202399976086,
+  "budget_seconds": 180.0,
+  "capped_solve_seconds": 10.530013899959158,
+  "primitive_counts": {
+    "inspect": 1,
+    "execute": 1,
+    "verify": 1
+  },
+  "sqlite_statements": 5,
+  "connections_opened": 2,
+  "events": [
+    {
+      "operation": "inspect",
+      "status": "ok",
+      "started_seconds": 6.799993570894003e-06,
+      "elapsed_seconds": 0.0007364999619312584
+    },
+    {
+      "operation": "infer_and_check_mapping",
+      "status": "ok",
+      "started_seconds": 0.0008617999847047031,
+      "elapsed_seconds": 0.0003380000125616789
+    },
+    {
+      "operation": "build_query",
+      "status": "ok",
+      "started_seconds": 0.0012778000091202557,
+      "elapsed_seconds": 5.215280299948063
+    },
+    {
+      "operation": "execute",
+      "status": "ok",
+      "started_seconds": 9.961913299979642,
+      "elapsed_seconds": 0.5680552999838255,
+      "worker": {
+        "sql_elapsed_seconds": 0.0009158719913102686,
+        "sql_statements": 1,
+        "connections_opened": 1,
+        "elapsed_seconds": 0.5678490999853238,
+        "worker_status": "ok"
+      }
+    },
+    {
+      "operation": "verify",
+      "status": "ok",
+      "started_seconds": 10.529977199970745,
+      "elapsed_seconds": 3.840000135824084e-05
+    }
+  ],
+  "task_id": "task_01",
+  "report_kind": "net_customer_revenue",
+  "snapshot_sha256": "1a5a65fa67eb1d713b8c23b2919500dc58431bcc7cb57ec811119c22a81015ab",
+  "history_examples": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "verified",
+      "transport": {
+        "api_request_attempts": 1,
+        "usage": null,
+        "started_at_utc": "2026-11-19T05:25:02.175271+00:00",
+        "http_status": 200,
+        "request_id": "req_aab3342cfc2c4f4bb18b4f7f55d9f2f3",
+        "transport_status": "response_received",
+        "wall_seconds": 4.75,
+        "finished_at_utc": "2026-11-19T05:25:06.916692+00:00",
+        "call_elapsed_seconds": 4.75,
+        "requested_timeout_seconds": 80.0
+      },
+      "metadata": {
+        "id": "resp_0aa580a79dfdce6a016afe8835030887d0916385d7350fcde9",
+        "model": "gpt-6.1-sol",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 3987,
+          "input_tokens_details": {
+            "cache_write_tokens": 3984,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 3984
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 236,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 4223
+        },
+        "incomplete_details": null,
+        "error": null,
+        "created_at": 1795065909,
+        "refusals": []
+      },
+      "usage": {
+        "input_tokens": 3987,
+        "input_tokens_details": {
+          "cache_write_tokens": 3984,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 3984
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 236,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4223
+      },
+      "query": {
+        "sql": "WITH refund_totals AS (\n  SELECT invoice_key,\n         SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+        "parameters": {
+          "start": "2028-04-10T13:38:30",
+          "end": "2028-04-30T13:38:30"
+        }
+      }
+    }
+  ],
+  "fatal_infrastructure_or_api": false
+}

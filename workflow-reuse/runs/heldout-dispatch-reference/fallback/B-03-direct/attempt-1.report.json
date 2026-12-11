@@ -1,0 +1,24 @@
+{
+  "columns": [
+    "warehouse_id",
+    "shipment_count"
+  ],
+  "rows": [
+    [
+      "00493784",
+      1
+    ],
+    [
+      "493784",
+      2
+    ],
+    [
+      "warehouse-72",
+      0
+    ],
+    [
+      "warehouse-zero",
+      0
+    ]
+  ]
+}

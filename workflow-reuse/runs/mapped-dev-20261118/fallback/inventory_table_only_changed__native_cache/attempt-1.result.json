@@ -1,0 +1,63 @@
+{
+  "attempt": 1,
+  "status": "verified",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-11-18T17:43:24.358427+00:00",
+    "http_status": 200,
+    "request_id": "req_39e9e98832814394b8b7ca86dbf1803e",
+    "transport_status": "response_received",
+    "wall_seconds": 3.280999999959022,
+    "finished_at_utc": "2026-11-18T17:43:27.646688+00:00",
+    "call_elapsed_seconds": 3.280999999959022,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_0f6c183090136abc016afde3c1ba8087d08fe803fd54c1f34b",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 5474,
+      "input_tokens_details": {
+        "cache_write_tokens": 5471,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 5471
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 174,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5648
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1795023809,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 5474,
+    "input_tokens_details": {
+      "cache_write_tokens": 5471,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 5471
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 174,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5648
+  },
+  "query": {
+    "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT v.units FROM count_log AS l JOIN count_values AS v ON v.observation_key = l.observation_key WHERE l.item_code = p.item_code AND l.site_code = p.site_code AND l.recorded_at <= :cutoff ORDER BY l.recorded_at DESC, l.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(h.units) FROM hold_log AS h WHERE h.item_code = p.item_code AND h.site_code = p.site_code AND h.opened_at <= :cutoff AND (h.closed_at IS NULL OR h.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM stock_index AS p ORDER BY p.item_code ASC, p.site_code ASC",
+    "parameters": {
+      "cutoff": "2026-10-31T12:00:00"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"sql":"SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC"}

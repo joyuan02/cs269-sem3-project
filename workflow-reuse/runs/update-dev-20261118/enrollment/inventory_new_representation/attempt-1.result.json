@@ -1,0 +1,63 @@
+{
+  "attempt": 1,
+  "status": "verified",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-11-18T09:57:31.431274+00:00",
+    "http_status": 200,
+    "request_id": "req_2d13f704f7b74c06a613ddbb30a96a42",
+    "transport_status": "response_received",
+    "wall_seconds": 2.672000000020489,
+    "finished_at_utc": "2026-11-18T09:57:34.111363+00:00",
+    "call_elapsed_seconds": 2.687000000034459,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_0b80249b639ac727016afd7690655887d0a8b9807dda9b0214",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 3088,
+      "input_tokens_details": {
+        "cache_write_tokens": 3085,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 3085
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 87,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3175
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1794995856,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 3088,
+    "input_tokens_details": {
+      "cache_write_tokens": 3085,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 3085
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 87,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3175
+  },
+  "query": {
+    "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+    "parameters": {
+      "cutoff": "2026-10-31T12:00:00"
+    }
+  }
+}

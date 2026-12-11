@@ -1,0 +1,91 @@
+{
+  "request": {
+    "report_kind": "net_customer_revenue",
+    "parameters": {
+      "start": "2028-04-12T19:48:34",
+      "end": "2028-04-29T19:48:34"
+    },
+    "rules": {
+      "paid_state": "paid",
+      "refund_state": "succeeded",
+      "refund_time": "all_successful",
+      "include_zero_customers": true
+    },
+    "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+  },
+  "documentation": "customers(customer_id,name) lists every customer, including customers with no sales.\norders(order_id,customer_id,state,ordered_at,gross_cents) contains one row per order.\nrefunds(refund_id,order_id,state,created_at,cents) contains one row per refund; an order\ncan have several refunds. gross_cents and cents are integer USD minor units. Customer\nIDs are text. ordered_at and created_at are ISO-8601 timestamps in the same timezone.",
+  "output_columns": [
+    "customer_id",
+    "net_cents"
+  ],
+  "expected_rows": [
+    [
+      "00365543",
+      8280
+    ],
+    [
+      "0122797",
+      130668
+    ],
+    [
+      "0212596",
+      0
+    ],
+    [
+      "0231632",
+      -10170
+    ],
+    [
+      "0428973",
+      37999
+    ],
+    [
+      "0481292",
+      97060
+    ],
+    [
+      "0490965",
+      73729
+    ],
+    [
+      "0502129",
+      88358
+    ],
+    [
+      "0526587",
+      4795
+    ],
+    [
+      "0532057",
+      144466
+    ],
+    [
+      "0547355",
+      172841
+    ],
+    [
+      "054818",
+      176679
+    ],
+    [
+      "0635618",
+      47169
+    ],
+    [
+      "06833",
+      0
+    ],
+    [
+      "0888568",
+      0
+    ],
+    [
+      "0898477",
+      103979
+    ],
+    [
+      "365543",
+      63088
+    ]
+  ]
+}

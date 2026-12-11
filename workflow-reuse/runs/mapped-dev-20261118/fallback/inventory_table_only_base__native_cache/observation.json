@@ -1,0 +1,140 @@
+{
+  "request": {
+    "report_kind": "inventory_at_cutoff",
+    "parameters": {
+      "cutoff": "2026-10-31T12:00:00"
+    },
+    "rules": {
+      "metric": "on_hand",
+      "missing_snapshot": 0,
+      "latest_order": [
+        "observed_at",
+        "sequence"
+      ],
+      "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+    },
+    "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+  },
+  "documentation": "stock_index(item_code,site_code) lists every pair to report; item_code is SKU,\nsite_code is warehouse. Both keys are TEXT and leading zeros are significant.\ncount_log(observation_key,item_code,site_code,recorded_at,revision) identifies\nstock snapshots. count_values(observation_key,units) contains exactly one complete\nstock level per observation. recorded_at is the snapshot timestamp; greatest revision\nbreaks timestamp ties. hold_log(allocation_key,item_code,site_code,units,opened_at,\nclosed_at) stores reservations. opened_at is creation time, closed_at is release time\nand can be NULL. All amounts are integer units. Timestamps are ISO-8601 in one timezone.",
+  "schema": [
+    {
+      "name": "count_log",
+      "ddl": "CREATE TABLE \"count_log\"(observation_key TEXT PRIMARY KEY,item_code TEXT NOT NULL,\n              site_code TEXT NOT NULL,recorded_at TEXT NOT NULL,revision INTEGER NOT NULL)",
+      "columns": [
+        {
+          "name": "observation_key",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "item_code",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "site_code",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "recorded_at",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "revision",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "count_values",
+      "ddl": "CREATE TABLE \"count_values\"(observation_key TEXT PRIMARY KEY,units INTEGER NOT NULL)",
+      "columns": [
+        {
+          "name": "observation_key",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "units",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "hold_log",
+      "ddl": "CREATE TABLE \"hold_log\"(allocation_key TEXT PRIMARY KEY,item_code TEXT NOT NULL,\n              site_code TEXT NOT NULL,units INTEGER NOT NULL,opened_at TEXT NOT NULL,closed_at TEXT)",
+      "columns": [
+        {
+          "name": "allocation_key",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "item_code",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "site_code",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "units",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "opened_at",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "closed_at",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "stock_index",
+      "ddl": "CREATE TABLE \"stock_index\"(item_code TEXT NOT NULL,site_code TEXT NOT NULL,\n              PRIMARY KEY(item_code,site_code))",
+      "columns": [
+        {
+          "name": "item_code",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "site_code",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 2
+        }
+      ]
+    }
+  ],
+  "output_columns": [
+    "sku",
+    "warehouse",
+    "quantity"
+  ]
+}

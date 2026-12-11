@@ -1,0 +1,117 @@
+{
+  "witness_found": true,
+  "time_to_witness_seconds": 3.3896298999898136,
+  "elapsed_seconds": 3.396427399944514,
+  "budget_seconds": 180.0,
+  "capped_solve_seconds": 3.3896298999898136,
+  "primitive_counts": {
+    "inspect": 1,
+    "execute": 1,
+    "verify": 1
+  },
+  "sqlite_statements": 6,
+  "connections_opened": 2,
+  "events": [
+    {
+      "operation": "inspect",
+      "status": "ok",
+      "started_seconds": 3.5999692045152187e-06,
+      "elapsed_seconds": 0.0012656999751925468
+    },
+    {
+      "operation": "build_query",
+      "status": "ok",
+      "started_seconds": 0.0013359999866224825,
+      "elapsed_seconds": 0.3950471999705769
+    },
+    {
+      "operation": "execute",
+      "status": "ok",
+      "started_seconds": 2.9436052999808453,
+      "elapsed_seconds": 0.44600409996928647,
+      "worker": {
+        "sql_elapsed_seconds": 0.0005216470017330721,
+        "sql_statements": 1,
+        "connections_opened": 1,
+        "elapsed_seconds": 0.4457362000248395,
+        "worker_status": "ok"
+      }
+    },
+    {
+      "operation": "verify",
+      "status": "ok",
+      "started_seconds": 3.3896133999805897,
+      "elapsed_seconds": 1.71000137925148e-05
+    }
+  ],
+  "task_id": "inventory_schema_and_contract",
+  "report_kind": "inventory_at_cutoff",
+  "snapshot_sha256": "a681a7987bd45c212212da7b8920cbd2176da3ff550326d47d8f05fd604f3722",
+  "history_examples": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "verified",
+      "transport": {
+        "api_request_attempts": 1,
+        "usage": null,
+        "started_at_utc": "2026-11-18T09:58:16.550731+00:00",
+        "http_status": 200,
+        "request_id": "req_a04c8d37c3a34dcfb63e09aa1b1bca38",
+        "transport_status": "response_received",
+        "wall_seconds": 2.547000000020489,
+        "finished_at_utc": "2026-11-18T09:58:19.093667+00:00",
+        "call_elapsed_seconds": 2.547000000020489,
+        "requested_timeout_seconds": 80.0
+      },
+      "metadata": {
+        "id": "resp_055b52b4b351fa21016afd76bd82e087d0921c8adde0e575c8",
+        "model": "gpt-6.1-sol",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 4149,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 4146
+          },
+          "output_tokens": 175,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 4324
+        },
+        "incomplete_details": null,
+        "error": null,
+        "created_at": 1794995901,
+        "refusals": []
+      },
+      "usage": {
+        "input_tokens": 4149,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 4146
+        },
+        "output_tokens": 175,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4324
+      },
+      "query": {
+        "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS o JOIN stock_levels AS l ON l.observation_key = o.observation_key WHERE o.item_code = p.item_code AND o.site_code = p.site_code AND o.recorded_at <= :cutoff ORDER BY o.recorded_at DESC, o.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(a.units) FROM allocations AS a WHERE a.item_code = p.item_code AND a.site_code = p.site_code AND a.opened_at <= :cutoff AND (a.closed_at IS NULL OR a.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+        "parameters": {
+          "cutoff": "2026-10-31T12:00:00"
+        }
+      }
+    }
+  ],
+  "fatal_infrastructure_or_api": false
+}

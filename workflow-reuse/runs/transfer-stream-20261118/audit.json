@@ -1,0 +1,56 @@
+{
+  "status": "verified",
+  "tasks": 24,
+  "distinct_snapshots_checked": 24,
+  "prefix_records_replayed": 8,
+  "unique_prefix_contexts": 6,
+  "final_physical_sql_replayed": {
+    "mapped_builder": 24,
+    "mapped_cache": 24
+  },
+  "routes": {
+    "mapped_cache": {
+      "dynamic": 6,
+      "cache": 18
+    },
+    "mapped_builder": {
+      "builder": 6,
+      "cache": 18
+    }
+  },
+  "successful_builder_outputs_reproduced": 6,
+  "counterfactual_reference_pairs_checked": 24,
+  "opposite_rule_rejected": [
+    "task_01",
+    "task_02",
+    "task_03",
+    "task_04",
+    "task_05",
+    "task_06",
+    "task_07",
+    "task_08",
+    "task_09",
+    "task_10",
+    "task_11",
+    "task_12",
+    "task_13",
+    "task_14",
+    "task_15",
+    "task_16",
+    "task_17",
+    "task_18",
+    "task_19",
+    "task_20",
+    "task_21",
+    "task_22",
+    "task_23",
+    "task_24"
+  ],
+  "dynamic_requests_reconstructed": 6,
+  "api_calls": 6,
+  "total_tokens": 29701,
+  "source_and_manifest_hashes_verified": true,
+  "order_history_and_cache_states_reconstructed": true,
+  "source_and_target_rows_reconciled": true,
+  "per_prefix_and_bucket_ledgers_reconciled": true
+}

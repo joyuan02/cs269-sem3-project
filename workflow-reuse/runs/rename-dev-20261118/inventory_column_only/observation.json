@@ -1,0 +1,140 @@
+{
+  "request": {
+    "report_kind": "inventory_at_cutoff",
+    "parameters": {
+      "cutoff": "2026-10-31T12:00:00"
+    },
+    "rules": {
+      "metric": "available",
+      "missing_snapshot": 0,
+      "latest_order": [
+        "observed_at",
+        "sequence"
+      ],
+      "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+    },
+    "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+  },
+  "documentation": "catalogue_pairs(product_ref,location_ref) lists every pair to report; product_ref is SKU,\nlocation_ref is warehouse. Both keys are TEXT and leading zeros are significant.\nstock_observations(count_ref,product_ref,location_ref,count_time,count_rank) identifies\nstock snapshots. stock_levels(count_ref,level_amount) contains exactly one complete\nstock level per observation. count_time is the snapshot timestamp; greatest count_rank\nbreaks timestamp ties. allocations(hold_ref,product_ref,location_ref,level_amount,hold_start,\nhold_end) stores reservations. hold_start is creation time, hold_end is release time\nand can be NULL. All amounts are integer units. Timestamps are ISO-8601 in one timezone.",
+  "schema": [
+    {
+      "name": "allocations",
+      "ddl": "CREATE TABLE allocations(\"hold_ref\" TEXT PRIMARY KEY,\"product_ref\" TEXT NOT NULL,\n              \"location_ref\" TEXT NOT NULL,\"level_amount\" INTEGER NOT NULL,\"hold_start\" TEXT NOT NULL,\"hold_end\" TEXT)",
+      "columns": [
+        {
+          "name": "hold_ref",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "product_ref",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "location_ref",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "level_amount",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "hold_start",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "hold_end",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "catalogue_pairs",
+      "ddl": "CREATE TABLE catalogue_pairs(\"product_ref\" TEXT NOT NULL,\"location_ref\" TEXT NOT NULL,\n              PRIMARY KEY(\"product_ref\",\"location_ref\"))",
+      "columns": [
+        {
+          "name": "product_ref",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 1
+        },
+        {
+          "name": "location_ref",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 2
+        }
+      ]
+    },
+    {
+      "name": "stock_levels",
+      "ddl": "CREATE TABLE stock_levels(\"count_ref\" TEXT PRIMARY KEY,\"level_amount\" INTEGER NOT NULL)",
+      "columns": [
+        {
+          "name": "count_ref",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "level_amount",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "stock_observations",
+      "ddl": "CREATE TABLE stock_observations(\"count_ref\" TEXT PRIMARY KEY,\"product_ref\" TEXT NOT NULL,\n              \"location_ref\" TEXT NOT NULL,\"count_time\" TEXT NOT NULL,\"count_rank\" INTEGER NOT NULL)",
+      "columns": [
+        {
+          "name": "count_ref",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "product_ref",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "location_ref",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "count_time",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "count_rank",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    }
+  ],
+  "output_columns": [
+    "sku",
+    "warehouse",
+    "quantity"
+  ]
+}

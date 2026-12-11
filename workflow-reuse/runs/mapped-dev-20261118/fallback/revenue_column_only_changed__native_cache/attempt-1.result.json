@@ -1,0 +1,64 @@
+{
+  "attempt": 1,
+  "status": "verified",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-11-18T17:43:16.538228+00:00",
+    "http_status": 200,
+    "request_id": "req_82b10cf1b86a4701a96fd822dbefcc00",
+    "transport_status": "response_received",
+    "wall_seconds": 3.2810000000172295,
+    "finished_at_utc": "2026-11-18T17:43:19.809488+00:00",
+    "call_elapsed_seconds": 3.2810000000172295,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_0d83f63fb8cc08d5016afde3b9e6b887d09dfc020a2c2af304",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 5340,
+      "input_tokens_details": {
+        "cache_write_tokens": 5337,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 5337
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 238,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5578
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1795023801,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 5340,
+    "input_tokens_details": {
+      "cache_write_tokens": 5337,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 5337
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 238,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5578
+  },
+  "query": {
+    "sql": "WITH refund_totals AS (\n  SELECT purchase_ref, SUM(value_minor) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_status = 'succeeded'\n    AND refund_time_recorded < :end\n  GROUP BY purchase_ref\n), customer_totals AS (\n  SELECT s.buyer_ref,\n         SUM(t.value_minor - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.purchase_ref = s.purchase_ref\n  LEFT JOIN refund_totals AS r ON r.purchase_ref = s.purchase_ref\n  WHERE s.charge_status = 'paid'\n    AND s.purchase_time >= :start\n    AND s.purchase_time < :end\n  GROUP BY s.buyer_ref\n)\nSELECT a.buyer_ref AS customer_id,\n       CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.buyer_ref = a.buyer_ref\nORDER BY a.buyer_ref ASC",
+    "parameters": {
+      "start": "2026-10-01T00:00:00",
+      "end": "2026-11-01T00:00:00"
+    }
+  }
+}

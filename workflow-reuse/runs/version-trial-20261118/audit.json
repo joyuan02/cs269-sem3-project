@@ -1,0 +1,45 @@
+{
+  "status": "verified",
+  "cases": 24,
+  "historical_prefix_replayed": 8,
+  "physical_sql_witnesses": {
+    "updated": 24,
+    "initial": 24
+  },
+  "builder_results_on_replay": {
+    "initial": {
+      "decline": 4,
+      "not_called": 18,
+      "ok": 2
+    },
+    "updated": {
+      "ok": 6,
+      "not_called": 18
+    }
+  },
+  "observed_routes": {
+    "initial": {
+      "dynamic": 4,
+      "cache": 18,
+      "builder": 2
+    },
+    "updated": {
+      "builder": 6,
+      "cache": 18
+    }
+  },
+  "additional_direct_coverage_cases": [
+    "task_01",
+    "task_02",
+    "task_07",
+    "task_14"
+  ],
+  "receipt_model_calls": {
+    "initial": 4,
+    "updated": 0
+  },
+  "original_stream_databases_and_oracles_reconciled": true,
+  "both_private_histories_reconciled": true,
+  "program_sources_and_prompts_reconciled": true,
+  "paired_cumulative_ledgers_reconciled": true
+}

@@ -1,0 +1,79 @@
+{
+  "request": {
+    "report_kind": "net_customer_revenue",
+    "parameters": {
+      "start": "2029-12-21T04:38:13",
+      "end": "2030-01-04T04:38:13"
+    },
+    "rules": {
+      "paid_state": "paid",
+      "refund_state": "succeeded",
+      "refund_time": "before_report_end",
+      "include_zero_customers": true
+    },
+    "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+  },
+  "documentation": "clients(client_key,label) lists every customer. client_key is the customer ID.\ninvoices(invoice_key,client_key,payment_state,placed_at,gross_major) contains one row per\norder. gross_major is a TEXT decimal amount in USD major units with exactly two decimal\nplaces (1 USD = 100 cents). credit_notes(credit_key,invoice_key,state,recorded_at,amount_major)\ncontains one row per refund; amount_major uses the same major-unit representation.\nSeveral refunds can refer to one invoice. payment_state is the order state; state in\ncredit_notes is the refund state. placed_at is the order timestamp, recorded_at the\nrefund timestamp. IDs are text, and timestamps are ISO-8601 in the same timezone.",
+  "output_columns": [
+    "customer_id",
+    "net_cents"
+  ],
+  "expected_rows": [
+    [
+      "00789835",
+      3655
+    ],
+    [
+      "021965",
+      0
+    ],
+    [
+      "0398352",
+      54371
+    ],
+    [
+      "0446014",
+      180156
+    ],
+    [
+      "0519427",
+      0
+    ],
+    [
+      "0524510",
+      0
+    ],
+    [
+      "055140",
+      178171
+    ],
+    [
+      "0640190",
+      182512
+    ],
+    [
+      "0641693",
+      180875
+    ],
+    [
+      "0683486",
+      0
+    ],
+    [
+      "0790586",
+      125086
+    ],
+    [
+      "0938301",
+      220925
+    ],
+    [
+      "0984991",
+      0
+    ],
+    [
+      "789835",
+      56017
+    ]
+  ]
+}

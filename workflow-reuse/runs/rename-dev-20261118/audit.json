@@ -1,0 +1,35 @@
+{
+  "live_requests_equal_offline_previews": true,
+  "source_hashes_equal_between_preflight_and_live": true,
+  "candidate_hashes_verified": true,
+  "all_renamed_reports_equal_original": true,
+  "documentation_only_outputs_and_sql_identical": true,
+  "api_calls": 4,
+  "tokens": 21726,
+  "dynamic_cases": [
+    {
+      "case": "revenue_table_only",
+      "tokens": 5365,
+      "time_to_witness_seconds": 4.608913999982178,
+      "same_report_as_original": true
+    },
+    {
+      "case": "revenue_column_only",
+      "tokens": 5386,
+      "time_to_witness_seconds": 4.750227000040468,
+      "same_report_as_original": true
+    },
+    {
+      "case": "inventory_table_only",
+      "tokens": 5477,
+      "time_to_witness_seconds": 3.1976142000057735,
+      "same_report_as_original": true
+    },
+    {
+      "case": "inventory_column_only",
+      "tokens": 5498,
+      "time_to_witness_seconds": 3.2728153000352904,
+      "same_report_as_original": true
+    }
+  ]
+}

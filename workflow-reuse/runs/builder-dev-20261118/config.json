@@ -1,0 +1,48 @@
+{
+  "scope": "initial_builder_development_diagnosis",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "max_output_tokens": 4096,
+  "io_timeout_seconds": 80.0,
+  "seed_task_ids": [
+    "revenue_dev_seed",
+    "inventory_dev_seed",
+    "revenue_dev_fresh",
+    "inventory_dev_fresh"
+  ],
+  "diagnosis_task_ids": [
+    "revenue_new_data",
+    "inventory_new_data",
+    "revenue_new_schema",
+    "inventory_new_schema",
+    "revenue_new_contract",
+    "inventory_new_contract",
+    "revenue_new_representation",
+    "inventory_new_representation",
+    "revenue_new_schema_fresh",
+    "inventory_new_schema_fresh",
+    "revenue_schema_and_contract",
+    "inventory_schema_and_contract"
+  ],
+  "history_sha256": "ff8009fabc3652527c0b2d712668211f9bfc87d5fe4079474f925fc591c8254a",
+  "first_request_sha256": "ce82000b6ab7aa14a98af2ea7e5d9d88678c53681874ad2e64d262855adec94d",
+  "distinct_sql": 2,
+  "sources_sha256": {
+    "builder_worker.py": "8f408b72edff12243cc357f90b69542825419508755b44e50f72c23c423090f8",
+    "calibrate.py": "6782975661536a2dc7455e56c22f013e324c99226b779b19bd1058ffa88538e0",
+    "dynamic_sql.py": "20b0a18c5fa89e2d83c76c8c2ca264d7d6f9bd7ba524b89935a725b1b2db35b5",
+    "engine.py": "47c879069bc1b0bbfaf4e88e232e5930f95d7d1504180dca1f668e14892c8c4a",
+    "fixtures.py": "8032f81f2ef1f213feac746b161e3a709597e12d58bbfeb8c0e6768e567ba592",
+    "isolated_builder.py": "91c6979ca2fc66b84cc4cf6052da4a0d51baf88c33a580a79e2f7dd734857a8d",
+    "isolated_sql.py": "8a901a6496967498d7c87559aa15c9d1cd8ff0ac2beb975a3bc34a8c8f68f65e",
+    "reference_queries.py": "4445bb57146afcab3cca848e68888d564d6fd8cfa9e77d9a68907b0eafff6819",
+    "run_builder_pilot.py": "68575d8e319c7b10de9d0e63ccadb4d1b0f417ded51460cbc2f9bb5ddf2ff4c6",
+    "run_dynamic_pilot.py": "8e38b78329b0bcbda5cb78a181821240aaa7213aee9c0f3745396f0011f3f3f6",
+    "sqlite_worker.py": "e6cf7265fd0fdcfcda4f36335b65bfcdf4b380c047100c50fc4062d852c7c34d",
+    "synthesize_builder.py": "27d900d79c8c516987613e0cfa77da429ee9b3d9151705c77e88f0ec312e8975",
+    "test_engine.py": "d0d6561934741a9cfcab3e7cc5f4e13f4de15e28aecd5fe155319a4d6c5ad84e",
+    "run_solver_once.py": "312b51a5b0adb5ab5d8d4fb9d04ae6c45e43ea4f6583d98b2bd5b83bcf4f42c5"
+  },
+  "max_model_requests": 2,
+  "worker_image": "sha256:beb1087c938540d469543218cd47ce157bb49c6f6198fcb3821e675a5cd24b8d"
+}

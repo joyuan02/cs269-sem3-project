@@ -1,0 +1,96 @@
+{
+  "purpose": "post_pilot_same_contract_cache_check",
+  "api_calls": 0,
+  "cases": [
+    {
+      "task": "revenue_dev_fresh",
+      "cache_hit": true,
+      "verified": true,
+      "sql_text_equals_dynamic": true,
+      "witness_found": true,
+      "time_to_witness_seconds": 0.4773175999871455,
+      "elapsed_seconds": 0.4773218000191264,
+      "budget_seconds": 30.0,
+      "capped_solve_seconds": 0.4773175999871455,
+      "primitive_counts": {
+        "inspect": 1,
+        "execute": 1,
+        "verify": 1
+      },
+      "sqlite_statements": 5,
+      "connections_opened": 2,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 3.8000289350748062e-06,
+          "elapsed_seconds": 0.0006201000069268048
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.006981600017752498,
+          "elapsed_seconds": 0.4703190000145696,
+          "worker": {
+            "sql_elapsed_seconds": 0.0009278450015699491,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4701997000374831,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.4773050000076182,
+          "elapsed_seconds": 1.3399985618889332e-05
+        }
+      ]
+    },
+    {
+      "task": "inventory_dev_fresh",
+      "cache_hit": true,
+      "verified": true,
+      "sql_text_equals_dynamic": true,
+      "witness_found": true,
+      "time_to_witness_seconds": 0.45865129999583587,
+      "elapsed_seconds": 0.45865490002324805,
+      "budget_seconds": 30.0,
+      "capped_solve_seconds": 0.45865129999583587,
+      "primitive_counts": {
+        "inspect": 1,
+        "execute": 1,
+        "verify": 1
+      },
+      "sqlite_statements": 5,
+      "connections_opened": 2,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 4.200031980872154e-06,
+          "elapsed_seconds": 0.0006383999716490507
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.01162030000705272,
+          "elapsed_seconds": 0.4470143000362441,
+          "worker": {
+            "sql_elapsed_seconds": 0.00047013399307616055,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.44689399999333546,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.4586389000178315,
+          "elapsed_seconds": 1.309998333454132e-05
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "attempt": 1,
+  "call_count": 1,
+  "invocation_status": "completed",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-12-02T06:14:17.240211+00:00",
+    "http_status": 200,
+    "request_id": "req_2e47eda7b63640198c1fe2dd29c1c42d",
+    "transport_status": "response_received",
+    "wall_seconds": 2.969000000040978,
+    "finished_at_utc": "2026-12-02T06:14:20.210219+00:00",
+    "call_elapsed_seconds": 2.969000000040978,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_03ea8dfe4acfe088016b0fb739a71087d084c387fe42499075",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 2926,
+      "input_tokens_details": {
+        "cache_write_tokens": 2923,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 2923
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 131,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 3057
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1796192057,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 2926,
+    "input_tokens_details": {
+      "cache_write_tokens": 2923,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 2923
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 131,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3057
+  },
+  "execution_status": "executed",
+  "query": {
+    "sql": "WITH selected AS (\n  SELECT depot_id, COUNT(*) AS shipment_count\n  FROM dispatch_records\n  WHERE dispatch_state = 'dispatched'\n    AND departure_time >= :start\n    AND departure_time < :end\n    AND departure_time <= commitment_time\n  GROUP BY depot_id\n)\nSELECT w.depot_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM depots AS w\nLEFT JOIN selected AS s ON s.depot_id = w.depot_id\nORDER BY w.depot_id ASC",
+    "parameters": {
+      "start": "2027-08-16T21:29:53",
+      "end": "2027-08-25T21:29:53"
+    }
+  },
+  "status": "verified",
+  "verified": true
+}

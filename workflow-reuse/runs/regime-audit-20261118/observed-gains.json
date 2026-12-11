@@ -1,0 +1,80 @@
+{
+  "trials": {
+    "version-trial-20261118": {
+      "pairs": 24,
+      "additional_contexts": 4,
+      "observed_runtime_savings_seconds": 11.401910099491943,
+      "update_seconds": 27.5487755999784
+    },
+    "decision-check-20261118": {
+      "pairs": 12,
+      "additional_contexts": 2,
+      "observed_runtime_savings_seconds": 12.846926599740982,
+      "update_seconds": 27.5487755999784
+    }
+  },
+  "input_sha256": {
+    "version-trial-20261118/audit.json": "8eb3b0b57f47e2b305f7a90b5bd42056bbbc2c5bbe7585777253347c5a904adf",
+    "version-trial-20261118/summary.json": "3f71c5c2409e427676c33d0dc5d0733f364599a0b2c7ba60a01027215c80fe25",
+    "decision-check-20261118/audit.json": "1e0d67ec0ad1eb1fc769de23b46021ef057ee770ef8a93a9bb587ef28d6826f7",
+    "decision-check-20261118/summary.json": "6fb14e606ee8f4b797dd545aa16489a94f4542f68d739654a1bf2cf8bcbf5628"
+  },
+  "distinct_contexts": [
+    {
+      "family": "revenue",
+      "layout": "v2",
+      "observations": [
+        {
+          "trial": "version-trial-20261118",
+          "case": "task_01",
+          "seconds_saved": 1.0521841999725439
+        }
+      ]
+    },
+    {
+      "family": "revenue",
+      "layout": "v3",
+      "observations": [
+        {
+          "trial": "version-trial-20261118",
+          "case": "task_07",
+          "seconds_saved": 3.6543885999708436
+        },
+        {
+          "trial": "decision-check-20261118",
+          "case": "task_01",
+          "seconds_saved": 9.55120809993241
+        }
+      ]
+    },
+    {
+      "family": "inventory",
+      "layout": "v2",
+      "observations": [
+        {
+          "trial": "version-trial-20261118",
+          "case": "task_14",
+          "seconds_saved": 3.4811306999763474
+        }
+      ]
+    },
+    {
+      "family": "inventory",
+      "layout": "v3",
+      "observations": [
+        {
+          "trial": "version-trial-20261118",
+          "case": "task_02",
+          "seconds_saved": 3.2124232999631204
+        },
+        {
+          "trial": "decision-check-20261118",
+          "case": "task_03",
+          "seconds_saved": 3.1237883999710903
+        }
+      ]
+    }
+  ],
+  "sum_of_per_context_observed_maxima_seconds": 17.29694629984442,
+  "interpretation": "Retrospective sum across the two trials, counting each eligible context once. It is neither a realized task stream nor a bound on future latencies; it omits other pairs."
+}

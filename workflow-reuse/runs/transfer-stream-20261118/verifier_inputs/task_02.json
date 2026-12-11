@@ -1,0 +1,151 @@
+{
+  "request": {
+    "report_kind": "inventory_at_cutoff",
+    "parameters": {
+      "cutoff": "2031-02-22T13:13:44"
+    },
+    "rules": {
+      "metric": "available",
+      "missing_snapshot": 0,
+      "latest_order": [
+        "observed_at",
+        "sequence"
+      ],
+      "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+    },
+    "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+  },
+  "documentation": "tracked_pairs(sku,warehouse) lists every pair to report; keys are TEXT and leading\nzeros are significant. stock_events(event_id,sku,warehouse,event_at,sequence,delta_units)\nstores changes, not complete snapshots. Each pair starts at zero before its first\nevent. Its stock at cutoff is the sum of delta_units for events with event_at <= cutoff;\nall events at an included timestamp count. sequence orders events sharing a timestamp.\nreservations(reservation_id,sku,warehouse,quantity,created_at,released_at) stores reserved\nunits; released_at can be NULL. All amounts are integer units. Timestamps use ISO-8601\nin the same timezone.",
+  "output_columns": [
+    "sku",
+    "warehouse",
+    "quantity"
+  ],
+  "expected_rows": [
+    [
+      "00420559",
+      "depot-26",
+      90
+    ],
+    [
+      "00420559",
+      "depot-51",
+      -14
+    ],
+    [
+      "0152370",
+      "depot-26",
+      50
+    ],
+    [
+      "0152370",
+      "depot-51",
+      198
+    ],
+    [
+      "0213511",
+      "depot-80",
+      -18
+    ],
+    [
+      "0463393",
+      "depot-26",
+      206
+    ],
+    [
+      "0463393",
+      "depot-51",
+      -13
+    ],
+    [
+      "0463393",
+      "depot-80",
+      150
+    ],
+    [
+      "0498796",
+      "depot-26",
+      0
+    ],
+    [
+      "0498796",
+      "depot-51",
+      -41
+    ],
+    [
+      "0498796",
+      "depot-80",
+      19
+    ],
+    [
+      "057320",
+      "depot-26",
+      79
+    ],
+    [
+      "057320",
+      "depot-51",
+      96
+    ],
+    [
+      "057320",
+      "depot-80",
+      132
+    ],
+    [
+      "0592147",
+      "depot-80",
+      76
+    ],
+    [
+      "0673005",
+      "depot-26",
+      160
+    ],
+    [
+      "0673005",
+      "depot-51",
+      7
+    ],
+    [
+      "0673005",
+      "depot-80",
+      20
+    ],
+    [
+      "0801832",
+      "depot-26",
+      108
+    ],
+    [
+      "0802204",
+      "depot-51",
+      82
+    ],
+    [
+      "0829816",
+      "depot-51",
+      7
+    ],
+    [
+      "0829816",
+      "depot-80",
+      129
+    ],
+    [
+      "0871406",
+      "depot-51",
+      198
+    ],
+    [
+      "0871406",
+      "depot-80",
+      -2
+    ],
+    [
+      "420559",
+      "depot-26",
+      -13
+    ]
+  ]
+}

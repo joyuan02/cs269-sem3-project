@@ -1,0 +1,63 @@
+{
+  "attempt": 1,
+  "status": "verified",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-11-18T17:43:20.271453+00:00",
+    "http_status": 200,
+    "request_id": "req_56e20f5e58bd4479992b9de09c01297f",
+    "transport_status": "response_received",
+    "wall_seconds": 2.219000000040978,
+    "finished_at_utc": "2026-11-18T17:43:22.493647+00:00",
+    "call_elapsed_seconds": 2.219000000040978,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_0f3a29d9057a3221016afde3bda00087d0a0a547ffdb9cac6b",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 5472,
+      "input_tokens_details": {
+        "cache_write_tokens": 5469,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 5469
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 115,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5587
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1795023805,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 5472,
+    "input_tokens_details": {
+      "cache_write_tokens": 5469,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 5469
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 115,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5587
+  },
+  "query": {
+    "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT v.units FROM count_log AS l JOIN count_values AS v ON v.observation_key = l.observation_key WHERE l.item_code = p.item_code AND l.site_code = p.site_code AND l.recorded_at <= :cutoff ORDER BY l.recorded_at DESC, l.revision DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM stock_index AS p ORDER BY p.item_code ASC, p.site_code ASC",
+    "parameters": {
+      "cutoff": "2026-10-31T12:00:00"
+    }
+  }
+}

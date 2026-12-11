@@ -1,0 +1,36 @@
+{
+  "design": "changed-rule-coverage-v1",
+  "question": "At eight changed-rule requests and equal family and layout marginals, does the number of distinct family/layout contracts determine how often the initial and updated programs reach fallback?",
+  "cells": {"R2": ["revenue", "v2"], "R3": ["revenue", "v3"], "I2": ["inventory", "v2"], "I3": ["inventory", "v3"]},
+  "rule": "changed",
+  "physical_names": "Canonical v2/v3 names throughout. No aliases or waits are introduced.",
+  "blocks": [
+    {
+      "id": "diagonal_a",
+      "seeds": [110000101,110000102,110000103,110000104,110000105,110000106,110000107,110000108],
+      "concentrated": ["R2","I3","R2","I3","I3","R2","I3","R2"],
+      "diverse": ["R2","I3","R3","I2","I3","R2","I2","R3"]
+    },
+    {
+      "id": "diagonal_b",
+      "seeds": [110000201,110000202,110000203,110000204,110000205,110000206,110000207,110000208],
+      "concentrated": ["I2","R3","I2","R3","R3","I2","R3","I2"],
+      "diverse": ["I2","R3","I3","R2","R3","I2","R2","I3"]
+    }
+  ],
+  "cache": "Both programs start from independent copies of the same eight historical records for each stream. Rebind cache hits. Store a query only after the current private oracle verifies its result.",
+  "on_miss": "Run the frozen program. If it declines or its query fails the current verifier, rebind and execute the first archived verified step-8 fallback SQL for the same public contract. A failed cache hit is evicted and goes directly to fallback, following step 8. No new model call occurs.",
+  "archived_first_fallback": {"R2":"task_01","I3":"task_02","R3":"task_07","I2":"task_14"},
+  "predicted_per_stream": {
+    "concentrated": {"initial": {"cache":6,"builder":0,"fallback_replay":2,"verified":8}, "updated":{"cache":6,"builder":2,"fallback_replay":0,"verified":8}},
+    "diverse": {"initial": {"cache":4,"builder":0,"fallback_replay":4,"verified":8}, "updated":{"cache":4,"builder":4,"fallback_replay":0,"verified":8}}
+  },
+  "analysis": "Publish both blocks, all attempts, and departures from the predictions. The outcome is fallback entry count including failed replays. This contrast estimates neither elapsed time nor fresh model success or performance outside these four contracts.",
+  "input_sha256": {
+    "runs/dynamic-dev-20261118/verified_history.json":"ff8009fabc3652527c0b2d712668211f9bfc87d5fe4079474f925fc591c8254a",
+    "runs/update-dev-20261118/new_verified_history.json":"3aed29f4723fbb836358ee73e3983cac2e5805c6c5348629f0c610aa7929b921",
+    "runs/builder-dev-20261118/candidate-1.py":"178cd41b30e8d3b1a0b97201060a5b3a5186791d99928261b4f7cda8b99a5c85",
+    "runs/update-dev-20261118/update-candidate-1.py":"70151c4f5887cac964aa75feff93ed37ee2b7512068d496d5e7222f47bcbc006",
+    "runs/version-trial-20261118/summary.json":"3f71c5c2409e427676c33d0dc5d0733f364599a0b2c7ba60a01027215c80fe25"
+  }
+}

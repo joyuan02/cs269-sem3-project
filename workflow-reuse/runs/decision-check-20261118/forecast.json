@@ -1,0 +1,61 @@
+{
+  "horizon": 12,
+  "context_count": 12,
+  "candidate_success_assumption": "all_four",
+  "workload": "independent uniform draws with replacement over 12 known contexts",
+  "cells": [
+    {
+      "family": "revenue",
+      "layout": "v2",
+      "rule": "changed",
+      "base_rule_decline_seconds": 0.3960396000184119,
+      "base_rule_dynamic_witness_seconds": 4.771620400017127,
+      "original_layout_changed_rule_direct_seconds": 0.8269144999794662,
+      "seconds_saved_if_success": 4.340745500056073
+    },
+    {
+      "family": "inventory",
+      "layout": "v2",
+      "rule": "changed",
+      "base_rule_decline_seconds": 0.4035398000269197,
+      "base_rule_dynamic_witness_seconds": 3.6333710000035353,
+      "original_layout_changed_rule_direct_seconds": 0.8371216999948956,
+      "seconds_saved_if_success": 3.1997891000355594
+    },
+    {
+      "family": "revenue",
+      "layout": "v3",
+      "rule": "changed",
+      "base_rule_decline_seconds": 0.40459849999751896,
+      "base_rule_dynamic_witness_seconds": 4.1978459999663755,
+      "original_layout_changed_rule_direct_seconds": 0.8269144999794662,
+      "seconds_saved_if_success": 3.7755299999844283
+    },
+    {
+      "family": "inventory",
+      "layout": "v3",
+      "rule": "changed",
+      "base_rule_decline_seconds": 0.39246489998186007,
+      "base_rule_dynamic_witness_seconds": 3.1507758000516333,
+      "original_layout_changed_rule_direct_seconds": 0.8371216999948956,
+      "seconds_saved_if_success": 2.7061190000385977
+    }
+  ],
+  "all_four_seconds": 14.022183600114658,
+  "appearance_probability": 0.648004371985863,
+  "max_projected_saving_at_horizon_seconds": 14.022183600114658,
+  "expected_distinct_eligible_contexts": 2.592017487943452,
+  "expected_seconds_saved": 9.086436277662767,
+  "synthesis_proxy_seconds": 11.75,
+  "incumbent_validation_proxy_seconds": 6.570955000061076,
+  "candidate_validation_proxy_seconds": 8.290520333393943,
+  "update_cost_proxy_seconds": 26.61147533345502,
+  "choice": "initial",
+  "evidence_sha256": {
+    "runs/builder-dev-20261118/summary.json": "5be005411b1315e621b9b84a3fed6417300b0b0e6afa3807c70527ed36d74c2c",
+    "runs/update-dev-20261118/enrollment/revenue_new_schema/summary.json": "c4a27a640c655384e839f4de901dc40d7cfd0213d1281652af77b64c62ebb55b",
+    "runs/update-dev-20261118/enrollment/inventory_new_schema/summary.json": "3e6c66846f89b8ea0fd367e4a5c4ecb91a1007d33300be552d894bf19f4a4abd",
+    "runs/update-dev-20261118/enrollment/revenue_new_representation/summary.json": "d147fa0a2cc2aebed33a78a4762bea4423b1083c6e9f5f9ee8d712d9bff89588",
+    "runs/update-dev-20261118/enrollment/inventory_new_representation/summary.json": "0dcfcd656e14349d0911efbbbce71ee604980b222a7a806168c05cc455840801"
+  }
+}

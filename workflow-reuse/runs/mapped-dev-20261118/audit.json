@@ -1,0 +1,31 @@
+{
+  "status": "verified",
+  "episode_count": 24,
+  "verified_sql_replays": {
+    "native_cache": 8,
+    "mapped_cache": 8,
+    "mapped_builder": 8
+  },
+  "cache_hits_reconstructed": {
+    "native_cache": 0,
+    "mapped_cache": 6,
+    "mapped_builder": 6
+  },
+  "api_calls_from_attempt_logs": {
+    "native_cache": 8,
+    "mapped_cache": 2,
+    "mapped_builder": 0
+  },
+  "tokens_from_attempt_logs": 50327,
+  "stale_rules_rejected": [
+    "revenue_table_only_changed",
+    "inventory_column_only_changed",
+    "revenue_column_only_changed",
+    "inventory_table_only_changed"
+  ],
+  "prefix_records": 8,
+  "maps_compared_to_fixture_key": 4,
+  "archived_source_hashes_match": true,
+  "fallback_requests_reconstructed_from_public_history": true,
+  "per_policy_ledger_reconciled": true
+}

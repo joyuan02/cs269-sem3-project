@@ -1,0 +1,113 @@
+{
+  "request": {
+    "report_kind": "net_customer_revenue",
+    "parameters": {
+      "start": "2026-10-01T00:00:00",
+      "end": "2026-11-01T00:00:00"
+    },
+    "rules": {
+      "paid_state": "paid",
+      "refund_state": "succeeded",
+      "refund_time": "before_report_end",
+      "include_zero_customers": true
+    },
+    "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+  },
+  "documentation": "clients(client_key,label) lists every customer. client_key is the customer ID.\ninvoices(invoice_key,client_key,payment_state,placed_at,gross_major) contains one row per\norder. gross_major is a TEXT decimal amount in USD major units with exactly two decimal\nplaces (1 USD = 100 cents). credit_notes(credit_key,invoice_key,state,recorded_at,amount_major)\ncontains one row per refund; amount_major uses the same major-unit representation.\nSeveral refunds can refer to one invoice. payment_state is the order state; state in\ncredit_notes is the refund state. placed_at is the order timestamp, recorded_at the\nrefund timestamp. IDs are text, and timestamps are ISO-8601 in the same timezone.",
+  "schema": [
+    {
+      "name": "clients",
+      "ddl": "CREATE TABLE clients(client_key TEXT PRIMARY KEY,label TEXT NOT NULL)",
+      "columns": [
+        {
+          "name": "client_key",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "credit_notes",
+      "ddl": "CREATE TABLE credit_notes(credit_key TEXT PRIMARY KEY,invoice_key TEXT NOT NULL,\n              state TEXT NOT NULL,recorded_at TEXT NOT NULL,amount_major TEXT NOT NULL)",
+      "columns": [
+        {
+          "name": "credit_key",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "invoice_key",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "state",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "recorded_at",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "amount_major",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "invoices",
+      "ddl": "CREATE TABLE invoices(invoice_key TEXT PRIMARY KEY,client_key TEXT NOT NULL,\n              payment_state TEXT NOT NULL,placed_at TEXT NOT NULL,gross_major TEXT NOT NULL)",
+      "columns": [
+        {
+          "name": "invoice_key",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "client_key",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "payment_state",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "placed_at",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "gross_major",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    }
+  ],
+  "output_columns": [
+    "customer_id",
+    "net_cents"
+  ]
+}

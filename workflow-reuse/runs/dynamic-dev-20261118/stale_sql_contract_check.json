@@ -1,0 +1,26 @@
+{
+  "purpose": "matched_offline_stale_sql_check",
+  "api_calls": 0,
+  "cases": [
+    {
+      "case": "revenue_new_data",
+      "cache_hit": true,
+      "seed_sql_verified": true
+    },
+    {
+      "case": "revenue_new_contract",
+      "cache_hit": false,
+      "seed_sql_verified": false
+    },
+    {
+      "case": "inventory_new_data",
+      "cache_hit": true,
+      "seed_sql_verified": true
+    },
+    {
+      "case": "inventory_new_contract",
+      "cache_hit": false,
+      "seed_sql_verified": false
+    }
+  ]
+}

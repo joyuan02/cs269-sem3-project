@@ -1,0 +1,80 @@
+{
+  "design": "dispatch-report-heldout-v1",
+  "plan_sha256": "77d176447a0efa8585ec150091f34c9a2b9c2eaa6ab50b0947480c2d36b4b9cd",
+  "sources_sha256": {
+    "repro/heldout-plan.json": "77d176447a0efa8585ec150091f34c9a2b9c2eaa6ab50b0947480c2d36b4b9cd",
+    "repro/heldout_trial.py": "0bba4d57af14a696988c3a5aafc610c129b913900481ff3cd7e11a2275e53fb9",
+    "repro/heldout_fixtures.py": "cf85c7d2f7763a3c4e0f06cb9f2881ed8eb7d0a4f9f02af6a2bfe37e78b4a267",
+    "repro/schema_gate.py": "26cedd07066ccfa5bb91dfbc6d5afcbc7aa19952410d1b350bcc2b6f645d02bc",
+    "repro/sql_edit_transfer.py": "61b9598ceff390e329aef6ad4cb6aeca964def15aa21f41a70b697bb77e25e07",
+    "repro/transfer_fallback.py": "a39919c0535a912c67a48b6e8ad18fd81d0dd7a537b69efbd2e424936bd12b0a",
+    "repro/transfer_inputs.py": "cc5c4730baa3ad487440626e128805406b96c26df3e589e7cce1a40b95737205",
+    "repro/transfer_trial.py": "0590da318cdacbf267f47c1d98915477951b53f7f2dfbbf25fa42352e8a9493e",
+    "repro/transfer_costs.py": "b2e07b29a0bfa4f66fbb0eaf028c992b70ae803667f05f47a2c64574109ea9a1",
+    "repro/coverage_contrast.py": "70f2befdf589cfdc3814b566e7af8e5096bb3b715529392aeee1500b5c1db20e",
+    "engine.py": "252ec86887c6c05a15ae31f55c65089088ec2a56039bc78c138ea84e29fcc711",
+    "isolated_sql.py": "8a901a6496967498d7c87559aa15c9d1cd8ff0ac2beb975a3bc34a8c8f68f65e",
+    "sqlite_worker.py": "e6cf7265fd0fdcfcda4f36335b65bfcdf4b380c047100c50fc4062d852c7c34d",
+    "fixtures.py": "8032f81f2ef1f213feac746b161e3a709597e12d58bbfeb8c0e6768e567ba592",
+    "dynamic_sql.py": "20b0a18c5fa89e2d83c76c8c2ca264d7d6f9bd7ba524b89935a725b1b2db35b5",
+    "run_dynamic_pilot.py": "c9f78825299a4b379a4eb61f919805be3f41a2509faef6be7a66f0d2da3f3aca",
+    "../skill-reuse/scripts/run_solver_once.py": "312b51a5b0adb5ab5d8d4fb9d04ae6c45e43ea4f6583d98b2bd5b83bcf4f42c5"
+  },
+  "preflight": {
+    "prior_edit_cases": [
+      {
+        "cell": "R2",
+        "prepares": false,
+        "edit_outcome": "sql_query",
+        "local_seconds": 1.425572199979797,
+        "source_receipts_sha256": [
+          "955efc395021cf19496bf24668d240970d04be13ab7852f29cea957ea8d39d92"
+        ]
+      },
+      {
+        "cell": "I3",
+        "prepares": true,
+        "edit_outcome": "verified",
+        "local_seconds": 0.9209454999654554,
+        "source_receipts_sha256": []
+      },
+      {
+        "cell": "I2",
+        "prepares": false,
+        "edit_outcome": "sql_query",
+        "local_seconds": 1.3161548000061885,
+        "source_receipts_sha256": [
+          "5279635f92f94dd0f8c42b175e2a4c5479a5bcf2ec1a181c65925fe90796febd"
+        ]
+      },
+      {
+        "cell": "R3",
+        "prepares": false,
+        "edit_outcome": "sql_query",
+        "local_seconds": 1.329628499923274,
+        "source_receipts_sha256": [
+          "040ad91d1358a4df8504b23ca50af19d9136c0d30969686e944ec871158b411d"
+        ]
+      }
+    ],
+    "prior_successes_among_preparable": 1,
+    "prior_preparable": 1,
+    "estimated_success_if_preparable": 0.6666666666666666,
+    "historical_wait_seconds": 3.1714999999967404,
+    "local_attempt_cost_proxy_seconds": 1.3228916499647312,
+    "estimated_net_seconds_saved": 0.7914416833664291,
+    "historical_waits_sha256": "0dcb2e838645fbe69008e3d5a613540dc90036469f848761566b21831a65c246",
+    "step12_summary_sha256": "2379bb499cdda4418f56cfbea2d6684fe2a90f2e3eb68e516864c0b3395ab059",
+    "history_model": "gpt-6.1-sol",
+    "history_effort": "low",
+    "history_ended_utc": "2026-11-19T05:25:14.063721+00:00"
+  },
+  "fallback_config": {
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "max_output_tokens": 4096,
+    "max_attempts": 2,
+    "request_limit_seconds": 80.0,
+    "automatic_transport_retries": 0
+  }
+}

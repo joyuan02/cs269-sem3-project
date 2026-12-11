@@ -1,0 +1,67 @@
+{
+  "attempt": 1,
+  "call_count": 1,
+  "invocation_status": "completed",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-11-20T01:13:48.663208+00:00",
+    "http_status": 200,
+    "request_id": "req_7342156c906b44c6997efda23f7063ee",
+    "transport_status": "response_received",
+    "wall_seconds": 2.25,
+    "finished_at_utc": "2026-11-20T01:13:50.913895+00:00",
+    "call_elapsed_seconds": 2.25,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_07e9f9cc405416df016aff9ed3d40087d0ac6e6b94555bcfba",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 4073,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 4070
+      },
+      "output_tokens": 146,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4219
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1795137236,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 4073,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 4070
+    },
+    "output_tokens": 146,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4219
+  },
+  "execution_status": "executed",
+  "query": {
+    "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+    "parameters": {
+      "cutoff": "2027-12-09T14:07:51"
+    }
+  },
+  "status": "verified",
+  "verified": true
+}

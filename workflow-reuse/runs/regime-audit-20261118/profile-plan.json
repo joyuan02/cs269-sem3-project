@@ -1,0 +1,14 @@
+{
+  "question": "Could scheduling the same regression checks differently make this update worth testing again on the full known menu?",
+  "locked_before_profiling": true,
+  "historical_forecast": "../decision-check-20261118/forecast.json",
+  "forecast_cost_of_one_synthesis_seconds": 11.75,
+  "estimated_saving_if_all_four_distinct_cells_arrive_seconds": 14.0221836,
+  "estimated_saving_for_12_iid_uniform_arrivals_seconds": 9.0864363,
+  "bank": "The same ten incumbent tasks and ten candidate tasks used in the original update",
+  "checks_must_match_archive": true,
+  "execution": "Two matched order blocks of serial and four-worker validation; only this experiment uses the local worker during timing.",
+  "favorable_hybrid_seconds": "max(historical synthesis duration, incumbent bank duration) + candidate bank duration, before remaining orchestration",
+  "evidence_gate": "Consider a separately costed live parallel-synthesis trial on a fresh full-menu stream only if the four-worker favorable hybrid using 11.75 seconds is cheaper than the all-four forecast in both order blocks.",
+  "interpretation": "This gate concerns the modified update schedule. It is not a measured end-to-end cost, a service guarantee, or a forecast that traffic will actually cover all four cells."
+}

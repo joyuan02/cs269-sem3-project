@@ -1,0 +1,23 @@
+{
+  "design": "single-insertion-transfer-v1",
+  "question": "Before paying to revise a query builder, how much of its benefit can a cheap edit of previously verified SQL recover?",
+  "information": "All three policies start with the same eight base-rule witnesses and have access to the same two previously recorded initial-builder v1 rule-change diagnoses. No policy receives an answer for a changed rule on v2 or v3. The updated program is the previously promoted one; its original cost is charged once.",
+  "arms": ["initial", "edit", "updated"],
+  "policy": "For every arm, try a verified cached query first, otherwise the arm's frozen builder. Only the edit arm may try one transferred insertion after a builder decline: learn it by comparing two witnessed queries from the same initial builder, insert it at the unique best bilateral token anchor in the target layout's prior base-rule query (minimum two tokens on each side). No handwritten business terms, identifier translation, or result-guided edits. Bind fresh parameters; failed edits pay for execution. All arms have the same model fallback and only cache a verified result.",
+  "cells": {"R2":["revenue","v2"],"R3":["revenue","v3"],"I2":["inventory","v2"],"I3":["inventory","v3"]},
+  "stream": [
+    ["R2",120190301,["initial","edit","updated"]],
+    ["I3",120190302,["edit","updated","initial"]],
+    ["I2",120190303,["updated","initial","edit"]],
+    ["R3",120190304,["updated","edit","initial"]],
+    ["I2",120190305,["edit","initial","updated"]],
+    ["R2",120190306,["initial","updated","edit"]],
+    ["R3",120190307,["edit","updated","initial"]],
+    ["I3",120190308,["updated","initial","edit"]]
+  ],
+  "setting": "Eight new databases, canonical public schema names, changed rule throughout, two different seeds for each of the four eligible contracts. The archived experimenters have already studied these four contracts. This is a controlled development comparison, not validation on newly discovered contracts.",
+  "prediction": "On first appearances the initial program is expected to decline four times; the updated program should solve all four. Among the first four, the edit has a plausible success on inventory/v3, whose reservation identifiers persisted; column or table names changed in the other three. Outcomes can disagree. On repeats expect cache hits after a successful first report.",
+  "clock": "Episode wall time starts before public inspection and ends after verification and cache/history maintenance. Fixture generation, post-run auditing and result publication are excluded. Include live fallback and repair; capped failure costs 180 seconds and is reported separately. Initial deployment cost is zero from the existing-version checkpoint, edit setup is freshly timed (including loading its source examples), full update uses its original measured 27.5487756 seconds. Also report edit cost if the two prior v1 rule diagnoses had to be acquired. Programmer implementation time is excluded for every arm.",
+  "decision": "Compare total time only alongside counts of verified reports. A single stream and one service realization cannot establish a general speed ranking. Do not tune the edit or discard timing outliers based on the run. Record live and receipt-replayed outcomes separately.",
+  "if_service_unavailable": "Keep any partial live receipts. For a separate mechanism-only run, execute verified historical fallback SQL from step 8 after an actual fallback; label it historical replay and omit live wall-time claims."
+}

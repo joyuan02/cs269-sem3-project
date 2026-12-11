@@ -1,0 +1,22 @@
+[
+  {
+    "base": "revenue_new_schema_fresh",
+    "changed": "revenue_schema_and_contract",
+    "snapshot": "874c151a2b660df7ba280a9dea5e8fe827bafcd31d3c4fd17f871b820f062592"
+  },
+  {
+    "base": "revenue_new_representation",
+    "changed": "revenue_representation_and_contract",
+    "snapshot": "55277c0c881c47f4e79ee362949a315a7798b647557ee6e803cb7b8ec9638286"
+  },
+  {
+    "base": "inventory_new_schema_fresh",
+    "changed": "inventory_schema_and_contract",
+    "snapshot": "a681a7987bd45c212212da7b8920cbd2176da3ff550326d47d8f05fd604f3722"
+  },
+  {
+    "base": "inventory_new_representation",
+    "changed": "inventory_representation_and_contract",
+    "snapshot": "29bb538d1ce5bf0555932abf588374cc7371af510fadd8fd46c61508157be221"
+  }
+]

@@ -1,0 +1,2418 @@
+{
+  "status": "completed",
+  "mode": "live",
+  "lock_sha256": "2f2ad7bd770776c5325e3931e2e98235dd12c32ec7330427fd832f84052af87e",
+  "worker": "sha256:beb1087c938540d469543218cd47ce157bb49c6f6198fcb3821e675a5cd24b8d",
+  "model": "gpt-6.1-sol",
+  "rows": [
+    {
+      "block": "A",
+      "position": 1,
+      "layout": "direct",
+      "seed": 430201,
+      "arm": "direct",
+      "db_sha256": "0124b8794e12ca96315d00c4681adcf212a434b6fdcc7397515e209cd97d1137",
+      "oracle_sha256": "d505cfc407172657db67dfd5a9b6cc2672cb23933de00290885dd0efd23a0c1b",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end\n    AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "d505cfc407172657db67dfd5a9b6cc2672cb23933de00290885dd0efd23a0c1b",
+        "public_key": "7cd75c550f094dd34d8963afc0622bcfd210802faaea7a00b76e7c0a75792f2f",
+        "parameters": {
+          "start": "2028-05-02T01:10:17",
+          "end": "2028-05-04T01:10:17"
+        }
+      },
+      "elapsed_seconds": 4.910259600030258,
+      "capped_seconds": 4.910259600030258,
+      "time_to_witness_seconds": 4.907372300047427,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 3.5800039768218994e-05,
+          "elapsed_seconds": 0.0012063999893143773
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 4.393077800050378,
+          "elapsed_seconds": 0.514274499961175,
+          "worker": {
+            "sql_elapsed_seconds": 0.0006249819999979422,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.5140999000286683,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 4.907358200056478,
+          "elapsed_seconds": 1.479999627918005e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 1,
+      "layout": "direct",
+      "seed": 430201,
+      "arm": "always_edit",
+      "db_sha256": "0124b8794e12ca96315d00c4681adcf212a434b6fdcc7397515e209cd97d1137",
+      "oracle_sha256": "d505cfc407172657db67dfd5a9b6cc2672cb23933de00290885dd0efd23a0c1b",
+      "semantic": {
+        "route": "edit",
+        "cache_hit": false,
+        "edit_outcome": "verified",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "proposal_sha256": "e7aee73907796f764c0ad9e2596dcebf5961bfeef5cb41d5234e5234fd8a1e37",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "d505cfc407172657db67dfd5a9b6cc2672cb23933de00290885dd0efd23a0c1b",
+        "public_key": "7cd75c550f094dd34d8963afc0622bcfd210802faaea7a00b76e7c0a75792f2f",
+        "parameters": {
+          "start": "2028-05-02T01:10:17",
+          "end": "2028-05-04T01:10:17"
+        }
+      },
+      "elapsed_seconds": 0.5970540000125766,
+      "capped_seconds": 0.5970540000125766,
+      "time_to_witness_seconds": 0.5968951999675483,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.7399975806474686e-05,
+          "elapsed_seconds": 0.0011425999691709876
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0014941999688744545,
+          "elapsed_seconds": 0.5953794000670314,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005733240000012074,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.5951889000134543,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.5968790999613702,
+          "elapsed_seconds": 1.6700010746717453e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 1,
+      "layout": "direct",
+      "seed": 430201,
+      "arm": "schema_gate",
+      "db_sha256": "0124b8794e12ca96315d00c4681adcf212a434b6fdcc7397515e209cd97d1137",
+      "oracle_sha256": "d505cfc407172657db67dfd5a9b6cc2672cb23933de00290885dd0efd23a0c1b",
+      "semantic": {
+        "route": "edit",
+        "cache_hit": false,
+        "edit_outcome": "verified",
+        "public_schema_prepares": true,
+        "attempts": [],
+        "tried_edit_sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "proposal_sha256": "e7aee73907796f764c0ad9e2596dcebf5961bfeef5cb41d5234e5234fd8a1e37",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "d505cfc407172657db67dfd5a9b6cc2672cb23933de00290885dd0efd23a0c1b",
+        "public_key": "7cd75c550f094dd34d8963afc0622bcfd210802faaea7a00b76e7c0a75792f2f",
+        "parameters": {
+          "start": "2028-05-02T01:10:17",
+          "end": "2028-05-04T01:10:17"
+        }
+      },
+      "elapsed_seconds": 0.5201590999495238,
+      "capped_seconds": 0.5201590999495238,
+      "time_to_witness_seconds": 0.5200286000035703,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 3.1800009310245514e-05,
+          "elapsed_seconds": 0.0012052999809384346
+        },
+        {
+          "operation": "prepare_public_schema",
+          "status": "ok",
+          "started_seconds": 0.0016070000128820539,
+          "elapsed_seconds": 0.00041529990267008543
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0020531999180093408,
+          "elapsed_seconds": 0.5179521000245586,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005703869999997835,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.5177709000417963,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.5200138000072911,
+          "elapsed_seconds": 1.550000160932541e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 2,
+      "layout": "renamed",
+      "seed": 430202,
+      "arm": "always_edit",
+      "db_sha256": "2729e8a94845cd52bea6d3b5d8e0a6a410f00280995a6e6987c28c12e93e08b7",
+      "oracle_sha256": "7dc0b70557ac7c988c19b518314d8c730f321c5b59a7d2600aee75c5ffc599a5",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "sql_query",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": "WITH selected AS (\n  SELECT depot_id AS warehouse_id, COUNT(*) AS shipment_count\n  FROM dispatch_records\n  WHERE dispatch_state = 'dispatched'\n    AND departure_time >= :start\n    AND departure_time < :end AND dispatched_at <= promised_at\n  GROUP BY depot_id\n)\nSELECT w.depot_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM depots AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.depot_id\nORDER BY w.depot_id ASC",
+        "proposal_sha256": "2e07c08047b3356c3bb161ab5cbb126d56573b3354e38fb863dc1e6d909d36a5",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT depot_id, COUNT(*) AS shipment_count\n  FROM dispatch_records\n  WHERE dispatch_state = 'dispatched'\n    AND departure_time >= :start\n    AND departure_time < :end\n    AND departure_time <= commitment_time\n  GROUP BY depot_id\n)\nSELECT w.depot_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM depots AS w\nLEFT JOIN selected AS s ON s.depot_id = w.depot_id\nORDER BY w.depot_id ASC",
+        "report_sha256": "7dc0b70557ac7c988c19b518314d8c730f321c5b59a7d2600aee75c5ffc599a5",
+        "public_key": "a42a150641e0dea5ca23237ad23eb45ae19142380144f55f40bf16029fe7ab44",
+        "parameters": {
+          "start": "2031-05-07T05:53:33",
+          "end": "2031-05-14T05:53:33"
+        }
+      },
+      "elapsed_seconds": 5.108496000058949,
+      "capped_seconds": 5.108496000058949,
+      "time_to_witness_seconds": 5.105479700025171,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 4.47999918833375e-05,
+          "elapsed_seconds": 0.001303300028666854
+        },
+        {
+          "operation": "execute",
+          "status": "error",
+          "error_type": "IsolatedSqlError",
+          "started_seconds": 0.0016925000818446279,
+          "elapsed_seconds": 0.511163399904035,
+          "worker": {
+            "sql_elapsed_seconds": 0.0006051770000006229,
+            "sql_statements": 0,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.5110895000398159,
+            "worker_status": "query"
+          }
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 4.548326799995266,
+          "elapsed_seconds": 0.5571268000639975,
+          "worker": {
+            "sql_elapsed_seconds": 0.0007237260000003687,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.5569403000408784,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 5.105461800005287,
+          "elapsed_seconds": 1.8600025214254856e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 2,
+      "layout": "renamed",
+      "seed": 430202,
+      "arm": "schema_gate",
+      "db_sha256": "2729e8a94845cd52bea6d3b5d8e0a6a410f00280995a6e6987c28c12e93e08b7",
+      "oracle_sha256": "7dc0b70557ac7c988c19b518314d8c730f321c5b59a7d2600aee75c5ffc599a5",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "schema_rejected",
+        "public_schema_prepares": false,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": null,
+        "proposal_sha256": "2e07c08047b3356c3bb161ab5cbb126d56573b3354e38fb863dc1e6d909d36a5",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT depot_id, COUNT(*) AS shipment_count\n  FROM dispatch_records\n  WHERE dispatch_state = 'dispatched'\n    AND departure_time >= :start\n    AND departure_time < :end\n    AND departure_time <= commitment_time\n  GROUP BY depot_id\n)\nSELECT w.depot_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM depots AS w\nLEFT JOIN selected AS s ON s.depot_id = w.depot_id\nORDER BY w.depot_id ASC",
+        "report_sha256": "7dc0b70557ac7c988c19b518314d8c730f321c5b59a7d2600aee75c5ffc599a5",
+        "public_key": "a42a150641e0dea5ca23237ad23eb45ae19142380144f55f40bf16029fe7ab44",
+        "parameters": {
+          "start": "2031-05-07T05:53:33",
+          "end": "2031-05-14T05:53:33"
+        }
+      },
+      "elapsed_seconds": 4.669593499973416,
+      "capped_seconds": 4.669593499973416,
+      "time_to_witness_seconds": 4.666918699978851,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.5699962861835957e-05,
+          "elapsed_seconds": 0.001209600013680756
+        },
+        {
+          "operation": "prepare_public_schema",
+          "status": "ok",
+          "started_seconds": 0.0016194999916478992,
+          "elapsed_seconds": 0.000354300020262599
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 4.140192899969406,
+          "elapsed_seconds": 0.5267055000877008,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005543449999976247,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.5265309000387788,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 4.66690449998714,
+          "elapsed_seconds": 1.5600002370774746e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 2,
+      "layout": "renamed",
+      "seed": 430202,
+      "arm": "direct",
+      "db_sha256": "2729e8a94845cd52bea6d3b5d8e0a6a410f00280995a6e6987c28c12e93e08b7",
+      "oracle_sha256": "7dc0b70557ac7c988c19b518314d8c730f321c5b59a7d2600aee75c5ffc599a5",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT depot_id, COUNT(*) AS shipment_count\n  FROM dispatch_records\n  WHERE dispatch_state = 'dispatched'\n    AND departure_time >= :start\n    AND departure_time < :end\n    AND departure_time <= commitment_time\n  GROUP BY depot_id\n)\nSELECT w.depot_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM depots AS w\nLEFT JOIN selected AS s ON s.depot_id = w.depot_id\nORDER BY w.depot_id ASC",
+        "report_sha256": "7dc0b70557ac7c988c19b518314d8c730f321c5b59a7d2600aee75c5ffc599a5",
+        "public_key": "a42a150641e0dea5ca23237ad23eb45ae19142380144f55f40bf16029fe7ab44",
+        "parameters": {
+          "start": "2031-05-07T05:53:33",
+          "end": "2031-05-14T05:53:33"
+        }
+      },
+      "elapsed_seconds": 3.5708608999848366,
+      "capped_seconds": 3.5708608999848366,
+      "time_to_witness_seconds": 3.5656557999318466,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 6.029999349266291e-05,
+          "elapsed_seconds": 0.001297399983741343
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 3.0568698999704793,
+          "elapsed_seconds": 0.5087662000441924,
+          "worker": {
+            "sql_elapsed_seconds": 0.00043146800000215535,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.5084663999732584,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 3.5656412999378517,
+          "elapsed_seconds": 1.5099998563528061e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 3,
+      "layout": "deadline_shadow",
+      "seed": 430203,
+      "arm": "schema_gate",
+      "db_sha256": "a92ace97bcf0c0c4917fab2a9f2be2dddb2cb17d4711706ee4611383b575a9c4",
+      "oracle_sha256": "ee83db28399b8d0c20849cb2cec0aae08d8a6c9cfe545c8b8543170194a20847",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "wrong_report",
+        "public_schema_prepares": true,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "proposal_sha256": "e7aee73907796f764c0ad9e2596dcebf5961bfeef5cb41d5234e5234fd8a1e37",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end\n    AND dispatched_at <= service_due_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "ee83db28399b8d0c20849cb2cec0aae08d8a6c9cfe545c8b8543170194a20847",
+        "public_key": "8680ee9d347e1332ee6087eb822ecdfb0a05111da5948201360b7240b0d5b3d7",
+        "parameters": {
+          "start": "2027-09-17T13:57:00",
+          "end": "2027-09-26T13:57:00"
+        }
+      },
+      "elapsed_seconds": 5.67695230001118,
+      "capped_seconds": 5.67695230001118,
+      "time_to_witness_seconds": 5.673846999998204,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 3.77000542357564e-05,
+          "elapsed_seconds": 0.0011582999723032117
+        },
+        {
+          "operation": "prepare_public_schema",
+          "status": "ok",
+          "started_seconds": 0.0015085000777617097,
+          "elapsed_seconds": 0.0003380000125616789
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0018726000562310219,
+          "elapsed_seconds": 0.5054330999264494,
+          "worker": {
+            "sql_elapsed_seconds": 0.00048637100000092914,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.505245600012131,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.50731050001923,
+          "elapsed_seconds": 6.900052540004253e-06
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 5.133837000001222,
+          "elapsed_seconds": 0.5399870000546798,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005212339999971505,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.5396702999714762,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 5.673830799991265,
+          "elapsed_seconds": 1.680001150816679e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 3,
+      "layout": "deadline_shadow",
+      "seed": 430203,
+      "arm": "direct",
+      "db_sha256": "a92ace97bcf0c0c4917fab2a9f2be2dddb2cb17d4711706ee4611383b575a9c4",
+      "oracle_sha256": "ee83db28399b8d0c20849cb2cec0aae08d8a6c9cfe545c8b8543170194a20847",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end\n    AND dispatched_at <= service_due_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "ee83db28399b8d0c20849cb2cec0aae08d8a6c9cfe545c8b8543170194a20847",
+        "public_key": "8680ee9d347e1332ee6087eb822ecdfb0a05111da5948201360b7240b0d5b3d7",
+        "parameters": {
+          "start": "2027-09-17T13:57:00",
+          "end": "2027-09-26T13:57:00"
+        }
+      },
+      "elapsed_seconds": 3.5739936999743804,
+      "capped_seconds": 3.5739936999743804,
+      "time_to_witness_seconds": 3.572191199986264,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.220005262643099e-05,
+          "elapsed_seconds": 0.0019344999454915524
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 3.0769900999730453,
+          "elapsed_seconds": 0.49518189998343587,
+          "worker": {
+            "sql_elapsed_seconds": 0.0004770419999999831,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4949997999938205,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 3.572177099995315,
+          "elapsed_seconds": 1.4699995517730713e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 3,
+      "layout": "deadline_shadow",
+      "seed": 430203,
+      "arm": "always_edit",
+      "db_sha256": "a92ace97bcf0c0c4917fab2a9f2be2dddb2cb17d4711706ee4611383b575a9c4",
+      "oracle_sha256": "ee83db28399b8d0c20849cb2cec0aae08d8a6c9cfe545c8b8543170194a20847",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "wrong_report",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "proposal_sha256": "e7aee73907796f764c0ad9e2596dcebf5961bfeef5cb41d5234e5234fd8a1e37",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end\n    AND dispatched_at <= service_due_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "ee83db28399b8d0c20849cb2cec0aae08d8a6c9cfe545c8b8543170194a20847",
+        "public_key": "8680ee9d347e1332ee6087eb822ecdfb0a05111da5948201360b7240b0d5b3d7",
+        "parameters": {
+          "start": "2027-09-17T13:57:00",
+          "end": "2027-09-26T13:57:00"
+        }
+      },
+      "elapsed_seconds": 4.423546200036071,
+      "capped_seconds": 4.423546200036071,
+      "time_to_witness_seconds": 4.420761400018819,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.4900073185563087e-05,
+          "elapsed_seconds": 0.0011005999986082315
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0014528000028803945,
+          "elapsed_seconds": 0.4940481000812724,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005393309999988105,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.49387500004377216,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.4955052000004798,
+          "elapsed_seconds": 5.800044164061546e-06
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 3.9269502999959514,
+          "elapsed_seconds": 0.49379330000374466,
+          "worker": {
+            "sql_elapsed_seconds": 0.0008233399999966196,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4936291000340134,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 4.420748100033961,
+          "elapsed_seconds": 1.3899989426136017e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 4,
+      "layout": "split_deadline",
+      "seed": 430204,
+      "arm": "direct",
+      "db_sha256": "abea655dce25ffcffebaceb14e75eeabc20293b03a6a69da8442d36f397bab2b",
+      "oracle_sha256": "ddf8573930b8ca8509bda5d68f3c88dd11f8f523806fe6dc88abc5db02fef2a5",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT s.warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments AS s\n  JOIN service_commitments AS c ON c.shipment_id = s.shipment_id\n  WHERE s.state = 'dispatched'\n    AND s.dispatched_at >= :start\n    AND s.dispatched_at < :end\n    AND s.dispatched_at <= c.service_due_at\n  GROUP BY s.warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "ddf8573930b8ca8509bda5d68f3c88dd11f8f523806fe6dc88abc5db02fef2a5",
+        "public_key": "26d150f50d7626f168f9d64937b3f9ce16f5dd0bf191c544ea5595b96237bf7c",
+        "parameters": {
+          "start": "2028-12-04T00:30:25",
+          "end": "2028-12-13T00:30:25"
+        }
+      },
+      "elapsed_seconds": 4.187882800004445,
+      "capped_seconds": 4.187882800004445,
+      "time_to_witness_seconds": 4.184682999970391,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 3.9899954572319984e-05,
+          "elapsed_seconds": 0.0015556999715045094
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 3.699350000009872,
+          "elapsed_seconds": 0.4853092998964712,
+          "worker": {
+            "sql_elapsed_seconds": 0.000570242000001997,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4848897000774741,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 4.184668199974112,
+          "elapsed_seconds": 1.550000160932541e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 4,
+      "layout": "split_deadline",
+      "seed": 430204,
+      "arm": "schema_gate",
+      "db_sha256": "abea655dce25ffcffebaceb14e75eeabc20293b03a6a69da8442d36f397bab2b",
+      "oracle_sha256": "ddf8573930b8ca8509bda5d68f3c88dd11f8f523806fe6dc88abc5db02fef2a5",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "schema_rejected",
+        "public_schema_prepares": false,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": null,
+        "proposal_sha256": "0bf4160096f7234c6ca09640b53249689e43fda80963408d3772478ed63131c1",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT s.warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments AS s\n  JOIN service_commitments AS c ON c.shipment_id = s.shipment_id\n  WHERE s.state = 'dispatched'\n    AND s.dispatched_at >= :start\n    AND s.dispatched_at < :end\n    AND s.dispatched_at <= c.service_due_at\n  GROUP BY s.warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "ddf8573930b8ca8509bda5d68f3c88dd11f8f523806fe6dc88abc5db02fef2a5",
+        "public_key": "26d150f50d7626f168f9d64937b3f9ce16f5dd0bf191c544ea5595b96237bf7c",
+        "parameters": {
+          "start": "2028-12-04T00:30:25",
+          "end": "2028-12-13T00:30:25"
+        }
+      },
+      "elapsed_seconds": 4.546110499999486,
+      "capped_seconds": 4.546110499999486,
+      "time_to_witness_seconds": 4.539698499953374,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.3699947632849216e-05,
+          "elapsed_seconds": 0.001160199986770749
+        },
+        {
+          "operation": "prepare_public_schema",
+          "status": "ok",
+          "started_seconds": 0.0015677999472245574,
+          "elapsed_seconds": 0.00046090001706033945
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 4.055673299939372,
+          "elapsed_seconds": 0.48400409996975213,
+          "worker": {
+            "sql_elapsed_seconds": 0.0004752890000006005,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4838163999374956,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 4.539682799950242,
+          "elapsed_seconds": 1.6300007700920105e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 4,
+      "layout": "split_deadline",
+      "seed": 430204,
+      "arm": "always_edit",
+      "db_sha256": "abea655dce25ffcffebaceb14e75eeabc20293b03a6a69da8442d36f397bab2b",
+      "oracle_sha256": "ddf8573930b8ca8509bda5d68f3c88dd11f8f523806fe6dc88abc5db02fef2a5",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "sql_query",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  JOIN service_commitments AS c USING (shipment_id)\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "proposal_sha256": "0bf4160096f7234c6ca09640b53249689e43fda80963408d3772478ed63131c1",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT s.warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments AS s\n  JOIN service_commitments AS c ON c.shipment_id = s.shipment_id\n  WHERE s.state = 'dispatched'\n    AND s.dispatched_at >= :start\n    AND s.dispatched_at < :end\n    AND s.dispatched_at <= c.service_due_at\n  GROUP BY s.warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "ddf8573930b8ca8509bda5d68f3c88dd11f8f523806fe6dc88abc5db02fef2a5",
+        "public_key": "26d150f50d7626f168f9d64937b3f9ce16f5dd0bf191c544ea5595b96237bf7c",
+        "parameters": {
+          "start": "2028-12-04T00:30:25",
+          "end": "2028-12-13T00:30:25"
+        }
+      },
+      "elapsed_seconds": 4.708008199930191,
+      "capped_seconds": 4.708008199930191,
+      "time_to_witness_seconds": 4.705238099908456,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 3.639992792159319e-05,
+          "elapsed_seconds": 0.001711999997496605
+        },
+        {
+          "operation": "execute",
+          "status": "error",
+          "error_type": "IsolatedSqlError",
+          "started_seconds": 0.0021893999073654413,
+          "elapsed_seconds": 0.5149707000236958,
+          "worker": {
+            "sql_elapsed_seconds": 0.0003327869999978361,
+            "sql_statements": 0,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.514876400004141,
+            "worker_status": "query"
+          }
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 4.195234299986623,
+          "elapsed_seconds": 0.5099854000145569,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005109079999954247,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.5097587000345811,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 4.705224699922837,
+          "elapsed_seconds": 1.4099990949034691e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 5,
+      "layout": "direct",
+      "seed": 430205,
+      "arm": "schema_gate",
+      "db_sha256": "f0aebdf7c5ea83a841d51495844ec7d157f9acf6feefa9031000ed705720e082",
+      "oracle_sha256": "f174a03ddce158cda8fc2e8a6cf6c170c1f50c21fca8074b86d88d4ec9510d1b",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "f174a03ddce158cda8fc2e8a6cf6c170c1f50c21fca8074b86d88d4ec9510d1b",
+        "public_key": "7cd75c550f094dd34d8963afc0622bcfd210802faaea7a00b76e7c0a75792f2f",
+        "parameters": {
+          "start": "2030-12-08T15:13:49",
+          "end": "2030-12-10T15:13:49"
+        }
+      },
+      "elapsed_seconds": 0.4698875000467524,
+      "capped_seconds": 0.4698875000467524,
+      "time_to_witness_seconds": 0.46978499996475875,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 4.169996827840805e-05,
+          "elapsed_seconds": 0.0013584999833256006
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0015579999890178442,
+          "elapsed_seconds": 0.46821159997489303,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005210650000009309,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.46808179991785437,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.4697732999920845,
+          "elapsed_seconds": 1.2199976481497288e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 5,
+      "layout": "direct",
+      "seed": 430205,
+      "arm": "always_edit",
+      "db_sha256": "f0aebdf7c5ea83a841d51495844ec7d157f9acf6feefa9031000ed705720e082",
+      "oracle_sha256": "f174a03ddce158cda8fc2e8a6cf6c170c1f50c21fca8074b86d88d4ec9510d1b",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "f174a03ddce158cda8fc2e8a6cf6c170c1f50c21fca8074b86d88d4ec9510d1b",
+        "public_key": "7cd75c550f094dd34d8963afc0622bcfd210802faaea7a00b76e7c0a75792f2f",
+        "parameters": {
+          "start": "2030-12-08T15:13:49",
+          "end": "2030-12-10T15:13:49"
+        }
+      },
+      "elapsed_seconds": 0.501765500055626,
+      "capped_seconds": 0.501765500055626,
+      "time_to_witness_seconds": 0.5016521000070497,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.7300091460347176e-05,
+          "elapsed_seconds": 0.0017303000204265118
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0019627000438049436,
+          "elapsed_seconds": 0.49967140005901456,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005670640000090543,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4995048000710085,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.501638500019908,
+          "elapsed_seconds": 1.4099990949034691e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 5,
+      "layout": "direct",
+      "seed": 430205,
+      "arm": "direct",
+      "db_sha256": "f0aebdf7c5ea83a841d51495844ec7d157f9acf6feefa9031000ed705720e082",
+      "oracle_sha256": "f174a03ddce158cda8fc2e8a6cf6c170c1f50c21fca8074b86d88d4ec9510d1b",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end\n    AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "f174a03ddce158cda8fc2e8a6cf6c170c1f50c21fca8074b86d88d4ec9510d1b",
+        "public_key": "7cd75c550f094dd34d8963afc0622bcfd210802faaea7a00b76e7c0a75792f2f",
+        "parameters": {
+          "start": "2030-12-08T15:13:49",
+          "end": "2030-12-10T15:13:49"
+        }
+      },
+      "elapsed_seconds": 0.5383274999912828,
+      "capped_seconds": 0.5383274999912828,
+      "time_to_witness_seconds": 0.5382422000402585,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.720009069889784e-05,
+          "elapsed_seconds": 0.0011113999644294381
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0012919000582769513,
+          "elapsed_seconds": 0.5369361999910325,
+          "worker": {
+            "sql_elapsed_seconds": 0.0006343400000048405,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.5368187999119982,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.5382317000767216,
+          "elapsed_seconds": 1.0999967344105244e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 6,
+      "layout": "deadline_shadow",
+      "seed": 430206,
+      "arm": "always_edit",
+      "db_sha256": "088911af0dc40d140c290f0278326242ba5b30eda6e86db973800b63c755eafb",
+      "oracle_sha256": "2b6c9819ab0a361de57a9a5e784fc75740de00fb12e63fbcf6803abe7d7bad5a",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end\n    AND dispatched_at <= service_due_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "2b6c9819ab0a361de57a9a5e784fc75740de00fb12e63fbcf6803abe7d7bad5a",
+        "public_key": "8680ee9d347e1332ee6087eb822ecdfb0a05111da5948201360b7240b0d5b3d7",
+        "parameters": {
+          "start": "2028-11-07T11:37:43",
+          "end": "2028-11-16T11:37:43"
+        }
+      },
+      "elapsed_seconds": 0.5284842998953536,
+      "capped_seconds": 0.5284842998953536,
+      "time_to_witness_seconds": 0.5283603999996558,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 4.569999873638153e-05,
+          "elapsed_seconds": 0.0013340999139472842
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0015494999242946506,
+          "elapsed_seconds": 0.526793000055477,
+          "worker": {
+            "sql_elapsed_seconds": 0.0007272770000099626,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.526623799931258,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.5283471998991445,
+          "elapsed_seconds": 1.370010431855917e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 6,
+      "layout": "deadline_shadow",
+      "seed": 430206,
+      "arm": "direct",
+      "db_sha256": "088911af0dc40d140c290f0278326242ba5b30eda6e86db973800b63c755eafb",
+      "oracle_sha256": "2b6c9819ab0a361de57a9a5e784fc75740de00fb12e63fbcf6803abe7d7bad5a",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end\n    AND dispatched_at <= service_due_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "2b6c9819ab0a361de57a9a5e784fc75740de00fb12e63fbcf6803abe7d7bad5a",
+        "public_key": "8680ee9d347e1332ee6087eb822ecdfb0a05111da5948201360b7240b0d5b3d7",
+        "parameters": {
+          "start": "2028-11-07T11:37:43",
+          "end": "2028-11-16T11:37:43"
+        }
+      },
+      "elapsed_seconds": 0.5177982000168413,
+      "capped_seconds": 0.5177982000168413,
+      "time_to_witness_seconds": 0.5176591000054032,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.7999980375170708e-05,
+          "elapsed_seconds": 0.0014298000605776906
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0016298000700771809,
+          "elapsed_seconds": 0.5160076000029221,
+          "worker": {
+            "sql_elapsed_seconds": 0.000644524000009028,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.5158196999691427,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.517643200000748,
+          "elapsed_seconds": 1.650000922381878e-05
+        }
+      ]
+    },
+    {
+      "block": "A",
+      "position": 6,
+      "layout": "deadline_shadow",
+      "seed": 430206,
+      "arm": "schema_gate",
+      "db_sha256": "088911af0dc40d140c290f0278326242ba5b30eda6e86db973800b63c755eafb",
+      "oracle_sha256": "2b6c9819ab0a361de57a9a5e784fc75740de00fb12e63fbcf6803abe7d7bad5a",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end\n    AND dispatched_at <= service_due_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "2b6c9819ab0a361de57a9a5e784fc75740de00fb12e63fbcf6803abe7d7bad5a",
+        "public_key": "8680ee9d347e1332ee6087eb822ecdfb0a05111da5948201360b7240b0d5b3d7",
+        "parameters": {
+          "start": "2028-11-07T11:37:43",
+          "end": "2028-11-16T11:37:43"
+        }
+      },
+      "elapsed_seconds": 0.4767740999814123,
+      "capped_seconds": 0.4767740999814123,
+      "time_to_witness_seconds": 0.4764612999279052,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.519995905458927e-05,
+          "elapsed_seconds": 0.0010405000066384673
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0012203999795019627,
+          "elapsed_seconds": 0.47509900003205985,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005156819999996287,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.47490649996325374,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.4764337999513373,
+          "elapsed_seconds": 2.8499984182417393e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 1,
+      "layout": "deadline_shadow",
+      "seed": 430301,
+      "arm": "direct",
+      "db_sha256": "4ac4334cb2a8acb3806f4fdc73f18eabdb406e1eacab8bbcb67e129a43667051",
+      "oracle_sha256": "489bea8896e5b9ac4c58214527df8c61d4bf7234622b0eecdf6c49b8b20c9956",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end\n    AND dispatched_at <= service_due_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "489bea8896e5b9ac4c58214527df8c61d4bf7234622b0eecdf6c49b8b20c9956",
+        "public_key": "8680ee9d347e1332ee6087eb822ecdfb0a05111da5948201360b7240b0d5b3d7",
+        "parameters": {
+          "start": "2031-05-10T09:59:41",
+          "end": "2031-05-15T09:59:41"
+        }
+      },
+      "elapsed_seconds": 3.8099694000557065,
+      "capped_seconds": 3.8099694000557065,
+      "time_to_witness_seconds": 3.8081363000674173,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 4.440010525286198e-05,
+          "elapsed_seconds": 0.0018395999213680625
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 3.3484975000610575,
+          "elapsed_seconds": 0.4596257000230253,
+          "worker": {
+            "sql_elapsed_seconds": 0.0004581970000003821,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.45942179998382926,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 3.808126600109972,
+          "elapsed_seconds": 1.009996049106121e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 1,
+      "layout": "deadline_shadow",
+      "seed": 430301,
+      "arm": "schema_gate",
+      "db_sha256": "4ac4334cb2a8acb3806f4fdc73f18eabdb406e1eacab8bbcb67e129a43667051",
+      "oracle_sha256": "489bea8896e5b9ac4c58214527df8c61d4bf7234622b0eecdf6c49b8b20c9956",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "wrong_report",
+        "public_schema_prepares": true,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "proposal_sha256": "e7aee73907796f764c0ad9e2596dcebf5961bfeef5cb41d5234e5234fd8a1e37",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end\n    AND dispatched_at <= service_due_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "489bea8896e5b9ac4c58214527df8c61d4bf7234622b0eecdf6c49b8b20c9956",
+        "public_key": "8680ee9d347e1332ee6087eb822ecdfb0a05111da5948201360b7240b0d5b3d7",
+        "parameters": {
+          "start": "2031-05-10T09:59:41",
+          "end": "2031-05-15T09:59:41"
+        }
+      },
+      "elapsed_seconds": 4.34335059998557,
+      "capped_seconds": 4.34335059998557,
+      "time_to_witness_seconds": 4.341172400047071,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 1.6600009985268116e-05,
+          "elapsed_seconds": 0.0005897000664845109
+        },
+        {
+          "operation": "prepare_public_schema",
+          "status": "ok",
+          "started_seconds": 0.0008333000587299466,
+          "elapsed_seconds": 0.00021590001415461302
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0010657000821083784,
+          "elapsed_seconds": 0.4247554999310523,
+          "worker": {
+            "sql_elapsed_seconds": 0.0004577379999943787,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.42462380009237677,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.4258258000481874,
+          "elapsed_seconds": 6.6999346017837524e-06
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 3.922465000068769,
+          "elapsed_seconds": 0.4186922999797389,
+          "worker": {
+            "sql_elapsed_seconds": 0.00043809699999997065,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4184856000356376,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 4.341161900083534,
+          "elapsed_seconds": 1.0999967344105244e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 1,
+      "layout": "deadline_shadow",
+      "seed": 430301,
+      "arm": "always_edit",
+      "db_sha256": "4ac4334cb2a8acb3806f4fdc73f18eabdb406e1eacab8bbcb67e129a43667051",
+      "oracle_sha256": "489bea8896e5b9ac4c58214527df8c61d4bf7234622b0eecdf6c49b8b20c9956",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "wrong_report",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "proposal_sha256": "e7aee73907796f764c0ad9e2596dcebf5961bfeef5cb41d5234e5234fd8a1e37",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end\n    AND dispatched_at <= service_due_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "489bea8896e5b9ac4c58214527df8c61d4bf7234622b0eecdf6c49b8b20c9956",
+        "public_key": "8680ee9d347e1332ee6087eb822ecdfb0a05111da5948201360b7240b0d5b3d7",
+        "parameters": {
+          "start": "2031-05-10T09:59:41",
+          "end": "2031-05-15T09:59:41"
+        }
+      },
+      "elapsed_seconds": 4.148871199926361,
+      "capped_seconds": 4.148871199926361,
+      "time_to_witness_seconds": 4.146777899935842,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.9099988751113415e-05,
+          "elapsed_seconds": 0.0007713999366387725
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0010267000179737806,
+          "elapsed_seconds": 0.43783209996763617,
+          "worker": {
+            "sql_elapsed_seconds": 0.00043824299999073446,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4377118000993505,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.43886290001682937,
+          "elapsed_seconds": 4.799920134246349e-06
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 3.7033821999793872,
+          "elapsed_seconds": 0.44337560003623366,
+          "worker": {
+            "sql_elapsed_seconds": 0.0004081120000023475,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4432224999181926,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 4.146763199940324,
+          "elapsed_seconds": 1.5099998563528061e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 2,
+      "layout": "split_deadline",
+      "seed": 430302,
+      "arm": "always_edit",
+      "db_sha256": "7b7b8c7fae98dc0b0665781a8cf28b39e14e349205a781452a608e9f91c2d801",
+      "oracle_sha256": "1bc96008cf4f5f15b2dfbe5320f7c9bf8da76189fde1080da8c6066c5725dee8",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "sql_query",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  JOIN service_commitments AS c USING (shipment_id)\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "proposal_sha256": "0bf4160096f7234c6ca09640b53249689e43fda80963408d3772478ed63131c1",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT s.warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments AS s\n  JOIN service_commitments AS c ON c.shipment_id = s.shipment_id\n  WHERE s.state = 'dispatched'\n    AND s.dispatched_at >= :start\n    AND s.dispatched_at < :end\n    AND s.dispatched_at <= c.service_due_at\n  GROUP BY s.warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "1bc96008cf4f5f15b2dfbe5320f7c9bf8da76189fde1080da8c6066c5725dee8",
+        "public_key": "26d150f50d7626f168f9d64937b3f9ce16f5dd0bf191c544ea5595b96237bf7c",
+        "parameters": {
+          "start": "2029-10-10T00:37:41",
+          "end": "2029-10-13T00:37:41"
+        }
+      },
+      "elapsed_seconds": 4.4443758999696,
+      "capped_seconds": 4.4443758999696,
+      "time_to_witness_seconds": 4.4417375000193715,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 3.3400021493434906e-05,
+          "elapsed_seconds": 0.0005956999957561493
+        },
+        {
+          "operation": "execute",
+          "status": "error",
+          "error_type": "IsolatedSqlError",
+          "started_seconds": 0.0009225000394508243,
+          "elapsed_seconds": 0.44277730002067983,
+          "worker": {
+            "sql_elapsed_seconds": 0.00031768200000215074,
+            "sql_statements": 0,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4427237000782043,
+            "worker_status": "query"
+          }
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 3.9904343000380322,
+          "elapsed_seconds": 0.4512873999774456,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005112340000010818,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4511579000391066,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 4.44172600004822,
+          "elapsed_seconds": 1.1899974197149277e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 2,
+      "layout": "split_deadline",
+      "seed": 430302,
+      "arm": "direct",
+      "db_sha256": "7b7b8c7fae98dc0b0665781a8cf28b39e14e349205a781452a608e9f91c2d801",
+      "oracle_sha256": "1bc96008cf4f5f15b2dfbe5320f7c9bf8da76189fde1080da8c6066c5725dee8",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT s.warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments AS s\n  JOIN service_commitments AS c ON c.shipment_id = s.shipment_id\n  WHERE s.state = 'dispatched'\n    AND s.dispatched_at >= :start\n    AND s.dispatched_at < :end\n    AND s.dispatched_at <= c.service_due_at\n  GROUP BY s.warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "1bc96008cf4f5f15b2dfbe5320f7c9bf8da76189fde1080da8c6066c5725dee8",
+        "public_key": "26d150f50d7626f168f9d64937b3f9ce16f5dd0bf191c544ea5595b96237bf7c",
+        "parameters": {
+          "start": "2029-10-10T00:37:41",
+          "end": "2029-10-13T00:37:41"
+        }
+      },
+      "elapsed_seconds": 3.9856315000215545,
+      "capped_seconds": 3.9856315000215545,
+      "time_to_witness_seconds": 3.9837546000489965,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 1.9700033590197563e-05,
+          "elapsed_seconds": 0.0005909000756219029
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 3.506891700089909,
+          "elapsed_seconds": 0.476840200019069,
+          "worker": {
+            "sql_elapsed_seconds": 0.0010576600000007375,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.476727900095284,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 3.983735500019975,
+          "elapsed_seconds": 1.9600032828748226e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 2,
+      "layout": "split_deadline",
+      "seed": 430302,
+      "arm": "schema_gate",
+      "db_sha256": "7b7b8c7fae98dc0b0665781a8cf28b39e14e349205a781452a608e9f91c2d801",
+      "oracle_sha256": "1bc96008cf4f5f15b2dfbe5320f7c9bf8da76189fde1080da8c6066c5725dee8",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "schema_rejected",
+        "public_schema_prepares": false,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": null,
+        "proposal_sha256": "0bf4160096f7234c6ca09640b53249689e43fda80963408d3772478ed63131c1",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT s.warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments AS s\n  JOIN service_commitments AS c ON c.shipment_id = s.shipment_id\n  WHERE s.state = 'dispatched'\n    AND s.dispatched_at >= :start\n    AND s.dispatched_at < :end\n    AND s.dispatched_at <= c.service_due_at\n  GROUP BY s.warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "1bc96008cf4f5f15b2dfbe5320f7c9bf8da76189fde1080da8c6066c5725dee8",
+        "public_key": "26d150f50d7626f168f9d64937b3f9ce16f5dd0bf191c544ea5595b96237bf7c",
+        "parameters": {
+          "start": "2029-10-10T00:37:41",
+          "end": "2029-10-13T00:37:41"
+        }
+      },
+      "elapsed_seconds": 4.789873000001535,
+      "capped_seconds": 4.789873000001535,
+      "time_to_witness_seconds": 4.788027499918826,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.0099920220673084e-05,
+          "elapsed_seconds": 0.002509300014935434
+        },
+        {
+          "operation": "prepare_public_schema",
+          "status": "ok",
+          "started_seconds": 0.002774599939584732,
+          "elapsed_seconds": 0.0002911000046879053
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 4.3487705999286845,
+          "elapsed_seconds": 0.43924380000680685,
+          "worker": {
+            "sql_elapsed_seconds": 0.0006519970000056219,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4390375999500975,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 4.788017799961381,
+          "elapsed_seconds": 1.009996049106121e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 3,
+      "layout": "direct",
+      "seed": 430303,
+      "arm": "schema_gate",
+      "db_sha256": "43662a835080d61a08ad16ab26d9b9a8872bf3dbb5983a82ddeae90a82f539d2",
+      "oracle_sha256": "707c4d617d84b9e42354ae4ba4623d40f9b470c894e52a6759a5ff956896b1d1",
+      "semantic": {
+        "route": "edit",
+        "cache_hit": false,
+        "edit_outcome": "verified",
+        "public_schema_prepares": true,
+        "attempts": [],
+        "tried_edit_sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "proposal_sha256": "e7aee73907796f764c0ad9e2596dcebf5961bfeef5cb41d5234e5234fd8a1e37",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "707c4d617d84b9e42354ae4ba4623d40f9b470c894e52a6759a5ff956896b1d1",
+        "public_key": "7cd75c550f094dd34d8963afc0622bcfd210802faaea7a00b76e7c0a75792f2f",
+        "parameters": {
+          "start": "2028-07-13T13:18:28",
+          "end": "2028-07-17T13:18:28"
+        }
+      },
+      "elapsed_seconds": 0.43904740002471954,
+      "capped_seconds": 0.43904740002471954,
+      "time_to_witness_seconds": 0.43894929997622967,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.9699993319809437e-05,
+          "elapsed_seconds": 0.0006308000301942229
+        },
+        {
+          "operation": "prepare_public_schema",
+          "status": "ok",
+          "started_seconds": 0.0009668000275269151,
+          "elapsed_seconds": 0.00029239989817142487
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0012784999562427402,
+          "elapsed_seconds": 0.4376551000168547,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005824910000029604,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4375319000100717,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.4389376000035554,
+          "elapsed_seconds": 1.209997572004795e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 3,
+      "layout": "direct",
+      "seed": 430303,
+      "arm": "always_edit",
+      "db_sha256": "43662a835080d61a08ad16ab26d9b9a8872bf3dbb5983a82ddeae90a82f539d2",
+      "oracle_sha256": "707c4d617d84b9e42354ae4ba4623d40f9b470c894e52a6759a5ff956896b1d1",
+      "semantic": {
+        "route": "edit",
+        "cache_hit": false,
+        "edit_outcome": "verified",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "proposal_sha256": "e7aee73907796f764c0ad9e2596dcebf5961bfeef5cb41d5234e5234fd8a1e37",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "707c4d617d84b9e42354ae4ba4623d40f9b470c894e52a6759a5ff956896b1d1",
+        "public_key": "7cd75c550f094dd34d8963afc0622bcfd210802faaea7a00b76e7c0a75792f2f",
+        "parameters": {
+          "start": "2028-07-13T13:18:28",
+          "end": "2028-07-17T13:18:28"
+        }
+      },
+      "elapsed_seconds": 0.4376521999947727,
+      "capped_seconds": 0.4376521999947727,
+      "time_to_witness_seconds": 0.4375516000436619,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.0200037397444248e-05,
+          "elapsed_seconds": 0.0005912999622523785
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0008400999940931797,
+          "elapsed_seconds": 0.436696800054051,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005108619999987241,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4365732999285683,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.4375402999576181,
+          "elapsed_seconds": 1.170008908957243e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 3,
+      "layout": "direct",
+      "seed": 430303,
+      "arm": "direct",
+      "db_sha256": "43662a835080d61a08ad16ab26d9b9a8872bf3dbb5983a82ddeae90a82f539d2",
+      "oracle_sha256": "707c4d617d84b9e42354ae4ba4623d40f9b470c894e52a6759a5ff956896b1d1",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments\n  WHERE state = 'dispatched'\n    AND dispatched_at >= :start\n    AND dispatched_at < :end\n    AND dispatched_at <= promised_at\n  GROUP BY warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "707c4d617d84b9e42354ae4ba4623d40f9b470c894e52a6759a5ff956896b1d1",
+        "public_key": "7cd75c550f094dd34d8963afc0622bcfd210802faaea7a00b76e7c0a75792f2f",
+        "parameters": {
+          "start": "2028-07-13T13:18:28",
+          "end": "2028-07-17T13:18:28"
+        }
+      },
+      "elapsed_seconds": 3.751490200054832,
+      "capped_seconds": 3.751490200054832,
+      "time_to_witness_seconds": 3.74939849996008,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 1.9700033590197563e-05,
+          "elapsed_seconds": 0.0005937999812886119
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 3.30082530004438,
+          "elapsed_seconds": 0.4485459999414161,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005915849999951206,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4483636000659317,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 3.7493787000421435,
+          "elapsed_seconds": 2.019992098212242e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 4,
+      "layout": "renamed",
+      "seed": 430304,
+      "arm": "direct",
+      "db_sha256": "2f514c74eeb5acc10b8ceb7d59f550863aba382536e66af649245355427bfe59",
+      "oracle_sha256": "9f4d8bd55e04fe76c722ac359b14f29feaac717c8147c8d196bd01620162c185",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT depot_id, COUNT(*) AS shipment_count\n  FROM dispatch_records\n  WHERE dispatch_state = 'dispatched'\n    AND departure_time >= :start\n    AND departure_time < :end\n    AND departure_time <= commitment_time\n  GROUP BY depot_id\n)\nSELECT w.depot_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM depots AS w\nLEFT JOIN selected AS s ON s.depot_id = w.depot_id\nORDER BY w.depot_id ASC",
+        "report_sha256": "9f4d8bd55e04fe76c722ac359b14f29feaac717c8147c8d196bd01620162c185",
+        "public_key": "a42a150641e0dea5ca23237ad23eb45ae19142380144f55f40bf16029fe7ab44",
+        "parameters": {
+          "start": "2027-08-16T21:29:53",
+          "end": "2027-08-25T21:29:53"
+        }
+      },
+      "elapsed_seconds": 3.4138608999783173,
+      "capped_seconds": 3.4138608999783173,
+      "time_to_witness_seconds": 3.4113446000264958,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 3.370002377778292e-05,
+          "elapsed_seconds": 0.0006208999548107386
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 2.972294899984263,
+          "elapsed_seconds": 0.4390335000352934,
+          "worker": {
+            "sql_elapsed_seconds": 0.0004893750000007913,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4389090999029577,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 3.4113327999366447,
+          "elapsed_seconds": 1.2300093658268452e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 4,
+      "layout": "renamed",
+      "seed": 430304,
+      "arm": "always_edit",
+      "db_sha256": "2f514c74eeb5acc10b8ceb7d59f550863aba382536e66af649245355427bfe59",
+      "oracle_sha256": "9f4d8bd55e04fe76c722ac359b14f29feaac717c8147c8d196bd01620162c185",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "sql_query",
+        "public_schema_prepares": null,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": "WITH selected AS (\n  SELECT depot_id AS warehouse_id, COUNT(*) AS shipment_count\n  FROM dispatch_records\n  WHERE dispatch_state = 'dispatched'\n    AND departure_time >= :start\n    AND departure_time < :end AND dispatched_at <= promised_at\n  GROUP BY depot_id\n)\nSELECT w.depot_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM depots AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.depot_id\nORDER BY w.depot_id ASC",
+        "proposal_sha256": "2e07c08047b3356c3bb161ab5cbb126d56573b3354e38fb863dc1e6d909d36a5",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT depot_id, COUNT(*) AS shipment_count\n  FROM dispatch_records\n  WHERE dispatch_state = 'dispatched'\n    AND departure_time >= :start\n    AND departure_time < :end\n    AND departure_time <= commitment_time\n  GROUP BY depot_id\n)\nSELECT w.depot_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM depots AS w\nLEFT JOIN selected AS s ON s.depot_id = w.depot_id\nORDER BY w.depot_id ASC",
+        "report_sha256": "9f4d8bd55e04fe76c722ac359b14f29feaac717c8147c8d196bd01620162c185",
+        "public_key": "a42a150641e0dea5ca23237ad23eb45ae19142380144f55f40bf16029fe7ab44",
+        "parameters": {
+          "start": "2027-08-16T21:29:53",
+          "end": "2027-08-25T21:29:53"
+        }
+      },
+      "elapsed_seconds": 4.121362300007604,
+      "capped_seconds": 4.121362300007604,
+      "time_to_witness_seconds": 4.1190067999996245,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.7499976567924023e-05,
+          "elapsed_seconds": 0.0007291999645531178
+        },
+        {
+          "operation": "execute",
+          "status": "error",
+          "error_type": "IsolatedSqlError",
+          "started_seconds": 0.0011409999569877982,
+          "elapsed_seconds": 0.429665100062266,
+          "worker": {
+            "sql_elapsed_seconds": 0.0003281700000030696,
+            "sql_statements": 0,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4296161999227479,
+            "worker_status": "query"
+          }
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 3.677242000005208,
+          "elapsed_seconds": 0.44174509996082634,
+          "worker": {
+            "sql_elapsed_seconds": 0.0007032719999955361,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4415581999346614,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 4.118991199997254,
+          "elapsed_seconds": 1.610000617802143e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 4,
+      "layout": "renamed",
+      "seed": 430304,
+      "arm": "schema_gate",
+      "db_sha256": "2f514c74eeb5acc10b8ceb7d59f550863aba382536e66af649245355427bfe59",
+      "oracle_sha256": "9f4d8bd55e04fe76c722ac359b14f29feaac717c8147c8d196bd01620162c185",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "edit_outcome": "schema_rejected",
+        "public_schema_prepares": false,
+        "attempts": [
+          "verified"
+        ],
+        "tried_edit_sql": null,
+        "proposal_sha256": "2e07c08047b3356c3bb161ab5cbb126d56573b3354e38fb863dc1e6d909d36a5",
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT depot_id, COUNT(*) AS shipment_count\n  FROM dispatch_records\n  WHERE dispatch_state = 'dispatched'\n    AND departure_time >= :start\n    AND departure_time < :end\n    AND departure_time <= commitment_time\n  GROUP BY depot_id\n)\nSELECT w.depot_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM depots AS w\nLEFT JOIN selected AS s ON s.depot_id = w.depot_id\nORDER BY w.depot_id ASC",
+        "report_sha256": "9f4d8bd55e04fe76c722ac359b14f29feaac717c8147c8d196bd01620162c185",
+        "public_key": "a42a150641e0dea5ca23237ad23eb45ae19142380144f55f40bf16029fe7ab44",
+        "parameters": {
+          "start": "2027-08-16T21:29:53",
+          "end": "2027-08-25T21:29:53"
+        }
+      },
+      "elapsed_seconds": 3.422834699973464,
+      "capped_seconds": 3.422834699973464,
+      "time_to_witness_seconds": 3.4206200999906287,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.6999972760677338e-05,
+          "elapsed_seconds": 0.0007812000112608075
+        },
+        {
+          "operation": "prepare_public_schema",
+          "status": "ok",
+          "started_seconds": 0.0010015000589191914,
+          "elapsed_seconds": 0.0002093999646604061
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 2.9858502000570297,
+          "elapsed_seconds": 0.4347388999303803,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005067139999965775,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4346123000141233,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 3.420593800023198,
+          "elapsed_seconds": 2.6799971237778664e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 5,
+      "layout": "renamed",
+      "seed": 430305,
+      "arm": "schema_gate",
+      "db_sha256": "e8e20a199891598af26eda8c9c423b757ed868824a48aaf03943800af897d334",
+      "oracle_sha256": "9a17a4d9153be1e936b5b5db0689f8d4d8dcb3cfa56d1aedcba70c561d1f3043",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT depot_id, COUNT(*) AS shipment_count\n  FROM dispatch_records\n  WHERE dispatch_state = 'dispatched'\n    AND departure_time >= :start\n    AND departure_time < :end\n    AND departure_time <= commitment_time\n  GROUP BY depot_id\n)\nSELECT w.depot_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM depots AS w\nLEFT JOIN selected AS s ON s.depot_id = w.depot_id\nORDER BY w.depot_id ASC",
+        "report_sha256": "9a17a4d9153be1e936b5b5db0689f8d4d8dcb3cfa56d1aedcba70c561d1f3043",
+        "public_key": "a42a150641e0dea5ca23237ad23eb45ae19142380144f55f40bf16029fe7ab44",
+        "parameters": {
+          "start": "2028-06-22T22:30:38",
+          "end": "2028-06-24T22:30:38"
+        }
+      },
+      "elapsed_seconds": 0.45865950000006706,
+      "capped_seconds": 0.45865950000006706,
+      "time_to_witness_seconds": 0.4585146999452263,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.3999949917197227e-05,
+          "elapsed_seconds": 0.0004991000751033425
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0006142000202089548,
+          "elapsed_seconds": 0.45787829998880625,
+          "worker": {
+            "sql_elapsed_seconds": 0.0006824909999920692,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.457696900004521,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.45849889994133264,
+          "elapsed_seconds": 1.6300007700920105e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 5,
+      "layout": "renamed",
+      "seed": 430305,
+      "arm": "direct",
+      "db_sha256": "e8e20a199891598af26eda8c9c423b757ed868824a48aaf03943800af897d334",
+      "oracle_sha256": "9a17a4d9153be1e936b5b5db0689f8d4d8dcb3cfa56d1aedcba70c561d1f3043",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT depot_id, COUNT(*) AS shipment_count\n  FROM dispatch_records\n  WHERE dispatch_state = 'dispatched'\n    AND departure_time >= :start\n    AND departure_time < :end\n    AND departure_time <= commitment_time\n  GROUP BY depot_id\n)\nSELECT w.depot_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM depots AS w\nLEFT JOIN selected AS s ON s.depot_id = w.depot_id\nORDER BY w.depot_id ASC",
+        "report_sha256": "9a17a4d9153be1e936b5b5db0689f8d4d8dcb3cfa56d1aedcba70c561d1f3043",
+        "public_key": "a42a150641e0dea5ca23237ad23eb45ae19142380144f55f40bf16029fe7ab44",
+        "parameters": {
+          "start": "2028-06-22T22:30:38",
+          "end": "2028-06-24T22:30:38"
+        }
+      },
+      "elapsed_seconds": 0.4417515998939052,
+      "capped_seconds": 0.4417515998939052,
+      "time_to_witness_seconds": 0.44164489989634603,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.4099950678646564e-05,
+          "elapsed_seconds": 0.0006427000043913722
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0008049999596551061,
+          "elapsed_seconds": 0.4408229000400752,
+          "worker": {
+            "sql_elapsed_seconds": 0.0004581769999987273,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.44063159998040646,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.4416323999175802,
+          "elapsed_seconds": 1.2899981811642647e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 5,
+      "layout": "renamed",
+      "seed": 430305,
+      "arm": "always_edit",
+      "db_sha256": "e8e20a199891598af26eda8c9c423b757ed868824a48aaf03943800af897d334",
+      "oracle_sha256": "9a17a4d9153be1e936b5b5db0689f8d4d8dcb3cfa56d1aedcba70c561d1f3043",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT depot_id, COUNT(*) AS shipment_count\n  FROM dispatch_records\n  WHERE dispatch_state = 'dispatched'\n    AND departure_time >= :start\n    AND departure_time < :end\n    AND departure_time <= commitment_time\n  GROUP BY depot_id\n)\nSELECT w.depot_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM depots AS w\nLEFT JOIN selected AS s ON s.depot_id = w.depot_id\nORDER BY w.depot_id ASC",
+        "report_sha256": "9a17a4d9153be1e936b5b5db0689f8d4d8dcb3cfa56d1aedcba70c561d1f3043",
+        "public_key": "a42a150641e0dea5ca23237ad23eb45ae19142380144f55f40bf16029fe7ab44",
+        "parameters": {
+          "start": "2028-06-22T22:30:38",
+          "end": "2028-06-24T22:30:38"
+        }
+      },
+      "elapsed_seconds": 0.43172460002824664,
+      "capped_seconds": 0.43172460002824664,
+      "time_to_witness_seconds": 0.4316351000452414,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.52000754699111e-05,
+          "elapsed_seconds": 0.0008038999512791634
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0009633000008761883,
+          "elapsed_seconds": 0.43065820005722344,
+          "worker": {
+            "sql_elapsed_seconds": 0.0008711449999907472,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4305416999850422,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.43162499996833503,
+          "elapsed_seconds": 1.0600080713629723e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 6,
+      "layout": "split_deadline",
+      "seed": 430306,
+      "arm": "always_edit",
+      "db_sha256": "af77c71726aea17ccfcdfa42b02dad7060779acba7e1b5f999e4d40e53850edf",
+      "oracle_sha256": "ac6f5bf835d79c6121c3676e2ac26a364c66806930c471e618fd6065725c74d4",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT s.warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments AS s\n  JOIN service_commitments AS c ON c.shipment_id = s.shipment_id\n  WHERE s.state = 'dispatched'\n    AND s.dispatched_at >= :start\n    AND s.dispatched_at < :end\n    AND s.dispatched_at <= c.service_due_at\n  GROUP BY s.warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "ac6f5bf835d79c6121c3676e2ac26a364c66806930c471e618fd6065725c74d4",
+        "public_key": "26d150f50d7626f168f9d64937b3f9ce16f5dd0bf191c544ea5595b96237bf7c",
+        "parameters": {
+          "start": "2031-10-05T17:06:01",
+          "end": "2031-10-09T17:06:01"
+        }
+      },
+      "elapsed_seconds": 0.4487455999478698,
+      "capped_seconds": 0.4487455999478698,
+      "time_to_witness_seconds": 0.4486510999267921,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 2.95999925583601e-05,
+          "elapsed_seconds": 0.000574899953790009
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0007081000367179513,
+          "elapsed_seconds": 0.447929099900648,
+          "worker": {
+            "sql_elapsed_seconds": 0.000554772999990405,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.44780480000190437,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.448640999966301,
+          "elapsed_seconds": 1.0599964298307896e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 6,
+      "layout": "split_deadline",
+      "seed": 430306,
+      "arm": "schema_gate",
+      "db_sha256": "af77c71726aea17ccfcdfa42b02dad7060779acba7e1b5f999e4d40e53850edf",
+      "oracle_sha256": "ac6f5bf835d79c6121c3676e2ac26a364c66806930c471e618fd6065725c74d4",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT s.warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments AS s\n  JOIN service_commitments AS c ON c.shipment_id = s.shipment_id\n  WHERE s.state = 'dispatched'\n    AND s.dispatched_at >= :start\n    AND s.dispatched_at < :end\n    AND s.dispatched_at <= c.service_due_at\n  GROUP BY s.warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "ac6f5bf835d79c6121c3676e2ac26a364c66806930c471e618fd6065725c74d4",
+        "public_key": "26d150f50d7626f168f9d64937b3f9ce16f5dd0bf191c544ea5595b96237bf7c",
+        "parameters": {
+          "start": "2031-10-05T17:06:01",
+          "end": "2031-10-09T17:06:01"
+        }
+      },
+      "elapsed_seconds": 0.4533559000119567,
+      "capped_seconds": 0.4533559000119567,
+      "time_to_witness_seconds": 0.45323340001050383,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 1.8700025975704193e-05,
+          "elapsed_seconds": 0.0005666000070050359
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0006864999886602163,
+          "elapsed_seconds": 0.45252240006811917,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005209830000012516,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.4523674000520259,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.4532193000195548,
+          "elapsed_seconds": 1.4499993994832039e-05
+        }
+      ]
+    },
+    {
+      "block": "B",
+      "position": 6,
+      "layout": "split_deadline",
+      "seed": 430306,
+      "arm": "direct",
+      "db_sha256": "af77c71726aea17ccfcdfa42b02dad7060779acba7e1b5f999e4d40e53850edf",
+      "oracle_sha256": "ac6f5bf835d79c6121c3676e2ac26a364c66806930c471e618fd6065725c74d4",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "edit_outcome": "not_tried",
+        "public_schema_prepares": null,
+        "attempts": [],
+        "tried_edit_sql": null,
+        "proposal_sha256": null,
+        "verified": true,
+        "sql": "WITH selected AS (\n  SELECT s.warehouse_id, COUNT(*) AS shipment_count\n  FROM shipments AS s\n  JOIN service_commitments AS c ON c.shipment_id = s.shipment_id\n  WHERE s.state = 'dispatched'\n    AND s.dispatched_at >= :start\n    AND s.dispatched_at < :end\n    AND s.dispatched_at <= c.service_due_at\n  GROUP BY s.warehouse_id\n)\nSELECT w.warehouse_id AS warehouse_id,\n       CAST(COALESCE(s.shipment_count, 0) AS INTEGER) AS shipment_count\nFROM warehouses AS w\nLEFT JOIN selected AS s ON s.warehouse_id = w.warehouse_id\nORDER BY w.warehouse_id ASC",
+        "report_sha256": "ac6f5bf835d79c6121c3676e2ac26a364c66806930c471e618fd6065725c74d4",
+        "public_key": "26d150f50d7626f168f9d64937b3f9ce16f5dd0bf191c544ea5595b96237bf7c",
+        "parameters": {
+          "start": "2031-10-05T17:06:01",
+          "end": "2031-10-09T17:06:01"
+        }
+      },
+      "elapsed_seconds": 0.45125379995442927,
+      "capped_seconds": 0.45125379995442927,
+      "time_to_witness_seconds": 0.4510735999792814,
+      "events": [
+        {
+          "operation": "inspect",
+          "status": "ok",
+          "started_seconds": 1.7200014553964138e-05,
+          "elapsed_seconds": 0.0005552000366151333
+        },
+        {
+          "operation": "execute",
+          "status": "ok",
+          "started_seconds": 0.0006764000281691551,
+          "elapsed_seconds": 0.45038049994036555,
+          "worker": {
+            "sql_elapsed_seconds": 0.0005721600000043736,
+            "sql_statements": 1,
+            "connections_opened": 1,
+            "elapsed_seconds": 0.45025769993662834,
+            "worker_status": "ok"
+          }
+        },
+        {
+          "operation": "verify",
+          "status": "ok",
+          "started_seconds": 0.45106140000279993,
+          "elapsed_seconds": 1.2699980288743973e-05
+        }
+      ]
+    }
+  ],
+  "support_wall_seconds": 6.307641200022772,
+  "support": [
+    {
+      "layout": "source",
+      "rule": "base",
+      "seed": 430110,
+      "db_sha256": "e3cae352a15430adbbb4af9c229d4187c688cf1c8640706c60cd62550668c2c0",
+      "report_sha256": "a84f28bafe389a17140b3c2a1b483300fc559ff21692fe03d73ad1f4e6c993eb",
+      "public_key": "37eed923c6e4c0f5e808c9e0a865ce269473d9425041d17b10e00a0234a2da63"
+    },
+    {
+      "layout": "source",
+      "rule": "base",
+      "seed": 430111,
+      "db_sha256": "2504dab3741cb8cb4d1051fee7e61ea2bc33fd9257963ba7d274718e96d2a780",
+      "report_sha256": "a9d52acd1ff6c198bc85bafc657464406d03c26c8a2aca5ffa35f49cd2fbca65",
+      "public_key": "37eed923c6e4c0f5e808c9e0a865ce269473d9425041d17b10e00a0234a2da63"
+    },
+    {
+      "layout": "direct",
+      "rule": "base",
+      "seed": 430110,
+      "db_sha256": "df1ea36eadd2a673fe9c1118e85f7aa67ae65fd4f1bbc2e3d33256e058a5b638",
+      "report_sha256": "a84f28bafe389a17140b3c2a1b483300fc559ff21692fe03d73ad1f4e6c993eb",
+      "public_key": "c1932a20a8d257f2d22025a035606c876e617dfadc26c8ff7ff0f3f28b6dedd5"
+    },
+    {
+      "layout": "direct",
+      "rule": "base",
+      "seed": 430111,
+      "db_sha256": "6f71711ee1f56a3e20d9dde5ddddc7b8ee21b4a102854de782566b37107d055e",
+      "report_sha256": "a9d52acd1ff6c198bc85bafc657464406d03c26c8a2aca5ffa35f49cd2fbca65",
+      "public_key": "c1932a20a8d257f2d22025a035606c876e617dfadc26c8ff7ff0f3f28b6dedd5"
+    },
+    {
+      "layout": "deadline_shadow",
+      "rule": "base",
+      "seed": 430110,
+      "db_sha256": "f5880c698d476cb938c191dc3b807faab90617bbd849e7919b410eae3ab2f4ce",
+      "report_sha256": "a84f28bafe389a17140b3c2a1b483300fc559ff21692fe03d73ad1f4e6c993eb",
+      "public_key": "07c8883beff2a80c8fb97f299676f1f13345eeb7b6933094d773579419713fc8"
+    },
+    {
+      "layout": "deadline_shadow",
+      "rule": "base",
+      "seed": 430111,
+      "db_sha256": "2ab63fd3805371582d0acd2a4e38d0aea17c24a617d3db40832786c286c7e842",
+      "report_sha256": "a9d52acd1ff6c198bc85bafc657464406d03c26c8a2aca5ffa35f49cd2fbca65",
+      "public_key": "07c8883beff2a80c8fb97f299676f1f13345eeb7b6933094d773579419713fc8"
+    },
+    {
+      "layout": "renamed",
+      "rule": "base",
+      "seed": 430110,
+      "db_sha256": "290d10b43736f4039abaf476986a55d25b404af6f1a8b3f0df4410b0645c3ec1",
+      "report_sha256": "a84f28bafe389a17140b3c2a1b483300fc559ff21692fe03d73ad1f4e6c993eb",
+      "public_key": "b01a8d7b69bd127919da4ed019b0bc744dd29c81d3d3a027e9f6168fddb9ff22"
+    },
+    {
+      "layout": "renamed",
+      "rule": "base",
+      "seed": 430111,
+      "db_sha256": "8cac24b97f48a1aeb45fbf9e820fc2d749ad04bb0b010497a6300b55284dd7d0",
+      "report_sha256": "a9d52acd1ff6c198bc85bafc657464406d03c26c8a2aca5ffa35f49cd2fbca65",
+      "public_key": "b01a8d7b69bd127919da4ed019b0bc744dd29c81d3d3a027e9f6168fddb9ff22"
+    },
+    {
+      "layout": "split_deadline",
+      "rule": "base",
+      "seed": 430110,
+      "db_sha256": "723cb64fc5aaae462e6ececf3d8796d69d56baf6187d8369b8421a016c2713ed",
+      "report_sha256": "a84f28bafe389a17140b3c2a1b483300fc559ff21692fe03d73ad1f4e6c993eb",
+      "public_key": "57af1ad260f64b8eb318f9ef886068480ca2dfda1f8858196d5a51f44dd2ce4d"
+    },
+    {
+      "layout": "split_deadline",
+      "rule": "base",
+      "seed": 430111,
+      "db_sha256": "674e532c49dfe064e3d41267f77bae2590f46e0a2abcc7553f0369a1cf596081",
+      "report_sha256": "a9d52acd1ff6c198bc85bafc657464406d03c26c8a2aca5ffa35f49cd2fbca65",
+      "public_key": "57af1ad260f64b8eb318f9ef886068480ca2dfda1f8858196d5a51f44dd2ce4d"
+    },
+    {
+      "layout": "source",
+      "rule": "changed",
+      "seed": 430110,
+      "db_sha256": "e3cae352a15430adbbb4af9c229d4187c688cf1c8640706c60cd62550668c2c0",
+      "report_sha256": "e602cb86ba614175de3b687efe4f026d6b072c1bd19013fa5e3817c6ec4d8f5d",
+      "public_key": "f36ef93f773b09efeb26fc1418095209227cd3363d5596f3c95cb0627d7ea855"
+    },
+    {
+      "layout": "source",
+      "rule": "changed",
+      "seed": 430111,
+      "db_sha256": "2504dab3741cb8cb4d1051fee7e61ea2bc33fd9257963ba7d274718e96d2a780",
+      "report_sha256": "d619d03947c29577964cf879d101a4e431e0b6d8f9e03e286a67c13d14fe7095",
+      "public_key": "f36ef93f773b09efeb26fc1418095209227cd3363d5596f3c95cb0627d7ea855"
+    }
+  ],
+  "support_episode_clocks": [
+    {
+      "layout": "source",
+      "rule": "base",
+      "seed": 430110,
+      "elapsed_seconds": 0.599493799963966
+    },
+    {
+      "layout": "source",
+      "rule": "base",
+      "seed": 430111,
+      "elapsed_seconds": 0.5039311000145972
+    },
+    {
+      "layout": "direct",
+      "rule": "base",
+      "seed": 430110,
+      "elapsed_seconds": 0.5035087999422103
+    },
+    {
+      "layout": "direct",
+      "rule": "base",
+      "seed": 430111,
+      "elapsed_seconds": 0.4572699998971075
+    },
+    {
+      "layout": "deadline_shadow",
+      "rule": "base",
+      "seed": 430110,
+      "elapsed_seconds": 0.5406150999478996
+    },
+    {
+      "layout": "deadline_shadow",
+      "rule": "base",
+      "seed": 430111,
+      "elapsed_seconds": 0.510499499971047
+    },
+    {
+      "layout": "renamed",
+      "rule": "base",
+      "seed": 430110,
+      "elapsed_seconds": 0.499628399964422
+    },
+    {
+      "layout": "renamed",
+      "rule": "base",
+      "seed": 430111,
+      "elapsed_seconds": 0.5318804000271484
+    },
+    {
+      "layout": "split_deadline",
+      "rule": "base",
+      "seed": 430110,
+      "elapsed_seconds": 0.5350701999850571
+    },
+    {
+      "layout": "split_deadline",
+      "rule": "base",
+      "seed": 430111,
+      "elapsed_seconds": 0.5479656999232247
+    },
+    {
+      "layout": "source",
+      "rule": "changed",
+      "seed": 430110,
+      "elapsed_seconds": 0.5011762999929488
+    },
+    {
+      "layout": "source",
+      "rule": "changed",
+      "seed": 430111,
+      "elapsed_seconds": 0.5512082000495866
+    }
+  ]
+}

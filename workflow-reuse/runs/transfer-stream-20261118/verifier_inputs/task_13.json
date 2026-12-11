@@ -1,0 +1,91 @@
+{
+  "request": {
+    "report_kind": "inventory_at_cutoff",
+    "parameters": {
+      "cutoff": "2029-01-15T17:18:13"
+    },
+    "rules": {
+      "metric": "available",
+      "missing_snapshot": 0,
+      "latest_order": [
+        "observed_at",
+        "sequence"
+      ],
+      "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+    },
+    "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+  },
+  "documentation": "tracked_pairs(sku,warehouse) lists every SKU/warehouse pair to report; both keys\nare TEXT and leading zeros are significant. snapshots(snapshot_id,sku,warehouse,\nobserved_at,sequence,on_hand) stores complete stock levels, not changes. Several\nsnapshots can share observed_at: the greatest sequence wins. reservations(reservation_id,\nsku,warehouse,quantity,created_at,released_at) stores reserved units; released_at can\nbe NULL. Amounts are integer units. Timestamps use ISO-8601 in the same timezone.",
+  "output_columns": [
+    "sku",
+    "warehouse",
+    "quantity"
+  ],
+  "expected_rows": [
+    [
+      "0082717",
+      "depot-82",
+      -6
+    ],
+    [
+      "0082717",
+      "depot-97",
+      127
+    ],
+    [
+      "0152599",
+      "depot-82",
+      221
+    ],
+    [
+      "0176743",
+      "depot-35",
+      0
+    ],
+    [
+      "0176743",
+      "depot-82",
+      89
+    ],
+    [
+      "0389661",
+      "depot-35",
+      0
+    ],
+    [
+      "0389661",
+      "depot-82",
+      119
+    ],
+    [
+      "0389661",
+      "depot-97",
+      -2
+    ],
+    [
+      "0692539",
+      "depot-97",
+      -1
+    ],
+    [
+      "0930168",
+      "depot-35",
+      73
+    ],
+    [
+      "0930168",
+      "depot-82",
+      16
+    ],
+    [
+      "0930168",
+      "depot-97",
+      182
+    ],
+    [
+      "82717",
+      "depot-97",
+      -7
+    ]
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "attempt": 1,
+  "status": "verified",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-11-18T18:48:56.716050+00:00",
+    "http_status": 200,
+    "request_id": "req_f1023d9034824872b86bddcc2421de24",
+    "transport_status": "response_received",
+    "wall_seconds": 3.51500000001397,
+    "finished_at_utc": "2026-11-18T18:49:00.232252+00:00",
+    "call_elapsed_seconds": 3.51500000001397,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_0c04080bd755f384016afdf31ea3d887d0a31f5cbbadd56ea6",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 5090,
+      "input_tokens_details": {
+        "cache_write_tokens": 5087,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 5087
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 158,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5248
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1795027742,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 5090,
+    "input_tokens_details": {
+      "cache_write_tokens": 5087,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 5087
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 158,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5248
+  },
+  "query": {
+    "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+    "parameters": {
+      "cutoff": "2027-02-02T23:46:44"
+    }
+  }
+}

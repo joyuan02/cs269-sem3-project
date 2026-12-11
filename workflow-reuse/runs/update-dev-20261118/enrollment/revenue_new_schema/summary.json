@@ -1,0 +1,112 @@
+{
+  "witness_found": true,
+  "time_to_witness_seconds": 4.771620400017127,
+  "elapsed_seconds": 4.7730784000013955,
+  "budget_seconds": 180.0,
+  "capped_solve_seconds": 4.771620400017127,
+  "primitive_counts": {
+    "inspect": 1,
+    "execute": 1,
+    "verify": 1
+  },
+  "sqlite_statements": 6,
+  "connections_opened": 2,
+  "events": [
+    {
+      "operation": "inspect",
+      "status": "ok",
+      "started_seconds": 3.89997148886323e-06,
+      "elapsed_seconds": 0.0013664000434800982
+    },
+    {
+      "operation": "execute",
+      "status": "ok",
+      "started_seconds": 4.294878399989102,
+      "elapsed_seconds": 0.47672849998343736,
+      "worker": {
+        "sql_elapsed_seconds": 0.0006954019918339327,
+        "sql_statements": 1,
+        "connections_opened": 1,
+        "elapsed_seconds": 0.47654829995008186,
+        "worker_status": "ok"
+      }
+    },
+    {
+      "operation": "verify",
+      "status": "ok",
+      "started_seconds": 4.771610800002236,
+      "elapsed_seconds": 1.0000017937272787e-05
+    }
+  ],
+  "task_id": "revenue_new_schema",
+  "report_kind": "net_customer_revenue",
+  "snapshot_sha256": "329676eb93bb961f9cb398d3107cfb4d709cfe9b2ddd292147aeae4e6fdfe018",
+  "history_examples": 1,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "verified",
+      "transport": {
+        "api_request_attempts": 1,
+        "usage": null,
+        "started_at_utc": "2026-11-18T09:57:18.813325+00:00",
+        "http_status": 200,
+        "request_id": "req_a1563f500575418b8a6f7b22af5f884f",
+        "transport_status": "response_received",
+        "wall_seconds": 4.282000000006519,
+        "finished_at_utc": "2026-11-18T09:57:23.102238+00:00",
+        "call_elapsed_seconds": 4.282000000006519,
+        "requested_timeout_seconds": 80.0
+      },
+      "metadata": {
+        "id": "resp_07a76c08c785c117016afd768457e887d0b4f4871a1c1aaed8",
+        "model": "gpt-6.1-sol",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 1930,
+          "input_tokens_details": {
+            "cache_write_tokens": 1927,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1927
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 219,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 2149
+        },
+        "incomplete_details": null,
+        "error": null,
+        "created_at": 1794995844,
+        "refusals": []
+      },
+      "usage": {
+        "input_tokens": 1930,
+        "input_tokens_details": {
+          "cache_write_tokens": 1927,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1927
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 219,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 2149
+      },
+      "query": {
+        "sql": "WITH refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_state = 'succeeded'\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT s.account_key, SUM(t.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.order_key = s.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = s.order_key\n  WHERE s.payment_state = 'paid'\n    AND s.placed_at >= :start\n    AND s.placed_at < :end\n  GROUP BY s.account_key\n)\nSELECT a.account_key AS customer_id, CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.account_key = a.account_key\nORDER BY a.account_key ASC",
+        "parameters": {
+          "start": "2026-10-01T00:00:00",
+          "end": "2026-11-01T00:00:00"
+        }
+      }
+    }
+  ],
+  "fatal_infrastructure_or_api": false
+}

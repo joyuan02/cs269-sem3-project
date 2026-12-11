@@ -1,0 +1,63 @@
+{
+  "attempt": 1,
+  "status": "verified",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-11-19T05:25:10.931067+00:00",
+    "http_status": 200,
+    "request_id": "req_82101be35da541b19be37f467bd7ebf8",
+    "transport_status": "response_received",
+    "wall_seconds": 3.14000000001397,
+    "finished_at_utc": "2026-11-19T05:25:14.063721+00:00",
+    "call_elapsed_seconds": 3.14000000001397,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_0bf1d779b51d63e1016afe883cfc4087d0a1bd951b52284b4c",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 4073,
+      "input_tokens_details": {
+        "cache_write_tokens": 4070,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 4070
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 146,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4219
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1795065917,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 4073,
+    "input_tokens_details": {
+      "cache_write_tokens": 4070,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 4070
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 146,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4219
+  },
+  "query": {
+    "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+    "parameters": {
+      "cutoff": "2029-12-22T09:01:20"
+    }
+  }
+}

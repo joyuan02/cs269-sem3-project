@@ -1,0 +1,43 @@
+{
+  "physical_sql_witnesses": {
+    "initial": 12,
+    "updated": 12
+  },
+  "actual_builder_responses": {
+    "initial": {
+      "decline": 2,
+      "not_called": 8,
+      "ok": 2
+    },
+    "updated": {
+      "ok": 4,
+      "not_called": 8
+    }
+  },
+  "additional_coverage_cases": [
+    "task_01",
+    "task_03"
+  ],
+  "unique_cells": 8,
+  "distinct_databases": 12,
+  "prefix_records_replayed": 8,
+  "historical_and_online_query_states_reconciled": true,
+  "physical_queries_counterfactuals_and_paired_ledgers_reconciled": true,
+  "decision_check": {
+    "prior_choice": "initial",
+    "realized_lowest_time_arm": "initial",
+    "distinct_eligible_drawn": 2,
+    "actual_additional_direct_cases": [
+      "task_01",
+      "task_03"
+    ],
+    "realized_execution_saving_seconds": 12.846926599740982
+  },
+  "status": "verified",
+  "forecast_hash_chain_and_draw_reproduced": true,
+  "forecast_recomputed_from_prior_sources": true,
+  "api_calls": {
+    "initial": 2,
+    "updated": 0
+  }
+}

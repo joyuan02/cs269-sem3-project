@@ -1,0 +1,64 @@
+{
+  "attempt": 1,
+  "status": "verified",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-11-18T17:42:44.964433+00:00",
+    "http_status": 200,
+    "request_id": "req_6723815205014fe18230678e355e34c4",
+    "transport_status": "response_received",
+    "wall_seconds": 3.3429999999934807,
+    "finished_at_utc": "2026-11-18T17:42:48.310200+00:00",
+    "call_elapsed_seconds": 3.3429999999934807,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_0ea5fccbf4aa5622016afde39a781887d0b97fd2e97dc42791",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 4049,
+      "input_tokens_details": {
+        "cache_write_tokens": 4046,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 4046
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 222,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 4271
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1795023770,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 4049,
+    "input_tokens_details": {
+      "cache_write_tokens": 4046,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 4046
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 222,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 4271
+  },
+  "query": {
+    "sql": "WITH refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM refund_log\n  WHERE refund_state = 'succeeded'\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT p.account_key, SUM(v.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM purchase_log AS p\n  JOIN purchase_values AS v ON v.order_key = p.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = p.order_key\n  WHERE p.payment_state = 'paid'\n    AND p.placed_at >= :start\n    AND p.placed_at < :end\n  GROUP BY p.account_key\n)\nSELECT d.account_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM customer_directory AS d\nLEFT JOIN customer_totals AS t ON t.account_key = d.account_key\nORDER BY d.account_key ASC",
+    "parameters": {
+      "start": "2026-10-01T00:00:00",
+      "end": "2026-11-01T00:00:00"
+    }
+  }
+}

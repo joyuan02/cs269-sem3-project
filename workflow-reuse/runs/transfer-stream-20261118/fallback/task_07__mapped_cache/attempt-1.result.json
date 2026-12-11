@@ -1,0 +1,64 @@
+{
+  "attempt": 1,
+  "status": "verified",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-11-18T18:49:03.218304+00:00",
+    "http_status": 200,
+    "request_id": "req_414ce0ac5bfa44c2b759601e55757dcd",
+    "transport_status": "response_received",
+    "wall_seconds": 3.01500000001397,
+    "finished_at_utc": "2026-11-18T18:49:06.240108+00:00",
+    "call_elapsed_seconds": 3.01500000001397,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_06b3adab13e6eb91016afdf3249c4c87d088dc5b41756f02bd",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 5071,
+      "input_tokens_details": {
+        "cache_write_tokens": 5068,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 5068
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 236,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5307
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1795027748,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 5071,
+    "input_tokens_details": {
+      "cache_write_tokens": 5068,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 5068
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 236,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5307
+  },
+  "query": {
+    "sql": "WITH refund_totals AS (\n  SELECT invoice_key,\n         SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+    "parameters": {
+      "start": "2029-04-27T19:05:36",
+      "end": "2029-05-06T19:05:36"
+    }
+  }
+}

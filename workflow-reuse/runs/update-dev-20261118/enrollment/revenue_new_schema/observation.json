@@ -1,0 +1,125 @@
+{
+  "request": {
+    "report_kind": "net_customer_revenue",
+    "parameters": {
+      "start": "2026-10-01T00:00:00",
+      "end": "2026-11-01T00:00:00"
+    },
+    "rules": {
+      "paid_state": "paid",
+      "refund_state": "succeeded",
+      "refund_time": "all_successful",
+      "include_zero_customers": true
+    },
+    "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+  },
+  "documentation": "accounts(account_key,display_name) lists every customer. account_key is the customer ID.\nsales(order_key,account_key,payment_state,placed_at) contains one row per order.\nsale_totals(order_key,cents) contains exactly one gross order amount per sale in integer\nUSD minor units. reimbursements(refund_key,order_key,refund_state,recorded_at,cents)\ncontains one row per refund in integer USD minor units; several refunds can refer to\none sale. payment_state is the order state, refund_state the refund state, placed_at\nthe order timestamp, and recorded_at the refund timestamp. IDs are text. All timestamps\nuse ISO-8601 in the same timezone.",
+  "schema": [
+    {
+      "name": "accounts",
+      "ddl": "CREATE TABLE accounts(account_key TEXT PRIMARY KEY,display_name TEXT NOT NULL)",
+      "columns": [
+        {
+          "name": "account_key",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "display_name",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "reimbursements",
+      "ddl": "CREATE TABLE reimbursements(refund_key TEXT PRIMARY KEY,order_key TEXT NOT NULL,\n              refund_state TEXT NOT NULL,recorded_at TEXT NOT NULL,cents INTEGER NOT NULL)",
+      "columns": [
+        {
+          "name": "refund_key",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "order_key",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "refund_state",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "recorded_at",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "cents",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "sale_totals",
+      "ddl": "CREATE TABLE sale_totals(order_key TEXT PRIMARY KEY,cents INTEGER NOT NULL)",
+      "columns": [
+        {
+          "name": "order_key",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "cents",
+          "type": "INTEGER",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "sales",
+      "ddl": "CREATE TABLE sales(order_key TEXT PRIMARY KEY,account_key TEXT NOT NULL,\n              payment_state TEXT NOT NULL,placed_at TEXT NOT NULL)",
+      "columns": [
+        {
+          "name": "order_key",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "account_key",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "payment_state",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "placed_at",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    }
+  ],
+  "output_columns": [
+    "customer_id",
+    "net_cents"
+  ]
+}

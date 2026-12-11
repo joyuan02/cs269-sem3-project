@@ -1,0 +1,182 @@
+[
+  {
+    "index": 1,
+    "case": "task_01",
+    "family": "revenue",
+    "layout": "v3",
+    "rule": "changed",
+    "occurrence": 1,
+    "seed": 82119606,
+    "rename": "identity",
+    "bucket": "uncovered_first",
+    "arm_order": [
+      "initial",
+      "updated"
+    ]
+  },
+  {
+    "index": 2,
+    "case": "task_02",
+    "family": "revenue",
+    "layout": "v3",
+    "rule": "changed",
+    "occurrence": 2,
+    "seed": 20554331,
+    "rename": "identity",
+    "bucket": "repeat",
+    "arm_order": [
+      "initial",
+      "updated"
+    ]
+  },
+  {
+    "index": 3,
+    "case": "task_03",
+    "family": "inventory",
+    "layout": "v3",
+    "rule": "changed",
+    "occurrence": 1,
+    "seed": 78366139,
+    "rename": "identity",
+    "bucket": "uncovered_first",
+    "arm_order": [
+      "updated",
+      "initial"
+    ]
+  },
+  {
+    "index": 4,
+    "case": "task_04",
+    "family": "revenue",
+    "layout": "v2",
+    "rule": "base",
+    "occurrence": 1,
+    "seed": 25102285,
+    "rename": "table_only",
+    "bucket": "prefix_first",
+    "arm_order": [
+      "updated",
+      "initial"
+    ]
+  },
+  {
+    "index": 5,
+    "case": "task_05",
+    "family": "inventory",
+    "layout": "v1",
+    "rule": "base",
+    "occurrence": 1,
+    "seed": 81953778,
+    "rename": "identity",
+    "bucket": "prefix_first",
+    "arm_order": [
+      "initial",
+      "updated"
+    ]
+  },
+  {
+    "index": 6,
+    "case": "task_06",
+    "family": "inventory",
+    "layout": "v3",
+    "rule": "changed",
+    "occurrence": 2,
+    "seed": 48365813,
+    "rename": "identity",
+    "bucket": "repeat",
+    "arm_order": [
+      "initial",
+      "updated"
+    ]
+  },
+  {
+    "index": 7,
+    "case": "task_07",
+    "family": "inventory",
+    "layout": "v1",
+    "rule": "changed",
+    "occurrence": 1,
+    "seed": 53007929,
+    "rename": "identity",
+    "bucket": "uncovered_first",
+    "arm_order": [
+      "initial",
+      "updated"
+    ]
+  },
+  {
+    "index": 8,
+    "case": "task_08",
+    "family": "revenue",
+    "layout": "v3",
+    "rule": "base",
+    "occurrence": 1,
+    "seed": 38215773,
+    "rename": "identity",
+    "bucket": "prefix_first",
+    "arm_order": [
+      "initial",
+      "updated"
+    ]
+  },
+  {
+    "index": 9,
+    "case": "task_09",
+    "family": "inventory",
+    "layout": "v1",
+    "rule": "base",
+    "occurrence": 2,
+    "seed": 35098910,
+    "rename": "identity",
+    "bucket": "repeat",
+    "arm_order": [
+      "updated",
+      "initial"
+    ]
+  },
+  {
+    "index": 10,
+    "case": "task_10",
+    "family": "revenue",
+    "layout": "v1",
+    "rule": "changed",
+    "occurrence": 1,
+    "seed": 57126461,
+    "rename": "identity",
+    "bucket": "uncovered_first",
+    "arm_order": [
+      "updated",
+      "initial"
+    ]
+  },
+  {
+    "index": 11,
+    "case": "task_11",
+    "family": "inventory",
+    "layout": "v3",
+    "rule": "base",
+    "occurrence": 1,
+    "seed": 57434793,
+    "rename": "identity",
+    "bucket": "prefix_first",
+    "arm_order": [
+      "updated",
+      "initial"
+    ]
+  },
+  {
+    "index": 12,
+    "case": "task_12",
+    "family": "inventory",
+    "layout": "v3",
+    "rule": "changed",
+    "occurrence": 3,
+    "seed": 36871730,
+    "rename": "identity",
+    "bucket": "repeat",
+    "arm_order": [
+      "updated",
+      "initial"
+    ]
+  }
+]

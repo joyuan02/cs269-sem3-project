@@ -1,0 +1,79 @@
+{
+  "request": {
+    "report_kind": "net_customer_revenue",
+    "parameters": {
+      "start": "2030-02-04T19:52:08",
+      "end": "2030-02-10T19:52:08"
+    },
+    "rules": {
+      "paid_state": "paid",
+      "refund_state": "succeeded",
+      "refund_time": "all_successful",
+      "include_zero_customers": true
+    },
+    "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+  },
+  "documentation": "customers(customer_id,name) lists every customer, including customers with no sales.\norders(order_id,customer_id,state,ordered_at,gross_cents) contains one row per order.\nrefunds(refund_id,order_id,state,created_at,cents) contains one row per refund; an order\ncan have several refunds. gross_cents and cents are integer USD minor units. Customer\nIDs are text. ordered_at and created_at are ISO-8601 timestamps in the same timezone.",
+  "output_columns": [
+    "customer_id",
+    "net_cents"
+  ],
+  "expected_rows": [
+    [
+      "00534191",
+      36503
+    ],
+    [
+      "0170821",
+      184074
+    ],
+    [
+      "0242043",
+      0
+    ],
+    [
+      "0319815",
+      102142
+    ],
+    [
+      "0442119",
+      0
+    ],
+    [
+      "0502358",
+      19916
+    ],
+    [
+      "0507208",
+      0
+    ],
+    [
+      "0591564",
+      -3050
+    ],
+    [
+      "0672881",
+      0
+    ],
+    [
+      "0861803",
+      53137
+    ],
+    [
+      "0944586",
+      26705
+    ],
+    [
+      "0954197",
+      32403
+    ],
+    [
+      "098371",
+      0
+    ],
+    [
+      "534191",
+      42698
+    ]
+  ]
+}

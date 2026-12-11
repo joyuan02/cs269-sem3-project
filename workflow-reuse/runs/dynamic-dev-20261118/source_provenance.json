@@ -1,0 +1,7 @@
+{
+  "isolated_sql_config_sha256": "24b689e08dd960ef86f774f26abd1e7abec63ab6f33300a5f40f5e1baf7e7090",
+  "isolated_sql_review_sha256": "8a901a6496967498d7c87559aa15c9d1cd8ff0ac2beb975a3bc34a8c8f68f65e",
+  "archived_source": "source_at_config\\isolated_sql.py",
+  "observed_change": "Rejects empty strings and non-UTF-8 SQL before container execution.",
+  "interpretation": "The source file changed during the build/run window. Python imports this module before recording the config. The input checks differ only for empty or non-UTF-8 SQL. All four executed queries are nonempty UTF-8."
+}

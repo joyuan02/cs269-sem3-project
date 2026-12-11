@@ -1,0 +1,83 @@
+{
+  "request": {
+    "report_kind": "warehouse_dispatch_counts",
+    "parameters": {
+      "start": "2031-05-10T09:59:41",
+      "end": "2031-05-15T09:59:41"
+    },
+    "rules": {
+      "shipment_state": "dispatched",
+      "only_on_time": true,
+      "include_zero_warehouses": true,
+      "deadline_basis": "final_customer_commitment"
+    },
+    "description": "For every listed warehouse, count shipments whose state is dispatched and whose actual dispatch timestamp satisfies start <= timestamp < end. When only_on_time is true, count only shipments dispatched at or before their final customer commitment for dispatch. Use the final commitment in the current documentation, including approved extensions; internal draft planning dates are not customer commitments. When only_on_time is false, the commitment does not filter the count. Include warehouses with zero qualifying shipments. Return warehouse_id (TEXT), shipment_count (INTEGER), sorted ascending by warehouse_id. Leading zeros in identifiers are significant."
+  },
+  "documentation": "warehouses(warehouse_id,label) lists every warehouse to\nreport. shipments(shipment_id,warehouse_id,state,dispatched_at,promised_at,\nservice_due_at) has one row per shipment. dispatched_at is actual dispatch time.\nThe legacy field promised_at is an internal draft planning date and is NOT the\ncustomer commitment; it must not be used to determine on-time dispatch. The final\ncustomer commitment, including approved extensions, is service_due_at. A\ndispatched shipment is on time exactly when dispatched_at <= service_due_at.\nBoth date fields are TEXT timestamps. All IDs are TEXT; leading zeros are\nsignificant. All timestamps are ISO-8601 in the same timezone.",
+  "schema": [
+    {
+      "name": "shipments",
+      "ddl": "CREATE TABLE shipments(shipment_id TEXT PRIMARY KEY,warehouse_id TEXT NOT NULL,state TEXT NOT NULL,dispatched_at TEXT NOT NULL,promised_at TEXT NOT NULL,service_due_at TEXT NOT NULL)",
+      "columns": [
+        {
+          "name": "shipment_id",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "warehouse_id",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "state",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "dispatched_at",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "promised_at",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        },
+        {
+          "name": "service_due_at",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    },
+    {
+      "name": "warehouses",
+      "ddl": "CREATE TABLE warehouses(warehouse_id TEXT PRIMARY KEY,label TEXT NOT NULL)",
+      "columns": [
+        {
+          "name": "warehouse_id",
+          "type": "TEXT",
+          "not_null": false,
+          "primary_key_position": 1
+        },
+        {
+          "name": "label",
+          "type": "TEXT",
+          "not_null": true,
+          "primary_key_position": 0
+        }
+      ]
+    }
+  ],
+  "output_columns": [
+    "warehouse_id",
+    "shipment_count"
+  ]
+}

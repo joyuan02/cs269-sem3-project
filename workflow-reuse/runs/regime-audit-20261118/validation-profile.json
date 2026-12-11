@@ -1,0 +1,757 @@
+{
+  "status": "verified",
+  "api_calls": 0,
+  "checks_replayed": 80,
+  "bank": [
+    "revenue_dev_seed",
+    "inventory_dev_seed",
+    "revenue_dev_fresh",
+    "inventory_dev_fresh",
+    "revenue_new_schema",
+    "inventory_new_schema",
+    "revenue_new_representation",
+    "inventory_new_representation",
+    "revenue_new_contract",
+    "inventory_new_contract"
+  ],
+  "worker_image": "sha256:beb1087c938540d469543218cd47ce157bb49c6f6198fcb3821e675a5cd24b8d",
+  "worker_orders": [
+    [
+      1,
+      4
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "historical_first_synthesis_seconds": 11.75,
+  "historical_update_synthesis_seconds": 12.125,
+  "historical_full_update_seconds": 27.5487755999784,
+  "preexisting_evidence_and_source_sha256": {
+    "builder_worker.py": "8f408b72edff12243cc357f90b69542825419508755b44e50f72c23c423090f8",
+    "engine.py": "252ec86887c6c05a15ae31f55c65089088ec2a56039bc78c138ea84e29fcc711",
+    "fixtures.py": "8032f81f2ef1f213feac746b161e3a709597e12d58bbfeb8c0e6768e567ba592",
+    "isolated_builder.py": "91c6979ca2fc66b84cc4cf6052da4a0d51baf88c33a580a79e2f7dd734857a8d",
+    "isolated_sql.py": "8a901a6496967498d7c87559aa15c9d1cd8ff0ac2beb975a3bc34a8c8f68f65e",
+    "run_builder_pilot.py": "68575d8e319c7b10de9d0e63ccadb4d1b0f417ded51460cbc2f9bb5ddf2ff4c6",
+    "run_dynamic_pilot.py": "c9f78825299a4b379a4eb61f919805be3f41a2509faef6be7a66f0d2da3f3aca",
+    "run_update_pilot.py": "5572b4d6d35989e5f5e4e4de3bd429510b6d413930f01ffc148be41cb3f80011",
+    "sqlite_worker.py": "e6cf7265fd0fdcfcda4f36335b65bfcdf4b380c047100c50fc4062d852c7c34d",
+    "runs/builder-dev-20261118/candidate-1.py": "178cd41b30e8d3b1a0b97201060a5b3a5186791d99928261b4f7cda8b99a5c85",
+    "runs/update-dev-20261118/incumbent.py": "178cd41b30e8d3b1a0b97201060a5b3a5186791d99928261b4f7cda8b99a5c85",
+    "runs/update-dev-20261118/update-candidate-1.py": "70151c4f5887cac964aa75feff93ed37ee2b7512068d496d5e7222f47bcbc006",
+    "runs/update-dev-20261118/config.json": "d907659afe388317ff128efe17e2b7ace1785c32c4c46d348ed46d1be67a1ca6",
+    "runs/update-dev-20261118/summary.json": "5c49fd3a0a6aa873a5f082a61b88c8fc6cf04e5ade77a43d960ab36ffb9c2e50",
+    "runs/update-dev-20261118/incumbent_regression.json": "361ad5bedca9ebf349898174ea18b01364d98f00eabbe860ed8cfbd69b1b1358",
+    "runs/update-dev-20261118/update-regression-1.json": "4a00b57c182f3316a42f43abb58981b21d948925d496e0300cb49e5297ca33a5",
+    "runs/update-dev-20261118/new_verified_history.json": "3aed29f4723fbb836358ee73e3983cac2e5805c6c5348629f0c610aa7929b921",
+    "runs/builder-dev-20261118/summary.json": "5be005411b1315e621b9b84a3fed6417300b0b0e6afa3807c70527ed36d74c2c",
+    "runs/dynamic-dev-20261118/verified_history.json": "ff8009fabc3652527c0b2d712668211f9bfc87d5fe4079474f925fc591c8254a",
+    "profile_update_checks.py": "a40e20f3cdffdd1d64e9a31e4c3c20b937a2a5907229a339abb89c8948acfff0"
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "workers": 1,
+      "banks": {
+        "initial": {
+          "wall_seconds": 7.042926299967803,
+          "sum_individual_check_seconds": 7.042912199976854,
+          "status_counts": {
+            "verified": 6,
+            "declined": 4
+          },
+          "checked_against_archive": [
+            {
+              "case": "revenue_dev_seed",
+              "elapsed_seconds": 0.9974920999957249,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "e2d74d6cafa61107b30c7c136bdaf1f2f94d6e91153d8c572f5ce0da6a23f8b7",
+              "snapshot_sha256": "6ddbc09ffbccb6517d015e4c399f29c194b2b462a0b991c14146665ccd7a2e13"
+            },
+            {
+              "case": "inventory_dev_seed",
+              "elapsed_seconds": 0.9522941999603063,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "0c96b29ee544a8691c29d800eb77bb455630a99908d00ec781668ae69c2da694",
+              "snapshot_sha256": "86c675fcc0bc0b158d84e3c3dea58e65f61e2af9d42277be7d8bf174525f57a0"
+            },
+            {
+              "case": "revenue_dev_fresh",
+              "elapsed_seconds": 0.8338661000016145,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "330555b12b3d816e4d95a47ea6681d0a55232c480a67aa03d7472cad9af4fa9f",
+              "snapshot_sha256": "2b1facc50d826e4dab089ec596311a775f65b4137630c4d7cc93dae2ba12b8b3"
+            },
+            {
+              "case": "inventory_dev_fresh",
+              "elapsed_seconds": 0.8695550999836996,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "3f6c00b7c77ed10d7595c3478773501ed3d7f1e536452d18bc4ec9c9a989d842",
+              "snapshot_sha256": "752931c3b5f194b2cd18a516f9b5c1a332b5baead567b0576cb3bf1c3917e8a1"
+            },
+            {
+              "case": "revenue_new_schema",
+              "elapsed_seconds": 0.4004434000235051,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "a498bf2df8cd92191f7a2bab95088fb836c6a367f46dcc3f0c7578a8318a9f4c",
+              "snapshot_sha256": "329676eb93bb961f9cb398d3107cfb4d709cfe9b2ddd292147aeae4e6fdfe018"
+            },
+            {
+              "case": "inventory_new_schema",
+              "elapsed_seconds": 0.40857689996482804,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "f57c49a8ae2024e739da25d36f469a4428e70b9a557331580d1fcd99e4f1a505",
+              "snapshot_sha256": "bc260630aa369b2bbf89d024d0b7b1b7f3fe988d4ce8fc988fcc72d9c023ae47"
+            },
+            {
+              "case": "revenue_new_representation",
+              "elapsed_seconds": 0.44660860003205016,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "30b118618c4584b6a2e28f1d1129e1a326c5c5bcf75e6e978e08d9ebe21d7219",
+              "snapshot_sha256": "55277c0c881c47f4e79ee362949a315a7798b647557ee6e803cb7b8ec9638286"
+            },
+            {
+              "case": "inventory_new_representation",
+              "elapsed_seconds": 0.40481310000177473,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "7fe6422234ca92fee1241956cba87accb3bc144c35c2575d132a5163260edd6c",
+              "snapshot_sha256": "29bb538d1ce5bf0555932abf588374cc7371af510fadd8fd46c61508157be221"
+            },
+            {
+              "case": "revenue_new_contract",
+              "elapsed_seconds": 0.8518523999955505,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "658276b5332489d2d36ae734537e4f543bda918dbb698c20c8ec37d660577813",
+              "snapshot_sha256": "2a01d76c9f7dbc51d7fbcc448c1c2d4024fdd2555f5ab89f720e8e42b706e782"
+            },
+            {
+              "case": "inventory_new_contract",
+              "elapsed_seconds": 0.8774103000178002,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "b0bfafbda19f81fdfd491e2cbb734f7db6c4c745dfddb8534d8fae2670cefd6b",
+              "snapshot_sha256": "55f8d29f95ab11bb7557076c0127aee2e478d618f09519ab5834fbcc1d69f46d"
+            }
+          ]
+        },
+        "updated": {
+          "wall_seconds": 8.570468799967784,
+          "sum_individual_check_seconds": 8.570458500063978,
+          "status_counts": {
+            "verified": 10
+          },
+          "checked_against_archive": [
+            {
+              "case": "revenue_dev_seed",
+              "elapsed_seconds": 0.8526098000002094,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "e2d74d6cafa61107b30c7c136bdaf1f2f94d6e91153d8c572f5ce0da6a23f8b7",
+              "snapshot_sha256": "6ddbc09ffbccb6517d015e4c399f29c194b2b462a0b991c14146665ccd7a2e13"
+            },
+            {
+              "case": "inventory_dev_seed",
+              "elapsed_seconds": 0.8621098999865353,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "0c96b29ee544a8691c29d800eb77bb455630a99908d00ec781668ae69c2da694",
+              "snapshot_sha256": "86c675fcc0bc0b158d84e3c3dea58e65f61e2af9d42277be7d8bf174525f57a0"
+            },
+            {
+              "case": "revenue_dev_fresh",
+              "elapsed_seconds": 0.8577902999822982,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "330555b12b3d816e4d95a47ea6681d0a55232c480a67aa03d7472cad9af4fa9f",
+              "snapshot_sha256": "2b1facc50d826e4dab089ec596311a775f65b4137630c4d7cc93dae2ba12b8b3"
+            },
+            {
+              "case": "inventory_dev_fresh",
+              "elapsed_seconds": 0.8510247999802232,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "3f6c00b7c77ed10d7595c3478773501ed3d7f1e536452d18bc4ec9c9a989d842",
+              "snapshot_sha256": "752931c3b5f194b2cd18a516f9b5c1a332b5baead567b0576cb3bf1c3917e8a1"
+            },
+            {
+              "case": "revenue_new_schema",
+              "elapsed_seconds": 0.8585165000404231,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "884e00ba72382bce6af860431c54db7f4575676e39f50bd7559ae083587174d5",
+              "snapshot_sha256": "329676eb93bb961f9cb398d3107cfb4d709cfe9b2ddd292147aeae4e6fdfe018"
+            },
+            {
+              "case": "inventory_new_schema",
+              "elapsed_seconds": 0.8268201000173576,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "77c10e06c95bbff9d46ac456f14c8d517632a8d20891f9b2254093aa02a2346c",
+              "snapshot_sha256": "bc260630aa369b2bbf89d024d0b7b1b7f3fe988d4ce8fc988fcc72d9c023ae47"
+            },
+            {
+              "case": "revenue_new_representation",
+              "elapsed_seconds": 0.8508394000236876,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "98264de55318c4952223c9514e1d744fe47c3a99157dd421717faca3706defc4",
+              "snapshot_sha256": "55277c0c881c47f4e79ee362949a315a7798b647557ee6e803cb7b8ec9638286"
+            },
+            {
+              "case": "inventory_new_representation",
+              "elapsed_seconds": 0.8502738000242971,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "8d8f91adbbdef513026cebb9020bd426a05a9c14bfd74cce472464c4a729f34d",
+              "snapshot_sha256": "29bb538d1ce5bf0555932abf588374cc7371af510fadd8fd46c61508157be221"
+            },
+            {
+              "case": "revenue_new_contract",
+              "elapsed_seconds": 0.9213323000003584,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "658276b5332489d2d36ae734537e4f543bda918dbb698c20c8ec37d660577813",
+              "snapshot_sha256": "2a01d76c9f7dbc51d7fbcc448c1c2d4024fdd2555f5ab89f720e8e42b706e782"
+            },
+            {
+              "case": "inventory_new_contract",
+              "elapsed_seconds": 0.8391416000085883,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "b0bfafbda19f81fdfd491e2cbb734f7db6c4c745dfddb8534d8fae2670cefd6b",
+              "snapshot_sha256": "55f8d29f95ab11bb7557076c0127aee2e478d618f09519ab5834fbcc1d69f46d"
+            }
+          ]
+        }
+      },
+      "validation_seconds": 15.613395099935587,
+      "validation_including_receipt_comparison_seconds": 15.613844600040466,
+      "using_preupdate_synthesis_proxy": {
+        "modeled_serial_stages_seconds": 27.363395099935587,
+        "modeled_overlap_of_incumbent_and_synthesis_seconds": 20.320468799967784
+      },
+      "using_archived_update_call_seconds": {
+        "modeled_serial_stages_seconds": 27.738395099935587,
+        "modeled_overlap_of_incumbent_and_synthesis_seconds": 20.695468799967784
+      }
+    },
+    {
+      "block": 1,
+      "workers": 4,
+      "banks": {
+        "initial": {
+          "wall_seconds": 3.1338550000218675,
+          "sum_individual_check_seconds": 10.566489200224169,
+          "status_counts": {
+            "verified": 6,
+            "declined": 4
+          },
+          "checked_against_archive": [
+            {
+              "case": "revenue_dev_seed",
+              "elapsed_seconds": 1.4870487000443973,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "e2d74d6cafa61107b30c7c136bdaf1f2f94d6e91153d8c572f5ce0da6a23f8b7",
+              "snapshot_sha256": "6ddbc09ffbccb6517d015e4c399f29c194b2b462a0b991c14146665ccd7a2e13"
+            },
+            {
+              "case": "inventory_dev_seed",
+              "elapsed_seconds": 1.5635816000285558,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "0c96b29ee544a8691c29d800eb77bb455630a99908d00ec781668ae69c2da694",
+              "snapshot_sha256": "86c675fcc0bc0b158d84e3c3dea58e65f61e2af9d42277be7d8bf174525f57a0"
+            },
+            {
+              "case": "revenue_dev_fresh",
+              "elapsed_seconds": 1.3150646000285633,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "330555b12b3d816e4d95a47ea6681d0a55232c480a67aa03d7472cad9af4fa9f",
+              "snapshot_sha256": "2b1facc50d826e4dab089ec596311a775f65b4137630c4d7cc93dae2ba12b8b3"
+            },
+            {
+              "case": "inventory_dev_fresh",
+              "elapsed_seconds": 1.3660852000466548,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "3f6c00b7c77ed10d7595c3478773501ed3d7f1e536452d18bc4ec9c9a989d842",
+              "snapshot_sha256": "752931c3b5f194b2cd18a516f9b5c1a332b5baead567b0576cb3bf1c3917e8a1"
+            },
+            {
+              "case": "revenue_new_schema",
+              "elapsed_seconds": 0.659321999992244,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "a498bf2df8cd92191f7a2bab95088fb836c6a367f46dcc3f0c7578a8318a9f4c",
+              "snapshot_sha256": "329676eb93bb961f9cb398d3107cfb4d709cfe9b2ddd292147aeae4e6fdfe018"
+            },
+            {
+              "case": "inventory_new_schema",
+              "elapsed_seconds": 0.6549802999943495,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "f57c49a8ae2024e739da25d36f469a4428e70b9a557331580d1fcd99e4f1a505",
+              "snapshot_sha256": "bc260630aa369b2bbf89d024d0b7b1b7f3fe988d4ce8fc988fcc72d9c023ae47"
+            },
+            {
+              "case": "revenue_new_representation",
+              "elapsed_seconds": 0.632220400031656,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "30b118618c4584b6a2e28f1d1129e1a326c5c5bcf75e6e978e08d9ebe21d7219",
+              "snapshot_sha256": "55277c0c881c47f4e79ee362949a315a7798b647557ee6e803cb7b8ec9638286"
+            },
+            {
+              "case": "inventory_new_representation",
+              "elapsed_seconds": 0.6217899000039324,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "7fe6422234ca92fee1241956cba87accb3bc144c35c2575d132a5163260edd6c",
+              "snapshot_sha256": "29bb538d1ce5bf0555932abf588374cc7371af510fadd8fd46c61508157be221"
+            },
+            {
+              "case": "revenue_new_contract",
+              "elapsed_seconds": 1.1547735000494868,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "658276b5332489d2d36ae734537e4f543bda918dbb698c20c8ec37d660577813",
+              "snapshot_sha256": "2a01d76c9f7dbc51d7fbcc448c1c2d4024fdd2555f5ab89f720e8e42b706e782"
+            },
+            {
+              "case": "inventory_new_contract",
+              "elapsed_seconds": 1.1116230000043288,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "b0bfafbda19f81fdfd491e2cbb734f7db6c4c745dfddb8534d8fae2670cefd6b",
+              "snapshot_sha256": "55f8d29f95ab11bb7557076c0127aee2e478d618f09519ab5834fbcc1d69f46d"
+            }
+          ]
+        },
+        "updated": {
+          "wall_seconds": 3.7529717999859713,
+          "sum_individual_check_seconds": 13.490748900047038,
+          "status_counts": {
+            "verified": 10
+          },
+          "checked_against_archive": [
+            {
+              "case": "revenue_dev_seed",
+              "elapsed_seconds": 1.5221163000096567,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "e2d74d6cafa61107b30c7c136bdaf1f2f94d6e91153d8c572f5ce0da6a23f8b7",
+              "snapshot_sha256": "6ddbc09ffbccb6517d015e4c399f29c194b2b462a0b991c14146665ccd7a2e13"
+            },
+            {
+              "case": "inventory_dev_seed",
+              "elapsed_seconds": 1.2702213999582455,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "0c96b29ee544a8691c29d800eb77bb455630a99908d00ec781668ae69c2da694",
+              "snapshot_sha256": "86c675fcc0bc0b158d84e3c3dea58e65f61e2af9d42277be7d8bf174525f57a0"
+            },
+            {
+              "case": "revenue_dev_fresh",
+              "elapsed_seconds": 1.5247780999634415,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "330555b12b3d816e4d95a47ea6681d0a55232c480a67aa03d7472cad9af4fa9f",
+              "snapshot_sha256": "2b1facc50d826e4dab089ec596311a775f65b4137630c4d7cc93dae2ba12b8b3"
+            },
+            {
+              "case": "inventory_dev_fresh",
+              "elapsed_seconds": 1.191648600040935,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "3f6c00b7c77ed10d7595c3478773501ed3d7f1e536452d18bc4ec9c9a989d842",
+              "snapshot_sha256": "752931c3b5f194b2cd18a516f9b5c1a332b5baead567b0576cb3bf1c3917e8a1"
+            },
+            {
+              "case": "revenue_new_schema",
+              "elapsed_seconds": 1.3368665000307374,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "884e00ba72382bce6af860431c54db7f4575676e39f50bd7559ae083587174d5",
+              "snapshot_sha256": "329676eb93bb961f9cb398d3107cfb4d709cfe9b2ddd292147aeae4e6fdfe018"
+            },
+            {
+              "case": "inventory_new_schema",
+              "elapsed_seconds": 1.30426860001171,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "77c10e06c95bbff9d46ac456f14c8d517632a8d20891f9b2254093aa02a2346c",
+              "snapshot_sha256": "bc260630aa369b2bbf89d024d0b7b1b7f3fe988d4ce8fc988fcc72d9c023ae47"
+            },
+            {
+              "case": "revenue_new_representation",
+              "elapsed_seconds": 1.4773153999703936,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "98264de55318c4952223c9514e1d744fe47c3a99157dd421717faca3706defc4",
+              "snapshot_sha256": "55277c0c881c47f4e79ee362949a315a7798b647557ee6e803cb7b8ec9638286"
+            },
+            {
+              "case": "inventory_new_representation",
+              "elapsed_seconds": 1.4661541000241414,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "8d8f91adbbdef513026cebb9020bd426a05a9c14bfd74cce472464c4a729f34d",
+              "snapshot_sha256": "29bb538d1ce5bf0555932abf588374cc7371af510fadd8fd46c61508157be221"
+            },
+            {
+              "case": "revenue_new_contract",
+              "elapsed_seconds": 1.2229725000215694,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "658276b5332489d2d36ae734537e4f543bda918dbb698c20c8ec37d660577813",
+              "snapshot_sha256": "2a01d76c9f7dbc51d7fbcc448c1c2d4024fdd2555f5ab89f720e8e42b706e782"
+            },
+            {
+              "case": "inventory_new_contract",
+              "elapsed_seconds": 1.1744074000162072,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "b0bfafbda19f81fdfd491e2cbb734f7db6c4c745dfddb8534d8fae2670cefd6b",
+              "snapshot_sha256": "55f8d29f95ab11bb7557076c0127aee2e478d618f09519ab5834fbcc1d69f46d"
+            }
+          ]
+        }
+      },
+      "validation_seconds": 6.886826800007839,
+      "validation_including_receipt_comparison_seconds": 6.887608099961653,
+      "using_preupdate_synthesis_proxy": {
+        "modeled_serial_stages_seconds": 18.63682680000784,
+        "modeled_overlap_of_incumbent_and_synthesis_seconds": 15.502971799985971
+      },
+      "using_archived_update_call_seconds": {
+        "modeled_serial_stages_seconds": 19.01182680000784,
+        "modeled_overlap_of_incumbent_and_synthesis_seconds": 15.877971799985971
+      }
+    },
+    {
+      "block": 2,
+      "workers": 4,
+      "banks": {
+        "initial": {
+          "wall_seconds": 3.175250300031621,
+          "sum_individual_check_seconds": 10.759249199938495,
+          "status_counts": {
+            "verified": 6,
+            "declined": 4
+          },
+          "checked_against_archive": [
+            {
+              "case": "revenue_dev_seed",
+              "elapsed_seconds": 1.5336268999963067,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "e2d74d6cafa61107b30c7c136bdaf1f2f94d6e91153d8c572f5ce0da6a23f8b7",
+              "snapshot_sha256": "6ddbc09ffbccb6517d015e4c399f29c194b2b462a0b991c14146665ccd7a2e13"
+            },
+            {
+              "case": "inventory_dev_seed",
+              "elapsed_seconds": 1.529894300037995,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "0c96b29ee544a8691c29d800eb77bb455630a99908d00ec781668ae69c2da694",
+              "snapshot_sha256": "86c675fcc0bc0b158d84e3c3dea58e65f61e2af9d42277be7d8bf174525f57a0"
+            },
+            {
+              "case": "revenue_dev_fresh",
+              "elapsed_seconds": 1.4791009999462403,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "330555b12b3d816e4d95a47ea6681d0a55232c480a67aa03d7472cad9af4fa9f",
+              "snapshot_sha256": "2b1facc50d826e4dab089ec596311a775f65b4137630c4d7cc93dae2ba12b8b3"
+            },
+            {
+              "case": "inventory_dev_fresh",
+              "elapsed_seconds": 1.4502006999682635,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "3f6c00b7c77ed10d7595c3478773501ed3d7f1e536452d18bc4ec9c9a989d842",
+              "snapshot_sha256": "752931c3b5f194b2cd18a516f9b5c1a332b5baead567b0576cb3bf1c3917e8a1"
+            },
+            {
+              "case": "revenue_new_schema",
+              "elapsed_seconds": 0.6182552999816835,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "a498bf2df8cd92191f7a2bab95088fb836c6a367f46dcc3f0c7578a8318a9f4c",
+              "snapshot_sha256": "329676eb93bb961f9cb398d3107cfb4d709cfe9b2ddd292147aeae4e6fdfe018"
+            },
+            {
+              "case": "inventory_new_schema",
+              "elapsed_seconds": 0.6545846000080928,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "f57c49a8ae2024e739da25d36f469a4428e70b9a557331580d1fcd99e4f1a505",
+              "snapshot_sha256": "bc260630aa369b2bbf89d024d0b7b1b7f3fe988d4ce8fc988fcc72d9c023ae47"
+            },
+            {
+              "case": "revenue_new_representation",
+              "elapsed_seconds": 0.6937189000309445,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "30b118618c4584b6a2e28f1d1129e1a326c5c5bcf75e6e978e08d9ebe21d7219",
+              "snapshot_sha256": "55277c0c881c47f4e79ee362949a315a7798b647557ee6e803cb7b8ec9638286"
+            },
+            {
+              "case": "inventory_new_representation",
+              "elapsed_seconds": 0.6580766999977641,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "7fe6422234ca92fee1241956cba87accb3bc144c35c2575d132a5163260edd6c",
+              "snapshot_sha256": "29bb538d1ce5bf0555932abf588374cc7371af510fadd8fd46c61508157be221"
+            },
+            {
+              "case": "revenue_new_contract",
+              "elapsed_seconds": 1.1056583999888971,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "658276b5332489d2d36ae734537e4f543bda918dbb698c20c8ec37d660577813",
+              "snapshot_sha256": "2a01d76c9f7dbc51d7fbcc448c1c2d4024fdd2555f5ab89f720e8e42b706e782"
+            },
+            {
+              "case": "inventory_new_contract",
+              "elapsed_seconds": 1.036132399982307,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "b0bfafbda19f81fdfd491e2cbb734f7db6c4c745dfddb8534d8fae2670cefd6b",
+              "snapshot_sha256": "55f8d29f95ab11bb7557076c0127aee2e478d618f09519ab5834fbcc1d69f46d"
+            }
+          ]
+        },
+        "updated": {
+          "wall_seconds": 3.837167599995155,
+          "sum_individual_check_seconds": 13.581381800060626,
+          "status_counts": {
+            "verified": 10
+          },
+          "checked_against_archive": [
+            {
+              "case": "revenue_dev_seed",
+              "elapsed_seconds": 1.4858781999791972,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "e2d74d6cafa61107b30c7c136bdaf1f2f94d6e91153d8c572f5ce0da6a23f8b7",
+              "snapshot_sha256": "6ddbc09ffbccb6517d015e4c399f29c194b2b462a0b991c14146665ccd7a2e13"
+            },
+            {
+              "case": "inventory_dev_seed",
+              "elapsed_seconds": 1.3095090000424534,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "0c96b29ee544a8691c29d800eb77bb455630a99908d00ec781668ae69c2da694",
+              "snapshot_sha256": "86c675fcc0bc0b158d84e3c3dea58e65f61e2af9d42277be7d8bf174525f57a0"
+            },
+            {
+              "case": "revenue_dev_fresh",
+              "elapsed_seconds": 1.3682809000019915,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "330555b12b3d816e4d95a47ea6681d0a55232c480a67aa03d7472cad9af4fa9f",
+              "snapshot_sha256": "2b1facc50d826e4dab089ec596311a775f65b4137630c4d7cc93dae2ba12b8b3"
+            },
+            {
+              "case": "inventory_dev_fresh",
+              "elapsed_seconds": 1.4673037999891676,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "3f6c00b7c77ed10d7595c3478773501ed3d7f1e536452d18bc4ec9c9a989d842",
+              "snapshot_sha256": "752931c3b5f194b2cd18a516f9b5c1a332b5baead567b0576cb3bf1c3917e8a1"
+            },
+            {
+              "case": "revenue_new_schema",
+              "elapsed_seconds": 1.4115698999958113,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "884e00ba72382bce6af860431c54db7f4575676e39f50bd7559ae083587174d5",
+              "snapshot_sha256": "329676eb93bb961f9cb398d3107cfb4d709cfe9b2ddd292147aeae4e6fdfe018"
+            },
+            {
+              "case": "inventory_new_schema",
+              "elapsed_seconds": 1.3880014000460505,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "77c10e06c95bbff9d46ac456f14c8d517632a8d20891f9b2254093aa02a2346c",
+              "snapshot_sha256": "bc260630aa369b2bbf89d024d0b7b1b7f3fe988d4ce8fc988fcc72d9c023ae47"
+            },
+            {
+              "case": "revenue_new_representation",
+              "elapsed_seconds": 1.5163430999964476,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "98264de55318c4952223c9514e1d744fe47c3a99157dd421717faca3706defc4",
+              "snapshot_sha256": "55277c0c881c47f4e79ee362949a315a7798b647557ee6e803cb7b8ec9638286"
+            },
+            {
+              "case": "inventory_new_representation",
+              "elapsed_seconds": 1.4409370999783278,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "8d8f91adbbdef513026cebb9020bd426a05a9c14bfd74cce472464c4a729f34d",
+              "snapshot_sha256": "29bb538d1ce5bf0555932abf588374cc7371af510fadd8fd46c61508157be221"
+            },
+            {
+              "case": "revenue_new_contract",
+              "elapsed_seconds": 1.1137995999888517,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "658276b5332489d2d36ae734537e4f543bda918dbb698c20c8ec37d660577813",
+              "snapshot_sha256": "2a01d76c9f7dbc51d7fbcc448c1c2d4024fdd2555f5ab89f720e8e42b706e782"
+            },
+            {
+              "case": "inventory_new_contract",
+              "elapsed_seconds": 1.0797588000423275,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "b0bfafbda19f81fdfd491e2cbb734f7db6c4c745dfddb8534d8fae2670cefd6b",
+              "snapshot_sha256": "55f8d29f95ab11bb7557076c0127aee2e478d618f09519ab5834fbcc1d69f46d"
+            }
+          ]
+        }
+      },
+      "validation_seconds": 7.012417900026776,
+      "validation_including_receipt_comparison_seconds": 7.0128971000085585,
+      "using_preupdate_synthesis_proxy": {
+        "modeled_serial_stages_seconds": 18.762417900026776,
+        "modeled_overlap_of_incumbent_and_synthesis_seconds": 15.587167599995155
+      },
+      "using_archived_update_call_seconds": {
+        "modeled_serial_stages_seconds": 19.137417900026776,
+        "modeled_overlap_of_incumbent_and_synthesis_seconds": 15.962167599995155
+      }
+    },
+    {
+      "block": 2,
+      "workers": 1,
+      "banks": {
+        "initial": {
+          "wall_seconds": 6.722655399993528,
+          "sum_individual_check_seconds": 6.7226403001113795,
+          "status_counts": {
+            "verified": 6,
+            "declined": 4
+          },
+          "checked_against_archive": [
+            {
+              "case": "revenue_dev_seed",
+              "elapsed_seconds": 0.8485993000213057,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "e2d74d6cafa61107b30c7c136bdaf1f2f94d6e91153d8c572f5ce0da6a23f8b7",
+              "snapshot_sha256": "6ddbc09ffbccb6517d015e4c399f29c194b2b462a0b991c14146665ccd7a2e13"
+            },
+            {
+              "case": "inventory_dev_seed",
+              "elapsed_seconds": 0.8810724999639206,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "0c96b29ee544a8691c29d800eb77bb455630a99908d00ec781668ae69c2da694",
+              "snapshot_sha256": "86c675fcc0bc0b158d84e3c3dea58e65f61e2af9d42277be7d8bf174525f57a0"
+            },
+            {
+              "case": "revenue_dev_fresh",
+              "elapsed_seconds": 0.8522481000400148,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "330555b12b3d816e4d95a47ea6681d0a55232c480a67aa03d7472cad9af4fa9f",
+              "snapshot_sha256": "2b1facc50d826e4dab089ec596311a775f65b4137630c4d7cc93dae2ba12b8b3"
+            },
+            {
+              "case": "inventory_dev_fresh",
+              "elapsed_seconds": 0.8243012000457384,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "3f6c00b7c77ed10d7595c3478773501ed3d7f1e536452d18bc4ec9c9a989d842",
+              "snapshot_sha256": "752931c3b5f194b2cd18a516f9b5c1a332b5baead567b0576cb3bf1c3917e8a1"
+            },
+            {
+              "case": "revenue_new_schema",
+              "elapsed_seconds": 0.4083067999454215,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "a498bf2df8cd92191f7a2bab95088fb836c6a367f46dcc3f0c7578a8318a9f4c",
+              "snapshot_sha256": "329676eb93bb961f9cb398d3107cfb4d709cfe9b2ddd292147aeae4e6fdfe018"
+            },
+            {
+              "case": "inventory_new_schema",
+              "elapsed_seconds": 0.3709624000475742,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "f57c49a8ae2024e739da25d36f469a4428e70b9a557331580d1fcd99e4f1a505",
+              "snapshot_sha256": "bc260630aa369b2bbf89d024d0b7b1b7f3fe988d4ce8fc988fcc72d9c023ae47"
+            },
+            {
+              "case": "revenue_new_representation",
+              "elapsed_seconds": 0.4021151000051759,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "30b118618c4584b6a2e28f1d1129e1a326c5c5bcf75e6e978e08d9ebe21d7219",
+              "snapshot_sha256": "55277c0c881c47f4e79ee362949a315a7798b647557ee6e803cb7b8ec9638286"
+            },
+            {
+              "case": "inventory_new_representation",
+              "elapsed_seconds": 0.4088084999821149,
+              "status": "declined",
+              "verified_output_and_snapshot_sha256": "7fe6422234ca92fee1241956cba87accb3bc144c35c2575d132a5163260edd6c",
+              "snapshot_sha256": "29bb538d1ce5bf0555932abf588374cc7371af510fadd8fd46c61508157be221"
+            },
+            {
+              "case": "revenue_new_contract",
+              "elapsed_seconds": 0.8938595000072382,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "658276b5332489d2d36ae734537e4f543bda918dbb698c20c8ec37d660577813",
+              "snapshot_sha256": "2a01d76c9f7dbc51d7fbcc448c1c2d4024fdd2555f5ab89f720e8e42b706e782"
+            },
+            {
+              "case": "inventory_new_contract",
+              "elapsed_seconds": 0.8323669000528753,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "b0bfafbda19f81fdfd491e2cbb734f7db6c4c745dfddb8534d8fae2670cefd6b",
+              "snapshot_sha256": "55f8d29f95ab11bb7557076c0127aee2e478d618f09519ab5834fbcc1d69f46d"
+            }
+          ]
+        },
+        "updated": {
+          "wall_seconds": 8.584219000011217,
+          "sum_individual_check_seconds": 8.584210300061386,
+          "status_counts": {
+            "verified": 10
+          },
+          "checked_against_archive": [
+            {
+              "case": "revenue_dev_seed",
+              "elapsed_seconds": 0.8550356000196189,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "e2d74d6cafa61107b30c7c136bdaf1f2f94d6e91153d8c572f5ce0da6a23f8b7",
+              "snapshot_sha256": "6ddbc09ffbccb6517d015e4c399f29c194b2b462a0b991c14146665ccd7a2e13"
+            },
+            {
+              "case": "inventory_dev_seed",
+              "elapsed_seconds": 0.8432997000054456,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "0c96b29ee544a8691c29d800eb77bb455630a99908d00ec781668ae69c2da694",
+              "snapshot_sha256": "86c675fcc0bc0b158d84e3c3dea58e65f61e2af9d42277be7d8bf174525f57a0"
+            },
+            {
+              "case": "revenue_dev_fresh",
+              "elapsed_seconds": 0.8583131000050344,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "330555b12b3d816e4d95a47ea6681d0a55232c480a67aa03d7472cad9af4fa9f",
+              "snapshot_sha256": "2b1facc50d826e4dab089ec596311a775f65b4137630c4d7cc93dae2ba12b8b3"
+            },
+            {
+              "case": "inventory_dev_fresh",
+              "elapsed_seconds": 0.8277093999786302,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "3f6c00b7c77ed10d7595c3478773501ed3d7f1e536452d18bc4ec9c9a989d842",
+              "snapshot_sha256": "752931c3b5f194b2cd18a516f9b5c1a332b5baead567b0576cb3bf1c3917e8a1"
+            },
+            {
+              "case": "revenue_new_schema",
+              "elapsed_seconds": 0.8381580000277609,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "884e00ba72382bce6af860431c54db7f4575676e39f50bd7559ae083587174d5",
+              "snapshot_sha256": "329676eb93bb961f9cb398d3107cfb4d709cfe9b2ddd292147aeae4e6fdfe018"
+            },
+            {
+              "case": "inventory_new_schema",
+              "elapsed_seconds": 0.8535465999739245,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "77c10e06c95bbff9d46ac456f14c8d517632a8d20891f9b2254093aa02a2346c",
+              "snapshot_sha256": "bc260630aa369b2bbf89d024d0b7b1b7f3fe988d4ce8fc988fcc72d9c023ae47"
+            },
+            {
+              "case": "revenue_new_representation",
+              "elapsed_seconds": 0.8587935999967158,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "98264de55318c4952223c9514e1d744fe47c3a99157dd421717faca3706defc4",
+              "snapshot_sha256": "55277c0c881c47f4e79ee362949a315a7798b647557ee6e803cb7b8ec9638286"
+            },
+            {
+              "case": "inventory_new_representation",
+              "elapsed_seconds": 0.9018882000236772,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "8d8f91adbbdef513026cebb9020bd426a05a9c14bfd74cce472464c4a729f34d",
+              "snapshot_sha256": "29bb538d1ce5bf0555932abf588374cc7371af510fadd8fd46c61508157be221"
+            },
+            {
+              "case": "revenue_new_contract",
+              "elapsed_seconds": 0.906052100006491,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "658276b5332489d2d36ae734537e4f543bda918dbb698c20c8ec37d660577813",
+              "snapshot_sha256": "2a01d76c9f7dbc51d7fbcc448c1c2d4024fdd2555f5ab89f720e8e42b706e782"
+            },
+            {
+              "case": "inventory_new_contract",
+              "elapsed_seconds": 0.8414140000240877,
+              "status": "verified",
+              "verified_output_and_snapshot_sha256": "b0bfafbda19f81fdfd491e2cbb734f7db6c4c745dfddb8534d8fae2670cefd6b",
+              "snapshot_sha256": "55f8d29f95ab11bb7557076c0127aee2e478d618f09519ab5834fbcc1d69f46d"
+            }
+          ]
+        }
+      },
+      "validation_seconds": 15.306874400004745,
+      "validation_including_receipt_comparison_seconds": 15.307284699985757,
+      "using_preupdate_synthesis_proxy": {
+        "modeled_serial_stages_seconds": 27.056874400004745,
+        "modeled_overlap_of_incumbent_and_synthesis_seconds": 20.334219000011217
+      },
+      "using_archived_update_call_seconds": {
+        "modeled_serial_stages_seconds": 27.431874400004745,
+        "modeled_overlap_of_incumbent_and_synthesis_seconds": 20.709219000011217
+      }
+    }
+  ],
+  "scope": "Bank timings include evaluate, container lifecycle and pool join; fixture creation and receipt comparisons outside the bank clock. Both bank report outputs checked against the historical oracle witnesses.",
+  "model_scope": "The combined prices plug archived model latency into newly measured bank times. Ideal overlap assumes independent synthesis and incumbent validation with no interference. Prompt preparation, persistence, promotion overhead and a live synthesis run are excluded."
+}

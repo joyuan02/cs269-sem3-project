@@ -1,0 +1,37 @@
+{
+  "design": "dispatch-report-heldout-v1",
+  "question": "Can an inexpensive check of the public schema decide when to attempt a transferred SQL edit on a report family outside the original development experiments?",
+  "scope": "An authored synthetic report family and stress conditions, held out from development of the frozen Step 12 insertion algorithm. The evaluation authors know the layout conditions. No target changed-rule SQL is supplied.",
+  "arms": ["direct", "always_edit", "schema_gate"],
+  "support_seeds": [430110, 430111],
+  "blocks": [
+    {
+      "id": "A",
+      "tasks": [
+        ["direct", 430201, ["direct", "always_edit", "schema_gate"]],
+        ["renamed", 430202, ["always_edit", "schema_gate", "direct"]],
+        ["deadline_shadow", 430203, ["schema_gate", "direct", "always_edit"]],
+        ["split_deadline", 430204, ["direct", "schema_gate", "always_edit"]],
+        ["direct", 430205, ["schema_gate", "always_edit", "direct"]],
+        ["deadline_shadow", 430206, ["always_edit", "direct", "schema_gate"]]
+      ]
+    },
+    {
+      "id": "B",
+      "tasks": [
+        ["deadline_shadow", 430301, ["direct", "schema_gate", "always_edit"]],
+        ["split_deadline", 430302, ["always_edit", "direct", "schema_gate"]],
+        ["direct", 430303, ["schema_gate", "always_edit", "direct"]],
+        ["renamed", 430304, ["direct", "always_edit", "schema_gate"]],
+        ["renamed", 430305, ["schema_gate", "direct", "always_edit"]],
+        ["split_deadline", 430306, ["always_edit", "schema_gate", "direct"]]
+      ]
+    }
+  ],
+  "information": "All arms start with verified base SQL for all layouts, and the same source base/changed pair. These are authored support queries, verified before any target changed-rule episode. They represent an existing checkpoint. A target task gives only its public observation and Boolean verification of executed candidates. Source queries, arm-specific exact caches, and frozen public supports are the only policy memory. Every fallback uses the same fixed support history for the corresponding public layout, never another arm's solved task.",
+  "policies": "All arms try exact cache first and verify any cache result with current parameters. On a miss, direct goes to the model; always_edit tries one token insertion from Step 12 if possible; schema_gate proposes the same insertion, first prepares it with EXPLAIN in a schema-only database, then attempts it only when its frozen estimated net saving is positive. Any failed candidate goes to the same model fallback; the verifier still checks every returned report.",
+  "gate_calibration": "Before generating any target database, replay schema preparation on the four Step 12 first-appearance edits. Estimate success among preparable candidates with (successes+1)/(preparable+2). Use the median of all four historical edit episodes after subtracting their API waits as an attempt cost proxy. It includes initial-builder handling and any subsequent local fallback work. Multiply the success estimate by the prior median SQL request wait (42 requests) and subtract the proxy. Admit only preparable insertions if that score is positive. This is a heuristic from a small calibration set.",
+  "predictions": "Each block should start with four changed-rule cache misses, then reuse two verified queries. Expect one edit to succeed (direct layout), two renamed or absent references to be filtered by schema preparation, and the deadline_shadow candidate to prepare successfully but fail the actual verifier. Thus the expected first model requests, excluding any repairs, are 4, 3 and 3 per block. Predict schema_gate will be faster than direct and always_edit on the combined live workload at the existing checkpoint. Counts, all failures and elapsed times are reported even if the time ranking differs.",
+  "timing_and_cost": "Run all 36 episodes in the frozen order on the same local engine and API settings used earlier. At most two requests per fallback, including an output repair. Record per-episode wall time including failed attempts, fallback and cache maintenance; cap an unsuccessful episode at 180 seconds. Compare time alongside verified completion. Support acquisition is a common pre-existing checkpoint for the primary comparison; separately show the measured provision time and the measured cost of the additional source changed-rule witness if only edit policies needed it. Do not time warming by replay as if it were live. Reprice observed waits to a common historical median as a separate fixed-trace sensitivity.",
+  "execution": "Lock source files and forecast before producing target changed-rule databases. Archive live prompt/response/verification receipts and freeze their hashes. A CPU-only audit recomputes the historical ledger; the full replay rebuilds fresh databases, executes queries and compares routes, verifier results, prompts and SQL. No network in replay."
+}

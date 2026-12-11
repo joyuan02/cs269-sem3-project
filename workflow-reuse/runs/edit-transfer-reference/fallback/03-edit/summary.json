@@ -1,0 +1,73 @@
+{
+  "verified": true,
+  "fatal": null,
+  "attempts": [
+    {
+      "attempt": 1,
+      "call_count": 1,
+      "invocation_status": "completed",
+      "transport": {
+        "api_request_attempts": 1,
+        "usage": null,
+        "started_at_utc": "2026-11-20T01:13:56.561917+00:00",
+        "http_status": 200,
+        "request_id": "req_ad7aaf4b0b75465a8ad88a2136b0dbc6",
+        "transport_status": "response_received",
+        "wall_seconds": 2.202999999979511,
+        "finished_at_utc": "2026-11-20T01:13:58.773189+00:00",
+        "call_elapsed_seconds": 2.202999999979511,
+        "requested_timeout_seconds": 80.0
+      },
+      "metadata": {
+        "id": "resp_0edbc2407fb9316a016aff9edbb5cc87d0918720e42329bd88",
+        "model": "gpt-6.1-sol",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 5193,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 5190
+          },
+          "output_tokens": 175,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 5368
+        },
+        "incomplete_details": null,
+        "error": null,
+        "created_at": 1795137243,
+        "refusals": []
+      },
+      "usage": {
+        "input_tokens": 5193,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 5190
+        },
+        "output_tokens": 175,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 5368
+      },
+      "execution_status": "executed",
+      "query": {
+        "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS o JOIN stock_levels AS l ON l.observation_key = o.observation_key WHERE o.item_code = p.item_code AND o.site_code = p.site_code AND o.recorded_at <= :cutoff ORDER BY o.recorded_at DESC, o.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(a.units) FROM allocations AS a WHERE a.item_code = p.item_code AND a.site_code = p.site_code AND a.opened_at <= :cutoff AND (a.closed_at IS NULL OR a.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+        "parameters": {
+          "cutoff": "2028-12-27T08:34:13"
+        }
+      },
+      "status": "verified",
+      "verified": true
+    }
+  ]
+}

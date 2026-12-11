@@ -1,0 +1,55 @@
+{
+  "request": {
+    "report_kind": "net_customer_revenue",
+    "parameters": {
+      "start": "2027-12-26T15:32:16",
+      "end": "2028-01-28T15:32:16"
+    },
+    "rules": {
+      "paid_state": "paid",
+      "refund_state": "succeeded",
+      "refund_time": "all_successful",
+      "include_zero_customers": true
+    },
+    "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+  },
+  "documentation": "clients(client_key,label) lists every customer. client_key is the customer ID.\ninvoices(invoice_key,client_key,payment_state,placed_at,gross_major) contains one row per\norder. gross_major is a TEXT decimal amount in USD major units with exactly two decimal\nplaces (1 USD = 100 cents). credit_notes(credit_key,invoice_key,state,recorded_at,amount_major)\ncontains one row per refund; amount_major uses the same major-unit representation.\nSeveral refunds can refer to one invoice. payment_state is the order state; state in\ncredit_notes is the refund state. placed_at is the order timestamp, recorded_at the\nrefund timestamp. IDs are text, and timestamps are ISO-8601 in the same timezone.",
+  "output_columns": [
+    "customer_id",
+    "net_cents"
+  ],
+  "expected_rows": [
+    [
+      "00257349",
+      1925
+    ],
+    [
+      "0342088",
+      92469
+    ],
+    [
+      "0449021",
+      40028
+    ],
+    [
+      "0494515",
+      36349
+    ],
+    [
+      "0605232",
+      0
+    ],
+    [
+      "073622",
+      0
+    ],
+    [
+      "0824865",
+      147391
+    ],
+    [
+      "257349",
+      7903
+    ]
+  ]
+}

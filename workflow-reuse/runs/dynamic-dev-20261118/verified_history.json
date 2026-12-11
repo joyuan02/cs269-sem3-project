@@ -1,0 +1,496 @@
+[
+  {
+    "observation": {
+      "request": {
+        "report_kind": "net_customer_revenue",
+        "parameters": {
+          "start": "2026-10-01T00:00:00",
+          "end": "2026-11-01T00:00:00"
+        },
+        "rules": {
+          "paid_state": "paid",
+          "refund_state": "succeeded",
+          "refund_time": "all_successful",
+          "include_zero_customers": true
+        },
+        "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+      },
+      "documentation": "customers(customer_id,name) lists every customer, including customers with no sales.\norders(order_id,customer_id,state,ordered_at,gross_cents) contains one row per order.\nrefunds(refund_id,order_id,state,created_at,cents) contains one row per refund; an order\ncan have several refunds. gross_cents and cents are integer USD minor units. Customer\nIDs are text. ordered_at and created_at are ISO-8601 timestamps in the same timezone.",
+      "schema": [
+        {
+          "name": "customers",
+          "ddl": "CREATE TABLE customers(customer_id TEXT PRIMARY KEY,name TEXT NOT NULL)",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 1
+            },
+            {
+              "name": "name",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            }
+          ]
+        },
+        {
+          "name": "orders",
+          "ddl": "CREATE TABLE orders(order_id TEXT PRIMARY KEY,customer_id TEXT NOT NULL,\n              state TEXT NOT NULL,ordered_at TEXT NOT NULL,gross_cents INTEGER NOT NULL)",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 1
+            },
+            {
+              "name": "customer_id",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "state",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "ordered_at",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "gross_cents",
+              "type": "INTEGER",
+              "not_null": true,
+              "primary_key_position": 0
+            }
+          ]
+        },
+        {
+          "name": "refunds",
+          "ddl": "CREATE TABLE refunds(refund_id TEXT PRIMARY KEY,order_id TEXT NOT NULL,\n              state TEXT NOT NULL,created_at TEXT NOT NULL,cents INTEGER NOT NULL)",
+          "columns": [
+            {
+              "name": "refund_id",
+              "type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 1
+            },
+            {
+              "name": "order_id",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "state",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "created_at",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "cents",
+              "type": "INTEGER",
+              "not_null": true,
+              "primary_key_position": 0
+            }
+          ]
+        }
+      ],
+      "output_columns": [
+        "customer_id",
+        "net_cents"
+      ]
+    },
+    "sql": "WITH refund_totals AS (\n  SELECT order_id, SUM(cents) AS refunded_cents\n  FROM refunds\n  WHERE state = 'succeeded'\n  GROUP BY order_id\n), customer_totals AS (\n  SELECT o.customer_id, SUM(o.gross_cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM orders AS o\n  LEFT JOIN refund_totals AS r ON r.order_id = o.order_id\n  WHERE o.state = 'paid'\n    AND o.ordered_at >= :start\n    AND o.ordered_at < :end\n  GROUP BY o.customer_id\n)\nSELECT c.customer_id AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM customers AS c\nLEFT JOIN customer_totals AS t ON t.customer_id = c.customer_id\nORDER BY c.customer_id ASC"
+  },
+  {
+    "observation": {
+      "request": {
+        "report_kind": "inventory_at_cutoff",
+        "parameters": {
+          "cutoff": "2026-10-31T12:00:00"
+        },
+        "rules": {
+          "metric": "on_hand",
+          "missing_snapshot": 0,
+          "latest_order": [
+            "observed_at",
+            "sequence"
+          ],
+          "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+        },
+        "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+      },
+      "documentation": "tracked_pairs(sku,warehouse) lists every SKU/warehouse pair to report; both keys\nare TEXT and leading zeros are significant. snapshots(snapshot_id,sku,warehouse,\nobserved_at,sequence,on_hand) stores complete stock levels, not changes. Several\nsnapshots can share observed_at: the greatest sequence wins. reservations(reservation_id,\nsku,warehouse,quantity,created_at,released_at) stores reserved units; released_at can\nbe NULL. Amounts are integer units. Timestamps use ISO-8601 in the same timezone.",
+      "schema": [
+        {
+          "name": "reservations",
+          "ddl": "CREATE TABLE reservations(reservation_id TEXT PRIMARY KEY,sku TEXT NOT NULL,\n              warehouse TEXT NOT NULL,quantity INTEGER NOT NULL,created_at TEXT NOT NULL,\n              released_at TEXT)",
+          "columns": [
+            {
+              "name": "reservation_id",
+              "type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 1
+            },
+            {
+              "name": "sku",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "warehouse",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "quantity",
+              "type": "INTEGER",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "created_at",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "released_at",
+              "type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 0
+            }
+          ]
+        },
+        {
+          "name": "snapshots",
+          "ddl": "CREATE TABLE snapshots(snapshot_id TEXT PRIMARY KEY,sku TEXT NOT NULL,\n            warehouse TEXT NOT NULL,observed_at TEXT NOT NULL,sequence INTEGER NOT NULL,\n            on_hand INTEGER NOT NULL)",
+          "columns": [
+            {
+              "name": "snapshot_id",
+              "type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 1
+            },
+            {
+              "name": "sku",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "warehouse",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "observed_at",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "sequence",
+              "type": "INTEGER",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "on_hand",
+              "type": "INTEGER",
+              "not_null": true,
+              "primary_key_position": 0
+            }
+          ]
+        },
+        {
+          "name": "tracked_pairs",
+          "ddl": "CREATE TABLE tracked_pairs(sku TEXT NOT NULL,warehouse TEXT NOT NULL,\n              PRIMARY KEY(sku,warehouse))",
+          "columns": [
+            {
+              "name": "sku",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 1
+            },
+            {
+              "name": "warehouse",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 2
+            }
+          ]
+        }
+      ],
+      "output_columns": [
+        "sku",
+        "warehouse",
+        "quantity"
+      ]
+    },
+    "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC"
+  },
+  {
+    "observation": {
+      "request": {
+        "report_kind": "net_customer_revenue",
+        "parameters": {
+          "start": "2026-10-01T00:00:00",
+          "end": "2026-11-01T00:00:00"
+        },
+        "rules": {
+          "paid_state": "paid",
+          "refund_state": "succeeded",
+          "refund_time": "all_successful",
+          "include_zero_customers": true
+        },
+        "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+      },
+      "documentation": "customers(customer_id,name) lists every customer, including customers with no sales.\norders(order_id,customer_id,state,ordered_at,gross_cents) contains one row per order.\nrefunds(refund_id,order_id,state,created_at,cents) contains one row per refund; an order\ncan have several refunds. gross_cents and cents are integer USD minor units. Customer\nIDs are text. ordered_at and created_at are ISO-8601 timestamps in the same timezone.",
+      "schema": [
+        {
+          "name": "customers",
+          "ddl": "CREATE TABLE customers(customer_id TEXT PRIMARY KEY,name TEXT NOT NULL)",
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 1
+            },
+            {
+              "name": "name",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            }
+          ]
+        },
+        {
+          "name": "orders",
+          "ddl": "CREATE TABLE orders(order_id TEXT PRIMARY KEY,customer_id TEXT NOT NULL,\n              state TEXT NOT NULL,ordered_at TEXT NOT NULL,gross_cents INTEGER NOT NULL)",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 1
+            },
+            {
+              "name": "customer_id",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "state",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "ordered_at",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "gross_cents",
+              "type": "INTEGER",
+              "not_null": true,
+              "primary_key_position": 0
+            }
+          ]
+        },
+        {
+          "name": "refunds",
+          "ddl": "CREATE TABLE refunds(refund_id TEXT PRIMARY KEY,order_id TEXT NOT NULL,\n              state TEXT NOT NULL,created_at TEXT NOT NULL,cents INTEGER NOT NULL)",
+          "columns": [
+            {
+              "name": "refund_id",
+              "type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 1
+            },
+            {
+              "name": "order_id",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "state",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "created_at",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "cents",
+              "type": "INTEGER",
+              "not_null": true,
+              "primary_key_position": 0
+            }
+          ]
+        }
+      ],
+      "output_columns": [
+        "customer_id",
+        "net_cents"
+      ]
+    },
+    "sql": "WITH refund_totals AS (\n  SELECT order_id, SUM(cents) AS refunded_cents\n  FROM refunds\n  WHERE state = 'succeeded'\n  GROUP BY order_id\n), customer_totals AS (\n  SELECT o.customer_id, SUM(o.gross_cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM orders AS o\n  LEFT JOIN refund_totals AS r ON r.order_id = o.order_id\n  WHERE o.state = 'paid'\n    AND o.ordered_at >= :start\n    AND o.ordered_at < :end\n  GROUP BY o.customer_id\n)\nSELECT c.customer_id AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM customers AS c\nLEFT JOIN customer_totals AS t ON t.customer_id = c.customer_id\nORDER BY c.customer_id ASC"
+  },
+  {
+    "observation": {
+      "request": {
+        "report_kind": "inventory_at_cutoff",
+        "parameters": {
+          "cutoff": "2026-10-31T12:00:00"
+        },
+        "rules": {
+          "metric": "on_hand",
+          "missing_snapshot": 0,
+          "latest_order": [
+            "observed_at",
+            "sequence"
+          ],
+          "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+        },
+        "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+      },
+      "documentation": "tracked_pairs(sku,warehouse) lists every SKU/warehouse pair to report; both keys\nare TEXT and leading zeros are significant. snapshots(snapshot_id,sku,warehouse,\nobserved_at,sequence,on_hand) stores complete stock levels, not changes. Several\nsnapshots can share observed_at: the greatest sequence wins. reservations(reservation_id,\nsku,warehouse,quantity,created_at,released_at) stores reserved units; released_at can\nbe NULL. Amounts are integer units. Timestamps use ISO-8601 in the same timezone.",
+      "schema": [
+        {
+          "name": "reservations",
+          "ddl": "CREATE TABLE reservations(reservation_id TEXT PRIMARY KEY,sku TEXT NOT NULL,\n              warehouse TEXT NOT NULL,quantity INTEGER NOT NULL,created_at TEXT NOT NULL,\n              released_at TEXT)",
+          "columns": [
+            {
+              "name": "reservation_id",
+              "type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 1
+            },
+            {
+              "name": "sku",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "warehouse",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "quantity",
+              "type": "INTEGER",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "created_at",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "released_at",
+              "type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 0
+            }
+          ]
+        },
+        {
+          "name": "snapshots",
+          "ddl": "CREATE TABLE snapshots(snapshot_id TEXT PRIMARY KEY,sku TEXT NOT NULL,\n            warehouse TEXT NOT NULL,observed_at TEXT NOT NULL,sequence INTEGER NOT NULL,\n            on_hand INTEGER NOT NULL)",
+          "columns": [
+            {
+              "name": "snapshot_id",
+              "type": "TEXT",
+              "not_null": false,
+              "primary_key_position": 1
+            },
+            {
+              "name": "sku",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "warehouse",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "observed_at",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "sequence",
+              "type": "INTEGER",
+              "not_null": true,
+              "primary_key_position": 0
+            },
+            {
+              "name": "on_hand",
+              "type": "INTEGER",
+              "not_null": true,
+              "primary_key_position": 0
+            }
+          ]
+        },
+        {
+          "name": "tracked_pairs",
+          "ddl": "CREATE TABLE tracked_pairs(sku TEXT NOT NULL,warehouse TEXT NOT NULL,\n              PRIMARY KEY(sku,warehouse))",
+          "columns": [
+            {
+              "name": "sku",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 1
+            },
+            {
+              "name": "warehouse",
+              "type": "TEXT",
+              "not_null": true,
+              "primary_key_position": 2
+            }
+          ]
+        }
+      ],
+      "output_columns": [
+        "sku",
+        "warehouse",
+        "quantity"
+      ]
+    },
+    "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC"
+  }
+]

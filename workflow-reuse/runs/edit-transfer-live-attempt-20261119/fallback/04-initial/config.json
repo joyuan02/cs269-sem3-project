@@ -1,0 +1,8 @@
+{
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "max_output_tokens": 4096,
+  "max_attempts": 2,
+  "request_limit_seconds": 80.0,
+  "automatic_transport_retries": 0
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "family": "revenue",
+    "rename_kind": "table_only",
+    "base_verified": true,
+    "stale_rejected_on_changed": true,
+    "changed_reference_verified": true
+  },
+  {
+    "family": "revenue",
+    "rename_kind": "column_only",
+    "base_verified": true,
+    "stale_rejected_on_changed": true,
+    "changed_reference_verified": true
+  },
+  {
+    "family": "inventory",
+    "rename_kind": "table_only",
+    "base_verified": true,
+    "stale_rejected_on_changed": true,
+    "changed_reference_verified": true
+  },
+  {
+    "family": "inventory",
+    "rename_kind": "column_only",
+    "base_verified": true,
+    "stale_rejected_on_changed": true,
+    "changed_reference_verified": true
+  }
+]

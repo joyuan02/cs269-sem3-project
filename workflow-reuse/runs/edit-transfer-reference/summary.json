@@ -1,0 +1,902 @@
+{
+  "mode": "live",
+  "worker_image": "sha256:beb1087c938540d469543218cd47ce157bb49c6f6198fcb3821e675a5cd24b8d",
+  "plan_sha256": "942aa286ab308529ed21015ecdccba419e7d243826f47b3ed649bc0808b8fabb",
+  "sources_sha256": {
+    "repro/transfer-plan.json": "942aa286ab308529ed21015ecdccba419e7d243826f47b3ed649bc0808b8fabb",
+    "repro/transfer_trial.py": "0590da318cdacbf267f47c1d98915477951b53f7f2dfbbf25fa42352e8a9493e",
+    "repro/transfer_inputs.py": "cc5c4730baa3ad487440626e128805406b96c26df3e589e7cce1a40b95737205",
+    "repro/sql_edit_transfer.py": "61b9598ceff390e329aef6ad4cb6aeca964def15aa21f41a70b697bb77e25e07",
+    "repro/transfer_fallback.py": "a39919c0535a912c67a48b6e8ad18fd81d0dd7a537b69efbd2e424936bd12b0a"
+  },
+  "setup": {
+    "arm_seconds": {
+      "initial": 0.0,
+      "edit": 0.013244900037534535,
+      "updated": 27.5487755999784
+    },
+    "diagnoses_if_acquired_seconds": 1.6640361999743618,
+    "edit_input_evidence": {
+      "input_sha256": {
+        "runs/builder-dev-20261118/source_snapshot/fixtures.py": "8032f81f2ef1f213feac746b161e3a709597e12d58bbfeb8c0e6768e567ba592",
+        "runs/builder-dev-20261118/summary.json": "5be005411b1315e621b9b84a3fed6417300b0b0e6afa3807c70527ed36d74c2c",
+        "runs/builder-dev-20261118/candidate-1.py": "178cd41b30e8d3b1a0b97201060a5b3a5186791d99928261b4f7cda8b99a5c85",
+        "runs/builder-dev-20261118/audit.json": "cf9eb32b17848b2969a3e2ce4d410cc972eb1fd54a922ab36431d4b2dc930887",
+        "runs/dynamic-dev-20261118/verified_history.json": "ff8009fabc3652527c0b2d712668211f9bfc87d5fe4079474f925fc591c8254a",
+        "runs/update-dev-20261118/new_verified_history.json": "3aed29f4723fbb836358ee73e3983cac2e5805c6c5348629f0c610aa7929b921",
+        "runs/dynamic-dev-20261118/revenue_dev_seed/observation.json": "50dc41b8a925a468529203005937185c9fe37477d4ca51192b552c6ab4075505",
+        "runs/dynamic-dev-20261118/revenue_dev_seed/attempt-1.result.json": "dffe8896328f0816277c3548f0f0eab5f279000ebb1ad776d36b18064eab3c54",
+        "runs/dynamic-dev-20261118/inventory_dev_seed/observation.json": "7fcdfcb5ff3e59012789aad562fb97b5f5f704b3c279adfc0bef14d2da9741be",
+        "runs/dynamic-dev-20261118/inventory_dev_seed/attempt-1.result.json": "7d1986c8eeefb4c20265f824bd4b63078941bb2255e0299769529894b431fd11",
+        "runs/dynamic-dev-20261118/revenue_dev_fresh/observation.json": "50dc41b8a925a468529203005937185c9fe37477d4ca51192b552c6ab4075505",
+        "runs/dynamic-dev-20261118/revenue_dev_fresh/attempt-1.result.json": "0370661115381e65f18f8a0c494077fb85fedb3a91960b4b734ac3f85ea8961a",
+        "runs/dynamic-dev-20261118/inventory_dev_fresh/observation.json": "7fcdfcb5ff3e59012789aad562fb97b5f5f704b3c279adfc0bef14d2da9741be",
+        "runs/dynamic-dev-20261118/inventory_dev_fresh/attempt-1.result.json": "b2d49da399d734c3f91e17255d5b5eff3b3f036b8d8dc9e56aa064706d765115",
+        "runs/update-dev-20261118/enrollment/revenue_new_schema/observation.json": "33ab4576dccc6352e70d7ec31279090740b310284bf951a72ad085e995b90d44",
+        "runs/update-dev-20261118/enrollment/revenue_new_schema/attempt-1.result.json": "4811ac0c8a41fcd3677b171e138d30c94e3d7394a5c29fac581a610bbda2bab4",
+        "runs/update-dev-20261118/enrollment/inventory_new_schema/observation.json": "e7697b886d4cdd846dfa64f14f9e3b2ad17dfee4a8514251cc00ef892793f904",
+        "runs/update-dev-20261118/enrollment/inventory_new_schema/attempt-1.result.json": "9e2d62a877d1244e6b5cacf94e7d1c980a34215799590b9b46042c4f10393538",
+        "runs/update-dev-20261118/enrollment/revenue_new_representation/observation.json": "4d047494a36ff5341c8074cc6b7c710ae4b3b738edfe8b8429ce23e95ab0b418",
+        "runs/update-dev-20261118/enrollment/revenue_new_representation/attempt-1.result.json": "e2dfc92e3ec8302888dbeef6b38a2b7ef4c867d3cbf6941369cea4ec3707b0c0",
+        "runs/update-dev-20261118/enrollment/inventory_new_representation/observation.json": "82e5232d52109c8f68b972f690a5e377206085f9d6758c07090d358f727219a4",
+        "runs/update-dev-20261118/enrollment/inventory_new_representation/attempt-1.result.json": "97a106c3a53cefa1448bc814611b4e2629f3135390978561c4917a4167422eb4",
+        "runs/builder-dev-20261118/fixtures/revenue_new_data.sqlite": "2a01d76c9f7dbc51d7fbcc448c1c2d4024fdd2555f5ab89f720e8e42b706e782",
+        "runs/builder-dev-20261118/fixtures/revenue_new_contract.sqlite": "2a01d76c9f7dbc51d7fbcc448c1c2d4024fdd2555f5ab89f720e8e42b706e782",
+        "runs/builder-dev-20261118/fixtures/inventory_new_data.sqlite": "55f8d29f95ab11bb7557076c0127aee2e478d618f09519ab5834fbcc1d69f46d",
+        "runs/builder-dev-20261118/fixtures/inventory_new_contract.sqlite": "55f8d29f95ab11bb7557076c0127aee2e478d618f09519ab5834fbcc1d69f46d"
+      },
+      "initial_candidate_sha256": "178cd41b30e8d3b1a0b97201060a5b3a5186791d99928261b4f7cda8b99a5c85",
+      "source_public_keys": {
+        "a3c379027581e7c38cdd86dfaa803fee37659f3a4b19292309cfbb6f489e72c5": {
+          "source_base": "ea823bd9d051fcb84f3521c8f67e895628546770e41f6106cf4180fa8be95c41",
+          "source_changed": "2be7fbed550cb0ad4d13a199ea6f2aee51ee3f5ff3ee6585224e7682a1419941",
+          "target_base": "4535713c3190e52ecf3fb1fa8ce25e9c73a5d7ed3bc9e20abb2a99cea1133168"
+        },
+        "9483790db9eb9910e200e95e6786ba62b2624d08e6e45c898e4800f047cef2ea": {
+          "source_base": "6f5fa1cb525ecb37ccf6a57f4eed7f5277fd39ab26f17bf1828dfbbbb27de709",
+          "source_changed": "f9647e34fa39c730f1849e68bee3e42c68e9bf713efa4cef7ce63b3144e2be25",
+          "target_base": "c39f89cac471d777e238a447648710483bae1831c3a2c4b175c7d8689ff38539"
+        },
+        "70a643d9676111ba105b9d48f94f506367c77ebcb474d5b8f557464a3dd2859a": {
+          "source_base": "ea823bd9d051fcb84f3521c8f67e895628546770e41f6106cf4180fa8be95c41",
+          "source_changed": "2be7fbed550cb0ad4d13a199ea6f2aee51ee3f5ff3ee6585224e7682a1419941",
+          "target_base": "9392838b4e44aaaf7beedad9b88c432b77f6c1e0df16580bfc8b1c36794ccaa8"
+        },
+        "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056": {
+          "source_base": "6f5fa1cb525ecb37ccf6a57f4eed7f5277fd39ab26f17bf1828dfbbbb27de709",
+          "source_changed": "f9647e34fa39c730f1849e68bee3e42c68e9bf713efa4cef7ce63b3144e2be25",
+          "target_base": "85424dc06be5bd25aac41a4690ccfc8646fb3ce4bf80ecb535f4754378458727"
+        }
+      },
+      "diagnostic_witness_seconds_by_family": {
+        "revenue": 0.8269144999794662,
+        "inventory": 0.8371216999948956
+      },
+      "diagnostic_witness_seconds_total": 1.6640361999743618,
+      "diagnostic_cost_scope": "Two historical time-to-witness measurements after initial construction. Shared sunk evidence if archived; charge collection separately when acquiring it anew."
+    }
+  },
+  "rows": [
+    {
+      "position": 1,
+      "cell": "R2",
+      "seed": 120190301,
+      "arm": "initial",
+      "db_sha256": "b529803543e9db07a643b2181c845bef60c0e70913372e2561978ca917dba416",
+      "oracle_sha256": "8dd577af71c3af2e6c7910096a5027f10901decc23d42335d5ef011a3cec3e3d",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "builder": "decline",
+        "edit": "not_tried",
+        "tests": [],
+        "attempts": [
+          "verified"
+        ],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "WITH refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT s.account_key, SUM(t.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.order_key = s.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = s.order_key\n  WHERE s.payment_state = 'paid'\n    AND s.placed_at >= :start\n    AND s.placed_at < :end\n  GROUP BY s.account_key\n)\nSELECT a.account_key AS customer_id,\n       CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.account_key = a.account_key\nORDER BY a.account_key ASC",
+        "report_sha256": "8dd577af71c3af2e6c7910096a5027f10901decc23d42335d5ef011a3cec3e3d",
+        "parameters": {
+          "start": "2027-01-13T15:34:08",
+          "end": "2027-01-17T15:34:08"
+        },
+        "public_contract_key": "a3c379027581e7c38cdd86dfaa803fee37659f3a4b19292309cfbb6f489e72c5"
+      },
+      "elapsed_seconds": 3.689300700032618,
+      "capped_seconds": 3.689300700032618
+    },
+    {
+      "position": 1,
+      "cell": "R2",
+      "seed": 120190301,
+      "arm": "edit",
+      "db_sha256": "b529803543e9db07a643b2181c845bef60c0e70913372e2561978ca917dba416",
+      "oracle_sha256": "8dd577af71c3af2e6c7910096a5027f10901decc23d42335d5ef011a3cec3e3d",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "builder": "decline",
+        "edit": "sql_query",
+        "tests": [
+          {
+            "route": "edit",
+            "sql": "WITH refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_state = 'succeeded' AND created_at < :end\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT s.account_key, SUM(t.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.order_key = s.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = s.order_key\n  WHERE s.payment_state = 'paid'\n    AND s.placed_at >= :start\n    AND s.placed_at < :end\n  GROUP BY s.account_key\n)\nSELECT a.account_key AS customer_id, CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.account_key = a.account_key\nORDER BY a.account_key ASC",
+            "status": "sql_query",
+            "report_sha256": null
+          }
+        ],
+        "attempts": [
+          "verified"
+        ],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "WITH refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT s.account_key, SUM(t.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.order_key = s.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = s.order_key\n  WHERE s.payment_state = 'paid'\n    AND s.placed_at >= :start\n    AND s.placed_at < :end\n  GROUP BY s.account_key\n)\nSELECT a.account_key AS customer_id,\n       CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.account_key = a.account_key\nORDER BY a.account_key ASC",
+        "report_sha256": "8dd577af71c3af2e6c7910096a5027f10901decc23d42335d5ef011a3cec3e3d",
+        "parameters": {
+          "start": "2027-01-13T15:34:08",
+          "end": "2027-01-17T15:34:08"
+        },
+        "public_contract_key": "a3c379027581e7c38cdd86dfaa803fee37659f3a4b19292309cfbb6f489e72c5"
+      },
+      "elapsed_seconds": 4.1445721999625675,
+      "capped_seconds": 4.1445721999625675
+    },
+    {
+      "position": 1,
+      "cell": "R2",
+      "seed": 120190301,
+      "arm": "updated",
+      "db_sha256": "b529803543e9db07a643b2181c845bef60c0e70913372e2561978ca917dba416",
+      "oracle_sha256": "8dd577af71c3af2e6c7910096a5027f10901decc23d42335d5ef011a3cec3e3d",
+      "semantic": {
+        "route": "builder",
+        "cache_hit": false,
+        "builder": "ok",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "builder",
+            "sql": "WITH refund_totals AS (SELECT order_key, SUM(cents) AS refunded_cents FROM reimbursements WHERE refund_state = 'succeeded' AND recorded_at < :end GROUP BY order_key), customer_totals AS (SELECT o.account_key, SUM(g.cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM sales AS o JOIN sale_totals AS g ON g.order_key = o.order_key LEFT JOIN refund_totals AS r ON r.order_key = o.order_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.account_key) SELECT c.account_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM accounts AS c LEFT JOIN customer_totals AS t ON t.account_key = c.account_key ORDER BY c.account_key ASC",
+            "status": "verified",
+            "report_sha256": "8dd577af71c3af2e6c7910096a5027f10901decc23d42335d5ef011a3cec3e3d"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "WITH refund_totals AS (SELECT order_key, SUM(cents) AS refunded_cents FROM reimbursements WHERE refund_state = 'succeeded' AND recorded_at < :end GROUP BY order_key), customer_totals AS (SELECT o.account_key, SUM(g.cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM sales AS o JOIN sale_totals AS g ON g.order_key = o.order_key LEFT JOIN refund_totals AS r ON r.order_key = o.order_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.account_key) SELECT c.account_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM accounts AS c LEFT JOIN customer_totals AS t ON t.account_key = c.account_key ORDER BY c.account_key ASC",
+        "report_sha256": "8dd577af71c3af2e6c7910096a5027f10901decc23d42335d5ef011a3cec3e3d",
+        "parameters": {
+          "start": "2027-01-13T15:34:08",
+          "end": "2027-01-17T15:34:08"
+        },
+        "public_contract_key": "a3c379027581e7c38cdd86dfaa803fee37659f3a4b19292309cfbb6f489e72c5"
+      },
+      "elapsed_seconds": 0.8910012999549508,
+      "capped_seconds": 0.8910012999549508
+    },
+    {
+      "position": 2,
+      "cell": "I3",
+      "seed": 120190302,
+      "arm": "edit",
+      "db_sha256": "dabb2dc6e84b8b41062cf55d06dad7bf12436bc6ca1d13253196aea67b7f453e",
+      "oracle_sha256": "5f617f49f61b42da786fb24f7dacbf2a256e2e9ce4afb3686a5a9756e6f14134",
+      "semantic": {
+        "route": "edit",
+        "cache_hit": false,
+        "builder": "decline",
+        "edit": "verified",
+        "tests": [
+          {
+            "route": "edit",
+            "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+            "status": "verified",
+            "report_sha256": "5f617f49f61b42da786fb24f7dacbf2a256e2e9ce4afb3686a5a9756e6f14134"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+        "report_sha256": "5f617f49f61b42da786fb24f7dacbf2a256e2e9ce4afb3686a5a9756e6f14134",
+        "parameters": {
+          "cutoff": "2027-12-09T14:07:51"
+        },
+        "public_contract_key": "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056"
+      },
+      "elapsed_seconds": 0.9209454999654554,
+      "capped_seconds": 0.9209454999654554
+    },
+    {
+      "position": 2,
+      "cell": "I3",
+      "seed": 120190302,
+      "arm": "updated",
+      "db_sha256": "dabb2dc6e84b8b41062cf55d06dad7bf12436bc6ca1d13253196aea67b7f453e",
+      "oracle_sha256": "5f617f49f61b42da786fb24f7dacbf2a256e2e9ce4afb3686a5a9756e6f14134",
+      "semantic": {
+        "route": "builder",
+        "cache_hit": false,
+        "builder": "ok",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "builder",
+            "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+            "status": "verified",
+            "report_sha256": "5f617f49f61b42da786fb24f7dacbf2a256e2e9ce4afb3686a5a9756e6f14134"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+        "report_sha256": "5f617f49f61b42da786fb24f7dacbf2a256e2e9ce4afb3686a5a9756e6f14134",
+        "parameters": {
+          "cutoff": "2027-12-09T14:07:51"
+        },
+        "public_contract_key": "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056"
+      },
+      "elapsed_seconds": 0.8996659000404179,
+      "capped_seconds": 0.8996659000404179
+    },
+    {
+      "position": 2,
+      "cell": "I3",
+      "seed": 120190302,
+      "arm": "initial",
+      "db_sha256": "dabb2dc6e84b8b41062cf55d06dad7bf12436bc6ca1d13253196aea67b7f453e",
+      "oracle_sha256": "5f617f49f61b42da786fb24f7dacbf2a256e2e9ce4afb3686a5a9756e6f14134",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "builder": "decline",
+        "edit": "not_tried",
+        "tests": [],
+        "attempts": [
+          "verified"
+        ],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+        "report_sha256": "5f617f49f61b42da786fb24f7dacbf2a256e2e9ce4afb3686a5a9756e6f14134",
+        "parameters": {
+          "cutoff": "2027-12-09T14:07:51"
+        },
+        "public_contract_key": "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056"
+      },
+      "elapsed_seconds": 3.163450099993497,
+      "capped_seconds": 3.163450099993497
+    },
+    {
+      "position": 3,
+      "cell": "I2",
+      "seed": 120190303,
+      "arm": "updated",
+      "db_sha256": "2b5849f79586da261502b006cd7bd78acc7ca05a5fc4ff25a6d9a58564ed70a3",
+      "oracle_sha256": "88942a2ef1dc17e989d20033869ae1e495d0045726859f68b7b4be12d009060d",
+      "semantic": {
+        "route": "builder",
+        "cache_hit": false,
+        "builder": "ok",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "builder",
+            "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS s JOIN stock_levels AS l ON l.observation_key = s.observation_key WHERE s.item_code = p.item_code AND s.site_code = p.site_code AND s.recorded_at <= :cutoff ORDER BY s.recorded_at DESC, s.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.units) FROM allocations AS r WHERE r.item_code = p.item_code AND r.site_code = p.site_code AND r.opened_at <= :cutoff AND (r.closed_at IS NULL OR r.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+            "status": "verified",
+            "report_sha256": "88942a2ef1dc17e989d20033869ae1e495d0045726859f68b7b4be12d009060d"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS s JOIN stock_levels AS l ON l.observation_key = s.observation_key WHERE s.item_code = p.item_code AND s.site_code = p.site_code AND s.recorded_at <= :cutoff ORDER BY s.recorded_at DESC, s.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.units) FROM allocations AS r WHERE r.item_code = p.item_code AND r.site_code = p.site_code AND r.opened_at <= :cutoff AND (r.closed_at IS NULL OR r.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+        "report_sha256": "88942a2ef1dc17e989d20033869ae1e495d0045726859f68b7b4be12d009060d",
+        "parameters": {
+          "cutoff": "2028-12-27T08:34:13"
+        },
+        "public_contract_key": "9483790db9eb9910e200e95e6786ba62b2624d08e6e45c898e4800f047cef2ea"
+      },
+      "elapsed_seconds": 0.9156856000190601,
+      "capped_seconds": 0.9156856000190601
+    },
+    {
+      "position": 3,
+      "cell": "I2",
+      "seed": 120190303,
+      "arm": "initial",
+      "db_sha256": "2b5849f79586da261502b006cd7bd78acc7ca05a5fc4ff25a6d9a58564ed70a3",
+      "oracle_sha256": "88942a2ef1dc17e989d20033869ae1e495d0045726859f68b7b4be12d009060d",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "builder": "decline",
+        "edit": "not_tried",
+        "tests": [],
+        "attempts": [
+          "verified"
+        ],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS o JOIN stock_levels AS l ON l.observation_key = o.observation_key WHERE o.item_code = p.item_code AND o.site_code = p.site_code AND o.recorded_at <= :cutoff ORDER BY o.recorded_at DESC, o.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(a.units) FROM allocations AS a WHERE a.item_code = p.item_code AND a.site_code = p.site_code AND a.opened_at <= :cutoff AND (a.closed_at IS NULL OR a.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+        "report_sha256": "88942a2ef1dc17e989d20033869ae1e495d0045726859f68b7b4be12d009060d",
+        "parameters": {
+          "cutoff": "2028-12-27T08:34:13"
+        },
+        "public_contract_key": "9483790db9eb9910e200e95e6786ba62b2624d08e6e45c898e4800f047cef2ea"
+      },
+      "elapsed_seconds": 3.36602060002042,
+      "capped_seconds": 3.36602060002042
+    },
+    {
+      "position": 3,
+      "cell": "I2",
+      "seed": 120190303,
+      "arm": "edit",
+      "db_sha256": "2b5849f79586da261502b006cd7bd78acc7ca05a5fc4ff25a6d9a58564ed70a3",
+      "oracle_sha256": "88942a2ef1dc17e989d20033869ae1e495d0045726859f68b7b4be12d009060d",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "builder": "decline",
+        "edit": "sql_query",
+        "tests": [
+          {
+            "route": "edit",
+            "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS o JOIN stock_levels AS l ON l.observation_key = o.observation_key WHERE o.item_code = p.item_code AND o.site_code = p.site_code AND o.recorded_at <= :cutoff ORDER BY o.recorded_at DESC, o.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+            "status": "sql_query",
+            "report_sha256": null
+          }
+        ],
+        "attempts": [
+          "verified"
+        ],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS o JOIN stock_levels AS l ON l.observation_key = o.observation_key WHERE o.item_code = p.item_code AND o.site_code = p.site_code AND o.recorded_at <= :cutoff ORDER BY o.recorded_at DESC, o.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(a.units) FROM allocations AS a WHERE a.item_code = p.item_code AND a.site_code = p.site_code AND a.opened_at <= :cutoff AND (a.closed_at IS NULL OR a.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+        "report_sha256": "88942a2ef1dc17e989d20033869ae1e495d0045726859f68b7b4be12d009060d",
+        "parameters": {
+          "cutoff": "2028-12-27T08:34:13"
+        },
+        "public_contract_key": "9483790db9eb9910e200e95e6786ba62b2624d08e6e45c898e4800f047cef2ea"
+      },
+      "elapsed_seconds": 3.5191547999856994,
+      "capped_seconds": 3.5191547999856994
+    },
+    {
+      "position": 4,
+      "cell": "R3",
+      "seed": 120190304,
+      "arm": "updated",
+      "db_sha256": "3a813f2dde5a959440436a8adc4266867eaece250403381bb345c6969bc2498e",
+      "oracle_sha256": "d39919bba90cabc33408719ff56a6229088189a15eeaf16b07f8fc5edf9b5833",
+      "semantic": {
+        "route": "builder",
+        "cache_hit": false,
+        "builder": "ok",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "builder",
+            "sql": "WITH refund_totals AS (SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents FROM credit_notes WHERE state = 'succeeded' AND recorded_at < :end GROUP BY invoice_key), customer_totals AS (SELECT o.client_key, SUM(CAST(REPLACE(o.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents FROM invoices AS o LEFT JOIN refund_totals AS r ON r.invoice_key = o.invoice_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.client_key) SELECT c.client_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM clients AS c LEFT JOIN customer_totals AS t ON t.client_key = c.client_key ORDER BY c.client_key ASC",
+            "status": "verified",
+            "report_sha256": "d39919bba90cabc33408719ff56a6229088189a15eeaf16b07f8fc5edf9b5833"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "WITH refund_totals AS (SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents FROM credit_notes WHERE state = 'succeeded' AND recorded_at < :end GROUP BY invoice_key), customer_totals AS (SELECT o.client_key, SUM(CAST(REPLACE(o.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents FROM invoices AS o LEFT JOIN refund_totals AS r ON r.invoice_key = o.invoice_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.client_key) SELECT c.client_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM clients AS c LEFT JOIN customer_totals AS t ON t.client_key = c.client_key ORDER BY c.client_key ASC",
+        "report_sha256": "d39919bba90cabc33408719ff56a6229088189a15eeaf16b07f8fc5edf9b5833",
+        "parameters": {
+          "start": "2031-11-27T00:05:05",
+          "end": "2031-12-20T00:05:05"
+        },
+        "public_contract_key": "70a643d9676111ba105b9d48f94f506367c77ebcb474d5b8f557464a3dd2859a"
+      },
+      "elapsed_seconds": 0.8900347999879159,
+      "capped_seconds": 0.8900347999879159
+    },
+    {
+      "position": 4,
+      "cell": "R3",
+      "seed": 120190304,
+      "arm": "edit",
+      "db_sha256": "3a813f2dde5a959440436a8adc4266867eaece250403381bb345c6969bc2498e",
+      "oracle_sha256": "d39919bba90cabc33408719ff56a6229088189a15eeaf16b07f8fc5edf9b5833",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "builder": "decline",
+        "edit": "sql_query",
+        "tests": [
+          {
+            "route": "edit",
+            "sql": "WITH refund_totals AS (\n  SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded' AND created_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+            "status": "sql_query",
+            "report_sha256": null
+          }
+        ],
+        "attempts": [
+          "verified"
+        ],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "WITH refund_totals AS (\n  SELECT invoice_key,\n         SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+        "report_sha256": "d39919bba90cabc33408719ff56a6229088189a15eeaf16b07f8fc5edf9b5833",
+        "parameters": {
+          "start": "2031-11-27T00:05:05",
+          "end": "2031-12-20T00:05:05"
+        },
+        "public_contract_key": "70a643d9676111ba105b9d48f94f506367c77ebcb474d5b8f557464a3dd2859a"
+      },
+      "elapsed_seconds": 3.9396284999675117,
+      "capped_seconds": 3.9396284999675117
+    },
+    {
+      "position": 4,
+      "cell": "R3",
+      "seed": 120190304,
+      "arm": "initial",
+      "db_sha256": "3a813f2dde5a959440436a8adc4266867eaece250403381bb345c6969bc2498e",
+      "oracle_sha256": "d39919bba90cabc33408719ff56a6229088189a15eeaf16b07f8fc5edf9b5833",
+      "semantic": {
+        "route": "fallback",
+        "cache_hit": false,
+        "builder": "decline",
+        "edit": "not_tried",
+        "tests": [],
+        "attempts": [
+          "verified"
+        ],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "WITH refund_totals AS (\n  SELECT invoice_key,\n         SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+        "report_sha256": "d39919bba90cabc33408719ff56a6229088189a15eeaf16b07f8fc5edf9b5833",
+        "parameters": {
+          "start": "2031-11-27T00:05:05",
+          "end": "2031-12-20T00:05:05"
+        },
+        "public_contract_key": "70a643d9676111ba105b9d48f94f506367c77ebcb474d5b8f557464a3dd2859a"
+      },
+      "elapsed_seconds": 3.798836299974937,
+      "capped_seconds": 3.798836299974937
+    },
+    {
+      "position": 5,
+      "cell": "I2",
+      "seed": 120190305,
+      "arm": "edit",
+      "db_sha256": "765f6bdedb86ec957b4f7a86d62fc6909e84ba8acd7acb13cdb8eb50c344b45b",
+      "oracle_sha256": "3a413a71cf4bb3f5c74d670a32b09ff52984f80f671fc86d2325c19376a1c79e",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "builder": "not_called",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "cache",
+            "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS o JOIN stock_levels AS l ON l.observation_key = o.observation_key WHERE o.item_code = p.item_code AND o.site_code = p.site_code AND o.recorded_at <= :cutoff ORDER BY o.recorded_at DESC, o.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(a.units) FROM allocations AS a WHERE a.item_code = p.item_code AND a.site_code = p.site_code AND a.opened_at <= :cutoff AND (a.closed_at IS NULL OR a.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+            "status": "verified",
+            "report_sha256": "3a413a71cf4bb3f5c74d670a32b09ff52984f80f671fc86d2325c19376a1c79e"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS o JOIN stock_levels AS l ON l.observation_key = o.observation_key WHERE o.item_code = p.item_code AND o.site_code = p.site_code AND o.recorded_at <= :cutoff ORDER BY o.recorded_at DESC, o.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(a.units) FROM allocations AS a WHERE a.item_code = p.item_code AND a.site_code = p.site_code AND a.opened_at <= :cutoff AND (a.closed_at IS NULL OR a.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+        "report_sha256": "3a413a71cf4bb3f5c74d670a32b09ff52984f80f671fc86d2325c19376a1c79e",
+        "parameters": {
+          "cutoff": "2029-02-27T00:18:41"
+        },
+        "public_contract_key": "9483790db9eb9910e200e95e6786ba62b2624d08e6e45c898e4800f047cef2ea"
+      },
+      "elapsed_seconds": 0.4329252000316046,
+      "capped_seconds": 0.4329252000316046
+    },
+    {
+      "position": 5,
+      "cell": "I2",
+      "seed": 120190305,
+      "arm": "initial",
+      "db_sha256": "765f6bdedb86ec957b4f7a86d62fc6909e84ba8acd7acb13cdb8eb50c344b45b",
+      "oracle_sha256": "3a413a71cf4bb3f5c74d670a32b09ff52984f80f671fc86d2325c19376a1c79e",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "builder": "not_called",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "cache",
+            "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS o JOIN stock_levels AS l ON l.observation_key = o.observation_key WHERE o.item_code = p.item_code AND o.site_code = p.site_code AND o.recorded_at <= :cutoff ORDER BY o.recorded_at DESC, o.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(a.units) FROM allocations AS a WHERE a.item_code = p.item_code AND a.site_code = p.site_code AND a.opened_at <= :cutoff AND (a.closed_at IS NULL OR a.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+            "status": "verified",
+            "report_sha256": "3a413a71cf4bb3f5c74d670a32b09ff52984f80f671fc86d2325c19376a1c79e"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS o JOIN stock_levels AS l ON l.observation_key = o.observation_key WHERE o.item_code = p.item_code AND o.site_code = p.site_code AND o.recorded_at <= :cutoff ORDER BY o.recorded_at DESC, o.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(a.units) FROM allocations AS a WHERE a.item_code = p.item_code AND a.site_code = p.site_code AND a.opened_at <= :cutoff AND (a.closed_at IS NULL OR a.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+        "report_sha256": "3a413a71cf4bb3f5c74d670a32b09ff52984f80f671fc86d2325c19376a1c79e",
+        "parameters": {
+          "cutoff": "2029-02-27T00:18:41"
+        },
+        "public_contract_key": "9483790db9eb9910e200e95e6786ba62b2624d08e6e45c898e4800f047cef2ea"
+      },
+      "elapsed_seconds": 0.4859481999883428,
+      "capped_seconds": 0.4859481999883428
+    },
+    {
+      "position": 5,
+      "cell": "I2",
+      "seed": 120190305,
+      "arm": "updated",
+      "db_sha256": "765f6bdedb86ec957b4f7a86d62fc6909e84ba8acd7acb13cdb8eb50c344b45b",
+      "oracle_sha256": "3a413a71cf4bb3f5c74d670a32b09ff52984f80f671fc86d2325c19376a1c79e",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "builder": "not_called",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "cache",
+            "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS s JOIN stock_levels AS l ON l.observation_key = s.observation_key WHERE s.item_code = p.item_code AND s.site_code = p.site_code AND s.recorded_at <= :cutoff ORDER BY s.recorded_at DESC, s.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.units) FROM allocations AS r WHERE r.item_code = p.item_code AND r.site_code = p.site_code AND r.opened_at <= :cutoff AND (r.closed_at IS NULL OR r.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+            "status": "verified",
+            "report_sha256": "3a413a71cf4bb3f5c74d670a32b09ff52984f80f671fc86d2325c19376a1c79e"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS s JOIN stock_levels AS l ON l.observation_key = s.observation_key WHERE s.item_code = p.item_code AND s.site_code = p.site_code AND s.recorded_at <= :cutoff ORDER BY s.recorded_at DESC, s.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.units) FROM allocations AS r WHERE r.item_code = p.item_code AND r.site_code = p.site_code AND r.opened_at <= :cutoff AND (r.closed_at IS NULL OR r.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+        "report_sha256": "3a413a71cf4bb3f5c74d670a32b09ff52984f80f671fc86d2325c19376a1c79e",
+        "parameters": {
+          "cutoff": "2029-02-27T00:18:41"
+        },
+        "public_contract_key": "9483790db9eb9910e200e95e6786ba62b2624d08e6e45c898e4800f047cef2ea"
+      },
+      "elapsed_seconds": 0.442548600025475,
+      "capped_seconds": 0.442548600025475
+    },
+    {
+      "position": 6,
+      "cell": "R2",
+      "seed": 120190306,
+      "arm": "initial",
+      "db_sha256": "49455858db6e78fb425491fd5646cb68110cb6d2e197c06243d2af55b36615a5",
+      "oracle_sha256": "609e8da0b4b96d0d9029a63b1ed6a075f47a3d8f06c5e906dcb17da7a6927016",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "builder": "not_called",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "cache",
+            "sql": "WITH refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT s.account_key, SUM(t.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.order_key = s.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = s.order_key\n  WHERE s.payment_state = 'paid'\n    AND s.placed_at >= :start\n    AND s.placed_at < :end\n  GROUP BY s.account_key\n)\nSELECT a.account_key AS customer_id,\n       CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.account_key = a.account_key\nORDER BY a.account_key ASC",
+            "status": "verified",
+            "report_sha256": "609e8da0b4b96d0d9029a63b1ed6a075f47a3d8f06c5e906dcb17da7a6927016"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "WITH refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT s.account_key, SUM(t.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.order_key = s.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = s.order_key\n  WHERE s.payment_state = 'paid'\n    AND s.placed_at >= :start\n    AND s.placed_at < :end\n  GROUP BY s.account_key\n)\nSELECT a.account_key AS customer_id,\n       CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.account_key = a.account_key\nORDER BY a.account_key ASC",
+        "report_sha256": "609e8da0b4b96d0d9029a63b1ed6a075f47a3d8f06c5e906dcb17da7a6927016",
+        "parameters": {
+          "start": "2031-07-08T05:10:23",
+          "end": "2031-08-05T05:10:23"
+        },
+        "public_contract_key": "a3c379027581e7c38cdd86dfaa803fee37659f3a4b19292309cfbb6f489e72c5"
+      },
+      "elapsed_seconds": 0.44511119998060167,
+      "capped_seconds": 0.44511119998060167
+    },
+    {
+      "position": 6,
+      "cell": "R2",
+      "seed": 120190306,
+      "arm": "updated",
+      "db_sha256": "49455858db6e78fb425491fd5646cb68110cb6d2e197c06243d2af55b36615a5",
+      "oracle_sha256": "609e8da0b4b96d0d9029a63b1ed6a075f47a3d8f06c5e906dcb17da7a6927016",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "builder": "not_called",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "cache",
+            "sql": "WITH refund_totals AS (SELECT order_key, SUM(cents) AS refunded_cents FROM reimbursements WHERE refund_state = 'succeeded' AND recorded_at < :end GROUP BY order_key), customer_totals AS (SELECT o.account_key, SUM(g.cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM sales AS o JOIN sale_totals AS g ON g.order_key = o.order_key LEFT JOIN refund_totals AS r ON r.order_key = o.order_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.account_key) SELECT c.account_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM accounts AS c LEFT JOIN customer_totals AS t ON t.account_key = c.account_key ORDER BY c.account_key ASC",
+            "status": "verified",
+            "report_sha256": "609e8da0b4b96d0d9029a63b1ed6a075f47a3d8f06c5e906dcb17da7a6927016"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "WITH refund_totals AS (SELECT order_key, SUM(cents) AS refunded_cents FROM reimbursements WHERE refund_state = 'succeeded' AND recorded_at < :end GROUP BY order_key), customer_totals AS (SELECT o.account_key, SUM(g.cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM sales AS o JOIN sale_totals AS g ON g.order_key = o.order_key LEFT JOIN refund_totals AS r ON r.order_key = o.order_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.account_key) SELECT c.account_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM accounts AS c LEFT JOIN customer_totals AS t ON t.account_key = c.account_key ORDER BY c.account_key ASC",
+        "report_sha256": "609e8da0b4b96d0d9029a63b1ed6a075f47a3d8f06c5e906dcb17da7a6927016",
+        "parameters": {
+          "start": "2031-07-08T05:10:23",
+          "end": "2031-08-05T05:10:23"
+        },
+        "public_contract_key": "a3c379027581e7c38cdd86dfaa803fee37659f3a4b19292309cfbb6f489e72c5"
+      },
+      "elapsed_seconds": 0.46930679999059066,
+      "capped_seconds": 0.46930679999059066
+    },
+    {
+      "position": 6,
+      "cell": "R2",
+      "seed": 120190306,
+      "arm": "edit",
+      "db_sha256": "49455858db6e78fb425491fd5646cb68110cb6d2e197c06243d2af55b36615a5",
+      "oracle_sha256": "609e8da0b4b96d0d9029a63b1ed6a075f47a3d8f06c5e906dcb17da7a6927016",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "builder": "not_called",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "cache",
+            "sql": "WITH refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT s.account_key, SUM(t.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.order_key = s.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = s.order_key\n  WHERE s.payment_state = 'paid'\n    AND s.placed_at >= :start\n    AND s.placed_at < :end\n  GROUP BY s.account_key\n)\nSELECT a.account_key AS customer_id,\n       CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.account_key = a.account_key\nORDER BY a.account_key ASC",
+            "status": "verified",
+            "report_sha256": "609e8da0b4b96d0d9029a63b1ed6a075f47a3d8f06c5e906dcb17da7a6927016"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "WITH refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT s.account_key, SUM(t.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.order_key = s.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = s.order_key\n  WHERE s.payment_state = 'paid'\n    AND s.placed_at >= :start\n    AND s.placed_at < :end\n  GROUP BY s.account_key\n)\nSELECT a.account_key AS customer_id,\n       CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.account_key = a.account_key\nORDER BY a.account_key ASC",
+        "report_sha256": "609e8da0b4b96d0d9029a63b1ed6a075f47a3d8f06c5e906dcb17da7a6927016",
+        "parameters": {
+          "start": "2031-07-08T05:10:23",
+          "end": "2031-08-05T05:10:23"
+        },
+        "public_contract_key": "a3c379027581e7c38cdd86dfaa803fee37659f3a4b19292309cfbb6f489e72c5"
+      },
+      "elapsed_seconds": 0.4591610999777913,
+      "capped_seconds": 0.4591610999777913
+    },
+    {
+      "position": 7,
+      "cell": "R3",
+      "seed": 120190307,
+      "arm": "edit",
+      "db_sha256": "6e026edc49254930007b8a5af3f56571418e0953869cbde8f30b9cbc3dd46b04",
+      "oracle_sha256": "ffe0e0dbf8b629e9631821c2d867938c0df240f6feadc843d5eb10699dd7b3cc",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "builder": "not_called",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "cache",
+            "sql": "WITH refund_totals AS (\n  SELECT invoice_key,\n         SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+            "status": "verified",
+            "report_sha256": "ffe0e0dbf8b629e9631821c2d867938c0df240f6feadc843d5eb10699dd7b3cc"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "WITH refund_totals AS (\n  SELECT invoice_key,\n         SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+        "report_sha256": "ffe0e0dbf8b629e9631821c2d867938c0df240f6feadc843d5eb10699dd7b3cc",
+        "parameters": {
+          "start": "2030-04-26T05:35:38",
+          "end": "2030-05-16T05:35:38"
+        },
+        "public_contract_key": "70a643d9676111ba105b9d48f94f506367c77ebcb474d5b8f557464a3dd2859a"
+      },
+      "elapsed_seconds": 0.45555090002017096,
+      "capped_seconds": 0.45555090002017096
+    },
+    {
+      "position": 7,
+      "cell": "R3",
+      "seed": 120190307,
+      "arm": "updated",
+      "db_sha256": "6e026edc49254930007b8a5af3f56571418e0953869cbde8f30b9cbc3dd46b04",
+      "oracle_sha256": "ffe0e0dbf8b629e9631821c2d867938c0df240f6feadc843d5eb10699dd7b3cc",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "builder": "not_called",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "cache",
+            "sql": "WITH refund_totals AS (SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents FROM credit_notes WHERE state = 'succeeded' AND recorded_at < :end GROUP BY invoice_key), customer_totals AS (SELECT o.client_key, SUM(CAST(REPLACE(o.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents FROM invoices AS o LEFT JOIN refund_totals AS r ON r.invoice_key = o.invoice_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.client_key) SELECT c.client_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM clients AS c LEFT JOIN customer_totals AS t ON t.client_key = c.client_key ORDER BY c.client_key ASC",
+            "status": "verified",
+            "report_sha256": "ffe0e0dbf8b629e9631821c2d867938c0df240f6feadc843d5eb10699dd7b3cc"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "WITH refund_totals AS (SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents FROM credit_notes WHERE state = 'succeeded' AND recorded_at < :end GROUP BY invoice_key), customer_totals AS (SELECT o.client_key, SUM(CAST(REPLACE(o.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents FROM invoices AS o LEFT JOIN refund_totals AS r ON r.invoice_key = o.invoice_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.client_key) SELECT c.client_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM clients AS c LEFT JOIN customer_totals AS t ON t.client_key = c.client_key ORDER BY c.client_key ASC",
+        "report_sha256": "ffe0e0dbf8b629e9631821c2d867938c0df240f6feadc843d5eb10699dd7b3cc",
+        "parameters": {
+          "start": "2030-04-26T05:35:38",
+          "end": "2030-05-16T05:35:38"
+        },
+        "public_contract_key": "70a643d9676111ba105b9d48f94f506367c77ebcb474d5b8f557464a3dd2859a"
+      },
+      "elapsed_seconds": 0.45271719997981563,
+      "capped_seconds": 0.45271719997981563
+    },
+    {
+      "position": 7,
+      "cell": "R3",
+      "seed": 120190307,
+      "arm": "initial",
+      "db_sha256": "6e026edc49254930007b8a5af3f56571418e0953869cbde8f30b9cbc3dd46b04",
+      "oracle_sha256": "ffe0e0dbf8b629e9631821c2d867938c0df240f6feadc843d5eb10699dd7b3cc",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "builder": "not_called",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "cache",
+            "sql": "WITH refund_totals AS (\n  SELECT invoice_key,\n         SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+            "status": "verified",
+            "report_sha256": "ffe0e0dbf8b629e9631821c2d867938c0df240f6feadc843d5eb10699dd7b3cc"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "WITH refund_totals AS (\n  SELECT invoice_key,\n         SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+        "report_sha256": "ffe0e0dbf8b629e9631821c2d867938c0df240f6feadc843d5eb10699dd7b3cc",
+        "parameters": {
+          "start": "2030-04-26T05:35:38",
+          "end": "2030-05-16T05:35:38"
+        },
+        "public_contract_key": "70a643d9676111ba105b9d48f94f506367c77ebcb474d5b8f557464a3dd2859a"
+      },
+      "elapsed_seconds": 0.44710370001848787,
+      "capped_seconds": 0.44710370001848787
+    },
+    {
+      "position": 8,
+      "cell": "I3",
+      "seed": 120190308,
+      "arm": "updated",
+      "db_sha256": "f2587f516974c6bc8b94e716fae162df082c05fc8305da8179d66aff24329686",
+      "oracle_sha256": "64415671805ef3b2624f6bd224f87affd947f01fafb3b225277b743c12816114",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "builder": "not_called",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "cache",
+            "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+            "status": "verified",
+            "report_sha256": "64415671805ef3b2624f6bd224f87affd947f01fafb3b225277b743c12816114"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+        "report_sha256": "64415671805ef3b2624f6bd224f87affd947f01fafb3b225277b743c12816114",
+        "parameters": {
+          "cutoff": "2030-12-12T18:10:20"
+        },
+        "public_contract_key": "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056"
+      },
+      "elapsed_seconds": 0.48446880001574755,
+      "capped_seconds": 0.48446880001574755
+    },
+    {
+      "position": 8,
+      "cell": "I3",
+      "seed": 120190308,
+      "arm": "initial",
+      "db_sha256": "f2587f516974c6bc8b94e716fae162df082c05fc8305da8179d66aff24329686",
+      "oracle_sha256": "64415671805ef3b2624f6bd224f87affd947f01fafb3b225277b743c12816114",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "builder": "not_called",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "cache",
+            "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+            "status": "verified",
+            "report_sha256": "64415671805ef3b2624f6bd224f87affd947f01fafb3b225277b743c12816114"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+        "report_sha256": "64415671805ef3b2624f6bd224f87affd947f01fafb3b225277b743c12816114",
+        "parameters": {
+          "cutoff": "2030-12-12T18:10:20"
+        },
+        "public_contract_key": "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056"
+      },
+      "elapsed_seconds": 0.46820599999045953,
+      "capped_seconds": 0.46820599999045953
+    },
+    {
+      "position": 8,
+      "cell": "I3",
+      "seed": 120190308,
+      "arm": "edit",
+      "db_sha256": "f2587f516974c6bc8b94e716fae162df082c05fc8305da8179d66aff24329686",
+      "oracle_sha256": "64415671805ef3b2624f6bd224f87affd947f01fafb3b225277b743c12816114",
+      "semantic": {
+        "route": "cache",
+        "cache_hit": true,
+        "builder": "not_called",
+        "edit": "not_tried",
+        "tests": [
+          {
+            "route": "cache",
+            "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+            "status": "verified",
+            "report_sha256": "64415671805ef3b2624f6bd224f87affd947f01fafb3b225277b743c12816114"
+          }
+        ],
+        "attempts": [],
+        "historical_fallback_receipt": null,
+        "verified": true,
+        "verified_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+        "report_sha256": "64415671805ef3b2624f6bd224f87affd947f01fafb3b225277b743c12816114",
+        "parameters": {
+          "cutoff": "2030-12-12T18:10:20"
+        },
+        "public_contract_key": "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056"
+      },
+      "elapsed_seconds": 0.4619378000497818,
+      "capped_seconds": 0.4619378000497818
+    }
+  ],
+  "status": "completed",
+  "totals": {
+    "initial": {
+      "reports_verified": 8,
+      "fallback_entries": 4,
+      "fallback_attempts": 4,
+      "cache_hits": 4,
+      "task_seconds": 15.863976799999364,
+      "setup_seconds": 0.0,
+      "decision_seconds": 15.863976799999364
+    },
+    "edit": {
+      "reports_verified": 8,
+      "fallback_entries": 3,
+      "fallback_attempts": 3,
+      "cache_hits": 4,
+      "task_seconds": 14.333875999960583,
+      "setup_seconds": 0.013244900037534535,
+      "decision_seconds": 14.347120899998117
+    },
+    "updated": {
+      "reports_verified": 8,
+      "fallback_entries": 0,
+      "fallback_attempts": 0,
+      "cache_hits": 4,
+      "task_seconds": 5.445429000013974,
+      "setup_seconds": 27.5487755999784,
+      "decision_seconds": 32.99420459999237
+    }
+  },
+  "new_sql_api_calls": 7
+}

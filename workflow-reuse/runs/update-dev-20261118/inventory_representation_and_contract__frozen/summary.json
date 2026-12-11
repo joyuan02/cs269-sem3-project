@@ -1,0 +1,117 @@
+{
+  "witness_found": true,
+  "time_to_witness_seconds": 3.176848000031896,
+  "elapsed_seconds": 3.1791438999935053,
+  "budget_seconds": 180.0,
+  "capped_solve_seconds": 3.176848000031896,
+  "primitive_counts": {
+    "inspect": 1,
+    "execute": 1,
+    "verify": 1
+  },
+  "sqlite_statements": 5,
+  "connections_opened": 2,
+  "events": [
+    {
+      "operation": "inspect",
+      "status": "ok",
+      "started_seconds": 2.300017513334751e-06,
+      "elapsed_seconds": 0.0005598000134341419
+    },
+    {
+      "operation": "build_query",
+      "status": "ok",
+      "started_seconds": 0.0006148000247776508,
+      "elapsed_seconds": 0.4134315999690443
+    },
+    {
+      "operation": "execute",
+      "status": "ok",
+      "started_seconds": 2.732709200005047,
+      "elapsed_seconds": 0.44411640003090724,
+      "worker": {
+        "sql_elapsed_seconds": 0.00032452600135002285,
+        "sql_statements": 1,
+        "connections_opened": 1,
+        "elapsed_seconds": 0.44393839995609596,
+        "worker_status": "ok"
+      }
+    },
+    {
+      "operation": "verify",
+      "status": "ok",
+      "started_seconds": 3.1768303000135347,
+      "elapsed_seconds": 1.8200022168457508e-05
+    }
+  ],
+  "task_id": "inventory_representation_and_contract",
+  "report_kind": "inventory_at_cutoff",
+  "snapshot_sha256": "29bb538d1ce5bf0555932abf588374cc7371af510fadd8fd46c61508157be221",
+  "history_examples": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "verified",
+      "transport": {
+        "api_request_attempts": 1,
+        "usage": null,
+        "started_at_utc": "2026-11-18T09:58:31.614574+00:00",
+        "http_status": 200,
+        "request_id": "req_6a1f55d1b799420e95db937f0edf2591",
+        "transport_status": "response_received",
+        "wall_seconds": 2.312999999965541,
+        "finished_at_utc": "2026-11-18T09:58:33.927136+00:00",
+        "call_elapsed_seconds": 2.312999999965541,
+        "requested_timeout_seconds": 80.0
+      },
+      "metadata": {
+        "id": "resp_00e37ec60ecaf193016afd76cc926087d0ad6d4d94bfb71f23",
+        "model": "gpt-6.1-sol",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 4073,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 4070
+          },
+          "output_tokens": 146,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 4219
+        },
+        "incomplete_details": null,
+        "error": null,
+        "created_at": 1794995916,
+        "refusals": []
+      },
+      "usage": {
+        "input_tokens": 4073,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 4070
+        },
+        "output_tokens": 146,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4219
+      },
+      "query": {
+        "sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+        "parameters": {
+          "cutoff": "2026-10-31T12:00:00"
+        }
+      }
+    }
+  ],
+  "fatal_infrastructure_or_api": false
+}

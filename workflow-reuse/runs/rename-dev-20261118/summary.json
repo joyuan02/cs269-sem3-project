@@ -1,0 +1,2354 @@
+{
+  "status": "completed",
+  "cases": [
+    {
+      "task": "revenue_table_only",
+      "condition": "table_only",
+      "snapshot_sha256": "39619f3a91d3cc9501510fc4e806dedf5a7f2e5e6bfd8d56af204f4b9f2623ab",
+      "reference_verified": true,
+      "observation": {
+        "request": {
+          "report_kind": "net_customer_revenue",
+          "parameters": {
+            "start": "2026-10-01T00:00:00",
+            "end": "2026-11-01T00:00:00"
+          },
+          "rules": {
+            "paid_state": "paid",
+            "refund_state": "succeeded",
+            "refund_time": "before_report_end",
+            "include_zero_customers": true
+          },
+          "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+        },
+        "documentation": "customer_directory(account_key,display_name) lists every customer. account_key is the customer ID.\npurchase_log(order_key,account_key,payment_state,placed_at) contains one row per order.\npurchase_values(order_key,cents) contains exactly one gross order amount per sale in integer\nUSD minor units. refund_log(refund_key,order_key,refund_state,recorded_at,cents)\ncontains one row per refund in integer USD minor units; several refunds can refer to\none sale. payment_state is the order state, refund_state the refund state, placed_at\nthe order timestamp, and recorded_at the refund timestamp. IDs are text. All timestamps\nuse ISO-8601 in the same timezone.",
+        "schema": [
+          {
+            "name": "customer_directory",
+            "ddl": "CREATE TABLE \"customer_directory\"(account_key TEXT PRIMARY KEY,display_name TEXT NOT NULL)",
+            "columns": [
+              {
+                "name": "account_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "display_name",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "purchase_log",
+            "ddl": "CREATE TABLE \"purchase_log\"(order_key TEXT PRIMARY KEY,account_key TEXT NOT NULL,\n              payment_state TEXT NOT NULL,placed_at TEXT NOT NULL)",
+            "columns": [
+              {
+                "name": "order_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "account_key",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "payment_state",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "placed_at",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "purchase_values",
+            "ddl": "CREATE TABLE \"purchase_values\"(order_key TEXT PRIMARY KEY,cents INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "order_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "cents",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "refund_log",
+            "ddl": "CREATE TABLE \"refund_log\"(refund_key TEXT PRIMARY KEY,order_key TEXT NOT NULL,\n              refund_state TEXT NOT NULL,recorded_at TEXT NOT NULL,cents INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "refund_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "order_key",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "refund_state",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "recorded_at",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "cents",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          }
+        ],
+        "output_columns": [
+          "customer_id",
+          "net_cents"
+        ]
+      },
+      "schema_alone_changes_cache_key": true,
+      "cache_hit": false,
+      "cache_verified": null,
+      "builders": {
+        "frozen": {
+          "task": "revenue_table_only",
+          "stage": "diagnostic",
+          "snapshot_sha256": "39619f3a91d3cc9501510fc4e806dedf5a7f2e5e6bfd8d56af204f4b9f2623ab",
+          "cache_hit": false,
+          "builder": {
+            "kind": "decline",
+            "candidate_elapsed_seconds": 0.0017112149798776954,
+            "elapsed_seconds": 0.4071997000137344
+          },
+          "status": "declined",
+          "measurement": {
+            "witness_found": false,
+            "time_to_witness_seconds": null,
+            "elapsed_seconds": 0.4081322999554686,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 45.0,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 0,
+              "verify": 0
+            },
+            "sqlite_statements": 5,
+            "connections_opened": 1,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 2.3999600671231747e-06,
+                "elapsed_seconds": 0.0006224000244401395
+              }
+            ]
+          }
+        },
+        "updated": {
+          "task": "revenue_table_only",
+          "stage": "diagnostic",
+          "snapshot_sha256": "39619f3a91d3cc9501510fc4e806dedf5a7f2e5e6bfd8d56af204f4b9f2623ab",
+          "cache_hit": false,
+          "builder": {
+            "kind": "decline",
+            "candidate_elapsed_seconds": 0.002701991004869342,
+            "elapsed_seconds": 0.402230600011535
+          },
+          "status": "declined",
+          "measurement": {
+            "witness_found": false,
+            "time_to_witness_seconds": null,
+            "elapsed_seconds": 0.4033775999560021,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 45.0,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 0,
+              "verify": 0
+            },
+            "sqlite_statements": 5,
+            "connections_opened": 1,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 2.3999600671231747e-06,
+                "elapsed_seconds": 0.0008353000157512724
+              }
+            ]
+          }
+        }
+      },
+      "dynamic": {
+        "witness_found": true,
+        "time_to_witness_seconds": 4.608913999982178,
+        "elapsed_seconds": 4.6101321000023745,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 4.608913999982178,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 6,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 3.3999676816165447e-06,
+            "elapsed_seconds": 0.0012907999916933477
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 4.1579580999678,
+            "elapsed_seconds": 0.4509424000279978,
+            "worker": {
+              "sql_elapsed_seconds": 0.0005647350044455379,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.4507551999995485,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 4.608904099965002,
+            "elapsed_seconds": 1.0300020221620798e-05
+          }
+        ],
+        "task_id": "revenue_table_only",
+        "report_kind": "net_customer_revenue",
+        "snapshot_sha256": "39619f3a91d3cc9501510fc4e806dedf5a7f2e5e6bfd8d56af204f4b9f2623ab",
+        "history_examples": 4,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "verified",
+            "transport": {
+              "api_request_attempts": 1,
+              "usage": null,
+              "started_at_utc": "2026-11-18T17:33:17.091814+00:00",
+              "http_status": 200,
+              "request_id": "req_af9ee31701c34f6ba974de990e220ade",
+              "transport_status": "response_received",
+              "wall_seconds": 4.1560000000172295,
+              "finished_at_utc": "2026-11-18T17:33:21.243779+00:00",
+              "call_elapsed_seconds": 4.1560000000172295,
+              "requested_timeout_seconds": 80.0
+            },
+            "metadata": {
+              "id": "resp_0acd62b245960256016afde163087487d0832b8ef8cd47d570",
+              "model": "gpt-6.1-sol",
+              "status": "completed",
+              "usage": {
+                "input_tokens": 5133,
+                "input_tokens_details": {
+                  "cache_write_tokens": 5130,
+                  "cache_write_tokens_details": {
+                    "ttl_12h_tokens": 0,
+                    "ttl_30m_tokens": 5130
+                  },
+                  "cached_tokens": 0
+                },
+                "output_tokens": 232,
+                "output_tokens_details": {
+                  "reasoning_tokens": 0
+                },
+                "total_tokens": 5365
+              },
+              "incomplete_details": null,
+              "error": null,
+              "created_at": 1795023203,
+              "refusals": []
+            },
+            "usage": {
+              "input_tokens": 5133,
+              "input_tokens_details": {
+                "cache_write_tokens": 5130,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 5130
+                },
+                "cached_tokens": 0
+              },
+              "output_tokens": 232,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 5365
+            },
+            "query": {
+              "sql": "WITH refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM refund_log\n  WHERE refund_state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT p.account_key,\n         SUM(v.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM purchase_log AS p\n  JOIN purchase_values AS v ON v.order_key = p.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = p.order_key\n  WHERE p.payment_state = 'paid'\n    AND p.placed_at >= :start\n    AND p.placed_at < :end\n  GROUP BY p.account_key\n)\nSELECT d.account_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM customer_directory AS d\nLEFT JOIN customer_totals AS t ON t.account_key = d.account_key\nORDER BY d.account_key ASC",
+              "parameters": {
+                "start": "2026-10-01T00:00:00",
+                "end": "2026-11-01T00:00:00"
+              }
+            }
+          }
+        ],
+        "fatal_infrastructure_or_api": false
+      }
+    },
+    {
+      "task": "revenue_column_only",
+      "condition": "column_only",
+      "snapshot_sha256": "f6e776677f6efcbf7e327216942bd3fcfe338f272217b86a738125b761dfb86e",
+      "reference_verified": true,
+      "observation": {
+        "request": {
+          "report_kind": "net_customer_revenue",
+          "parameters": {
+            "start": "2026-10-01T00:00:00",
+            "end": "2026-11-01T00:00:00"
+          },
+          "rules": {
+            "paid_state": "paid",
+            "refund_state": "succeeded",
+            "refund_time": "before_report_end",
+            "include_zero_customers": true
+          },
+          "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+        },
+        "documentation": "accounts(buyer_ref,buyer_label) lists every customer. buyer_ref is the customer ID.\nsales(purchase_ref,buyer_ref,charge_status,purchase_time) contains one row per order.\nsale_totals(purchase_ref,value_minor) contains exactly one gross order amount per sale in integer\nUSD minor units. reimbursements(refund_ref,purchase_ref,refund_status,refund_time_recorded,value_minor)\ncontains one row per refund in integer USD minor units; several refunds can refer to\none sale. charge_status is the order state, refund_status the refund state, purchase_time\nthe order timestamp, and refund_time_recorded the refund timestamp. IDs are text. All timestamps\nuse ISO-8601 in the same timezone.",
+        "schema": [
+          {
+            "name": "accounts",
+            "ddl": "CREATE TABLE accounts(\"buyer_ref\" TEXT PRIMARY KEY,\"buyer_label\" TEXT NOT NULL)",
+            "columns": [
+              {
+                "name": "buyer_ref",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "buyer_label",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "reimbursements",
+            "ddl": "CREATE TABLE reimbursements(\"refund_ref\" TEXT PRIMARY KEY,\"purchase_ref\" TEXT NOT NULL,\n              \"refund_status\" TEXT NOT NULL,\"refund_time_recorded\" TEXT NOT NULL,\"value_minor\" INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "refund_ref",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "purchase_ref",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "refund_status",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "refund_time_recorded",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "value_minor",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "sale_totals",
+            "ddl": "CREATE TABLE sale_totals(\"purchase_ref\" TEXT PRIMARY KEY,\"value_minor\" INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "purchase_ref",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "value_minor",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "sales",
+            "ddl": "CREATE TABLE sales(\"purchase_ref\" TEXT PRIMARY KEY,\"buyer_ref\" TEXT NOT NULL,\n              \"charge_status\" TEXT NOT NULL,\"purchase_time\" TEXT NOT NULL)",
+            "columns": [
+              {
+                "name": "purchase_ref",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "buyer_ref",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "charge_status",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "purchase_time",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          }
+        ],
+        "output_columns": [
+          "customer_id",
+          "net_cents"
+        ]
+      },
+      "schema_alone_changes_cache_key": true,
+      "cache_hit": false,
+      "cache_verified": null,
+      "builders": {
+        "frozen": {
+          "task": "revenue_column_only",
+          "stage": "diagnostic",
+          "snapshot_sha256": "f6e776677f6efcbf7e327216942bd3fcfe338f272217b86a738125b761dfb86e",
+          "cache_hit": false,
+          "builder": {
+            "kind": "decline",
+            "candidate_elapsed_seconds": 0.0016719620034564286,
+            "elapsed_seconds": 0.3859352000290528
+          },
+          "status": "declined",
+          "measurement": {
+            "witness_found": false,
+            "time_to_witness_seconds": null,
+            "elapsed_seconds": 0.387017700006254,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 45.0,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 0,
+              "verify": 0
+            },
+            "sqlite_statements": 5,
+            "connections_opened": 1,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 2.4999608285725117e-06,
+                "elapsed_seconds": 0.0007961000083014369
+              }
+            ]
+          }
+        },
+        "updated": {
+          "task": "revenue_column_only",
+          "stage": "diagnostic",
+          "snapshot_sha256": "f6e776677f6efcbf7e327216942bd3fcfe338f272217b86a738125b761dfb86e",
+          "cache_hit": false,
+          "builder": {
+            "kind": "decline",
+            "candidate_elapsed_seconds": 0.003085283999098465,
+            "elapsed_seconds": 0.41851769998902455
+          },
+          "status": "declined",
+          "measurement": {
+            "witness_found": false,
+            "time_to_witness_seconds": null,
+            "elapsed_seconds": 0.4196192999952473,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 45.0,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 0,
+              "verify": 0
+            },
+            "sqlite_statements": 5,
+            "connections_opened": 1,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 2.00001522898674e-06,
+                "elapsed_seconds": 0.000623399973846972
+              }
+            ]
+          }
+        }
+      },
+      "dynamic": {
+        "witness_found": true,
+        "time_to_witness_seconds": 4.750227000040468,
+        "elapsed_seconds": 4.752583299996331,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 4.750227000040468,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 6,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 4.400033503770828e-06,
+            "elapsed_seconds": 0.0012229999992996454
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 4.3021121000056155,
+            "elapsed_seconds": 0.44809630000963807,
+            "worker": {
+              "sql_elapsed_seconds": 0.0005072399799246341,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.44793100003153086,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 4.750213099992834,
+            "elapsed_seconds": 1.479999627918005e-05
+          }
+        ],
+        "task_id": "revenue_column_only",
+        "report_kind": "net_customer_revenue",
+        "snapshot_sha256": "f6e776677f6efcbf7e327216942bd3fcfe338f272217b86a738125b761dfb86e",
+        "history_examples": 4,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "verified",
+            "transport": {
+              "api_request_attempts": 1,
+              "usage": null,
+              "started_at_utc": "2026-11-18T17:33:21.728111+00:00",
+              "http_status": 200,
+              "request_id": "req_9fb3eb17c03c4fb79550acaa8f63886d",
+              "transport_status": "response_received",
+              "wall_seconds": 4.280999999959022,
+              "finished_at_utc": "2026-11-18T17:33:26.024860+00:00",
+              "call_elapsed_seconds": 4.296999999962281,
+              "requested_timeout_seconds": 80.0
+            },
+            "metadata": {
+              "id": "resp_0af3e3ab0e4ea73d016afde167b1f087d098f14e4a2516de61",
+              "model": "gpt-6.1-sol",
+              "status": "completed",
+              "usage": {
+                "input_tokens": 5148,
+                "input_tokens_details": {
+                  "cache_write_tokens": 5145,
+                  "cache_write_tokens_details": {
+                    "ttl_12h_tokens": 0,
+                    "ttl_30m_tokens": 5145
+                  },
+                  "cached_tokens": 0
+                },
+                "output_tokens": 238,
+                "output_tokens_details": {
+                  "reasoning_tokens": 0
+                },
+                "total_tokens": 5386
+              },
+              "incomplete_details": null,
+              "error": null,
+              "created_at": 1795023207,
+              "refusals": []
+            },
+            "usage": {
+              "input_tokens": 5148,
+              "input_tokens_details": {
+                "cache_write_tokens": 5145,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 5145
+                },
+                "cached_tokens": 0
+              },
+              "output_tokens": 238,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 5386
+            },
+            "query": {
+              "sql": "WITH refund_totals AS (\n  SELECT purchase_ref, SUM(value_minor) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_status = 'succeeded'\n    AND refund_time_recorded < :end\n  GROUP BY purchase_ref\n), customer_totals AS (\n  SELECT s.buyer_ref,\n         SUM(t.value_minor - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.purchase_ref = s.purchase_ref\n  LEFT JOIN refund_totals AS r ON r.purchase_ref = s.purchase_ref\n  WHERE s.charge_status = 'paid'\n    AND s.purchase_time >= :start\n    AND s.purchase_time < :end\n  GROUP BY s.buyer_ref\n)\nSELECT a.buyer_ref AS customer_id,\n       CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.buyer_ref = a.buyer_ref\nORDER BY a.buyer_ref ASC",
+              "parameters": {
+                "start": "2026-10-01T00:00:00",
+                "end": "2026-11-01T00:00:00"
+              }
+            }
+          }
+        ],
+        "fatal_infrastructure_or_api": false
+      }
+    },
+    {
+      "task": "inventory_table_only",
+      "condition": "table_only",
+      "snapshot_sha256": "f174118e52d118f75a78242be774400f8a9e346840c2717878fd41aa801f491a",
+      "reference_verified": true,
+      "observation": {
+        "request": {
+          "report_kind": "inventory_at_cutoff",
+          "parameters": {
+            "cutoff": "2026-10-31T12:00:00"
+          },
+          "rules": {
+            "metric": "available",
+            "missing_snapshot": 0,
+            "latest_order": [
+              "observed_at",
+              "sequence"
+            ],
+            "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+          },
+          "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+        },
+        "documentation": "stock_index(item_code,site_code) lists every pair to report; item_code is SKU,\nsite_code is warehouse. Both keys are TEXT and leading zeros are significant.\ncount_log(observation_key,item_code,site_code,recorded_at,revision) identifies\nstock snapshots. count_values(observation_key,units) contains exactly one complete\nstock level per observation. recorded_at is the snapshot timestamp; greatest revision\nbreaks timestamp ties. hold_log(allocation_key,item_code,site_code,units,opened_at,\nclosed_at) stores reservations. opened_at is creation time, closed_at is release time\nand can be NULL. All amounts are integer units. Timestamps are ISO-8601 in one timezone.",
+        "schema": [
+          {
+            "name": "count_log",
+            "ddl": "CREATE TABLE \"count_log\"(observation_key TEXT PRIMARY KEY,item_code TEXT NOT NULL,\n              site_code TEXT NOT NULL,recorded_at TEXT NOT NULL,revision INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "observation_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "item_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "site_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "recorded_at",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "revision",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "count_values",
+            "ddl": "CREATE TABLE \"count_values\"(observation_key TEXT PRIMARY KEY,units INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "observation_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "units",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "hold_log",
+            "ddl": "CREATE TABLE \"hold_log\"(allocation_key TEXT PRIMARY KEY,item_code TEXT NOT NULL,\n              site_code TEXT NOT NULL,units INTEGER NOT NULL,opened_at TEXT NOT NULL,closed_at TEXT)",
+            "columns": [
+              {
+                "name": "allocation_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "item_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "site_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "units",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "opened_at",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "closed_at",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "stock_index",
+            "ddl": "CREATE TABLE \"stock_index\"(item_code TEXT NOT NULL,site_code TEXT NOT NULL,\n              PRIMARY KEY(item_code,site_code))",
+            "columns": [
+              {
+                "name": "item_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 1
+              },
+              {
+                "name": "site_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 2
+              }
+            ]
+          }
+        ],
+        "output_columns": [
+          "sku",
+          "warehouse",
+          "quantity"
+        ]
+      },
+      "schema_alone_changes_cache_key": true,
+      "cache_hit": false,
+      "cache_verified": null,
+      "builders": {
+        "frozen": {
+          "task": "inventory_table_only",
+          "stage": "diagnostic",
+          "snapshot_sha256": "f174118e52d118f75a78242be774400f8a9e346840c2717878fd41aa801f491a",
+          "cache_hit": false,
+          "builder": {
+            "kind": "decline",
+            "candidate_elapsed_seconds": 0.0022948660189285874,
+            "elapsed_seconds": 0.42669589997967705
+          },
+          "status": "declined",
+          "measurement": {
+            "witness_found": false,
+            "time_to_witness_seconds": null,
+            "elapsed_seconds": 0.42820019996725023,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 45.0,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 0,
+              "verify": 0
+            },
+            "sqlite_statements": 5,
+            "connections_opened": 1,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 2.3999600671231747e-06,
+                "elapsed_seconds": 0.0011297000455670059
+              }
+            ]
+          }
+        },
+        "updated": {
+          "task": "inventory_table_only",
+          "stage": "diagnostic",
+          "snapshot_sha256": "f174118e52d118f75a78242be774400f8a9e346840c2717878fd41aa801f491a",
+          "cache_hit": false,
+          "builder": {
+            "kind": "decline",
+            "candidate_elapsed_seconds": 0.002904683002270758,
+            "elapsed_seconds": 0.41911440005060285
+          },
+          "status": "declined",
+          "measurement": {
+            "witness_found": false,
+            "time_to_witness_seconds": null,
+            "elapsed_seconds": 0.42075210000621155,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 45.0,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 0,
+              "verify": 0
+            },
+            "sqlite_statements": 5,
+            "connections_opened": 1,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 3.3999676816165447e-06,
+                "elapsed_seconds": 0.0011382000520825386
+              }
+            ]
+          }
+        }
+      },
+      "dynamic": {
+        "witness_found": true,
+        "time_to_witness_seconds": 3.1976142000057735,
+        "elapsed_seconds": 3.19998780003516,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 3.1976142000057735,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 6,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 3.700028173625469e-06,
+            "elapsed_seconds": 0.0012179000186733902
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 2.769998100004159,
+            "elapsed_seconds": 0.42759790003765374,
+            "worker": {
+              "sql_elapsed_seconds": 0.00043579700286500156,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.4273467999882996,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 3.1975999000133015,
+            "elapsed_seconds": 1.479999627918005e-05
+          }
+        ],
+        "task_id": "inventory_table_only",
+        "report_kind": "inventory_at_cutoff",
+        "snapshot_sha256": "f174118e52d118f75a78242be774400f8a9e346840c2717878fd41aa801f491a",
+        "history_examples": 4,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "verified",
+            "transport": {
+              "api_request_attempts": 1,
+              "usage": null,
+              "started_at_utc": "2026-11-18T17:33:26.506094+00:00",
+              "http_status": 200,
+              "request_id": "req_810af2ce8d014b8abceb4bf25c5d73b0",
+              "transport_status": "response_received",
+              "wall_seconds": 2.764999999955762,
+              "finished_at_utc": "2026-11-18T17:33:29.271263+00:00",
+              "call_elapsed_seconds": 2.764999999955762,
+              "requested_timeout_seconds": 80.0
+            },
+            "metadata": {
+              "id": "resp_0893aa939b66785c016afde16be35087d0b0e838f90b046934",
+              "model": "gpt-6.1-sol",
+              "status": "completed",
+              "usage": {
+                "input_tokens": 5303,
+                "input_tokens_details": {
+                  "cache_write_tokens": 5300,
+                  "cache_write_tokens_details": {
+                    "ttl_12h_tokens": 0,
+                    "ttl_30m_tokens": 5300
+                  },
+                  "cached_tokens": 0
+                },
+                "output_tokens": 174,
+                "output_tokens_details": {
+                  "reasoning_tokens": 0
+                },
+                "total_tokens": 5477
+              },
+              "incomplete_details": null,
+              "error": null,
+              "created_at": 1795023211,
+              "refusals": []
+            },
+            "usage": {
+              "input_tokens": 5303,
+              "input_tokens_details": {
+                "cache_write_tokens": 5300,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 5300
+                },
+                "cached_tokens": 0
+              },
+              "output_tokens": 174,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 5477
+            },
+            "query": {
+              "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT v.units FROM count_log AS c JOIN count_values AS v ON v.observation_key = c.observation_key WHERE c.item_code = p.item_code AND c.site_code = p.site_code AND c.recorded_at <= :cutoff ORDER BY c.recorded_at DESC, c.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(h.units) FROM hold_log AS h WHERE h.item_code = p.item_code AND h.site_code = p.site_code AND h.opened_at <= :cutoff AND (h.closed_at IS NULL OR h.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM stock_index AS p ORDER BY p.item_code ASC, p.site_code ASC",
+              "parameters": {
+                "cutoff": "2026-10-31T12:00:00"
+              }
+            }
+          }
+        ],
+        "fatal_infrastructure_or_api": false
+      }
+    },
+    {
+      "task": "inventory_column_only",
+      "condition": "column_only",
+      "snapshot_sha256": "3625650b5a353e1f63be1f4c74fd382c513b2c9e30791e42aa5ea5014c6e952d",
+      "reference_verified": true,
+      "observation": {
+        "request": {
+          "report_kind": "inventory_at_cutoff",
+          "parameters": {
+            "cutoff": "2026-10-31T12:00:00"
+          },
+          "rules": {
+            "metric": "available",
+            "missing_snapshot": 0,
+            "latest_order": [
+              "observed_at",
+              "sequence"
+            ],
+            "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+          },
+          "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+        },
+        "documentation": "catalogue_pairs(product_ref,location_ref) lists every pair to report; product_ref is SKU,\nlocation_ref is warehouse. Both keys are TEXT and leading zeros are significant.\nstock_observations(count_ref,product_ref,location_ref,count_time,count_rank) identifies\nstock snapshots. stock_levels(count_ref,level_amount) contains exactly one complete\nstock level per observation. count_time is the snapshot timestamp; greatest count_rank\nbreaks timestamp ties. allocations(hold_ref,product_ref,location_ref,level_amount,hold_start,\nhold_end) stores reservations. hold_start is creation time, hold_end is release time\nand can be NULL. All amounts are integer units. Timestamps are ISO-8601 in one timezone.",
+        "schema": [
+          {
+            "name": "allocations",
+            "ddl": "CREATE TABLE allocations(\"hold_ref\" TEXT PRIMARY KEY,\"product_ref\" TEXT NOT NULL,\n              \"location_ref\" TEXT NOT NULL,\"level_amount\" INTEGER NOT NULL,\"hold_start\" TEXT NOT NULL,\"hold_end\" TEXT)",
+            "columns": [
+              {
+                "name": "hold_ref",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "product_ref",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "location_ref",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "level_amount",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "hold_start",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "hold_end",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "catalogue_pairs",
+            "ddl": "CREATE TABLE catalogue_pairs(\"product_ref\" TEXT NOT NULL,\"location_ref\" TEXT NOT NULL,\n              PRIMARY KEY(\"product_ref\",\"location_ref\"))",
+            "columns": [
+              {
+                "name": "product_ref",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 1
+              },
+              {
+                "name": "location_ref",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 2
+              }
+            ]
+          },
+          {
+            "name": "stock_levels",
+            "ddl": "CREATE TABLE stock_levels(\"count_ref\" TEXT PRIMARY KEY,\"level_amount\" INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "count_ref",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "level_amount",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "stock_observations",
+            "ddl": "CREATE TABLE stock_observations(\"count_ref\" TEXT PRIMARY KEY,\"product_ref\" TEXT NOT NULL,\n              \"location_ref\" TEXT NOT NULL,\"count_time\" TEXT NOT NULL,\"count_rank\" INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "count_ref",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "product_ref",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "location_ref",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "count_time",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "count_rank",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          }
+        ],
+        "output_columns": [
+          "sku",
+          "warehouse",
+          "quantity"
+        ]
+      },
+      "schema_alone_changes_cache_key": true,
+      "cache_hit": false,
+      "cache_verified": null,
+      "builders": {
+        "frozen": {
+          "task": "inventory_column_only",
+          "stage": "diagnostic",
+          "snapshot_sha256": "3625650b5a353e1f63be1f4c74fd382c513b2c9e30791e42aa5ea5014c6e952d",
+          "cache_hit": false,
+          "builder": {
+            "kind": "decline",
+            "candidate_elapsed_seconds": 0.0018894320237450302,
+            "elapsed_seconds": 0.39910639997106045
+          },
+          "status": "declined",
+          "measurement": {
+            "witness_found": false,
+            "time_to_witness_seconds": null,
+            "elapsed_seconds": 0.4002826999640092,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 45.0,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 0,
+              "verify": 0
+            },
+            "sqlite_statements": 5,
+            "connections_opened": 1,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 2.100015990436077e-06,
+                "elapsed_seconds": 0.000699999975040555
+              }
+            ]
+          }
+        },
+        "updated": {
+          "task": "inventory_column_only",
+          "stage": "diagnostic",
+          "snapshot_sha256": "3625650b5a353e1f63be1f4c74fd382c513b2c9e30791e42aa5ea5014c6e952d",
+          "cache_hit": false,
+          "builder": {
+            "kind": "decline",
+            "candidate_elapsed_seconds": 0.003605224977945909,
+            "elapsed_seconds": 0.4006577000254765
+          },
+          "status": "declined",
+          "measurement": {
+            "witness_found": false,
+            "time_to_witness_seconds": null,
+            "elapsed_seconds": 0.4023637999780476,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 45.0,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 0,
+              "verify": 0
+            },
+            "sqlite_statements": 5,
+            "connections_opened": 1,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 4.099973011761904e-06,
+                "elapsed_seconds": 0.001259000040590763
+              }
+            ]
+          }
+        }
+      },
+      "dynamic": {
+        "witness_found": true,
+        "time_to_witness_seconds": 3.2728153000352904,
+        "elapsed_seconds": 3.2766082999878563,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 3.2728153000352904,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 6,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 3.300025127828121e-06,
+            "elapsed_seconds": 0.0011125999735668302
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 2.8180987000232562,
+            "elapsed_seconds": 0.45469599997159094,
+            "worker": {
+              "sql_elapsed_seconds": 0.00037585600512102246,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.45449329999974,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 3.2727992000291124,
+            "elapsed_seconds": 1.6600009985268116e-05
+          }
+        ],
+        "task_id": "inventory_column_only",
+        "report_kind": "inventory_at_cutoff",
+        "snapshot_sha256": "3625650b5a353e1f63be1f4c74fd382c513b2c9e30791e42aa5ea5014c6e952d",
+        "history_examples": 4,
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "verified",
+            "transport": {
+              "api_request_attempts": 1,
+              "usage": null,
+              "started_at_utc": "2026-11-18T17:33:29.739318+00:00",
+              "http_status": 200,
+              "request_id": "req_01def899ae0940f9bbf0e67fdf745eed",
+              "transport_status": "response_received",
+              "wall_seconds": 2.812999999965541,
+              "finished_at_utc": "2026-11-18T17:33:32.552602+00:00",
+              "call_elapsed_seconds": 2.812999999965541,
+              "requested_timeout_seconds": 80.0
+            },
+            "metadata": {
+              "id": "resp_0455e50f3c76a267016afde16f20d887d0815bd075463945a8",
+              "model": "gpt-6.1-sol",
+              "status": "completed",
+              "usage": {
+                "input_tokens": 5323,
+                "input_tokens_details": {
+                  "cache_write_tokens": 5320,
+                  "cache_write_tokens_details": {
+                    "ttl_12h_tokens": 0,
+                    "ttl_30m_tokens": 5320
+                  },
+                  "cached_tokens": 0
+                },
+                "output_tokens": 175,
+                "output_tokens_details": {
+                  "reasoning_tokens": 0
+                },
+                "total_tokens": 5498
+              },
+              "incomplete_details": null,
+              "error": null,
+              "created_at": 1795023215,
+              "refusals": []
+            },
+            "usage": {
+              "input_tokens": 5323,
+              "input_tokens_details": {
+                "cache_write_tokens": 5320,
+                "cache_write_tokens_details": {
+                  "ttl_12h_tokens": 0,
+                  "ttl_30m_tokens": 5320
+                },
+                "cached_tokens": 0
+              },
+              "output_tokens": 175,
+              "output_tokens_details": {
+                "reasoning_tokens": 0
+              },
+              "total_tokens": 5498
+            },
+            "query": {
+              "sql": "SELECT p.product_ref AS sku, p.location_ref AS warehouse, CAST(COALESCE((SELECT l.level_amount FROM stock_observations AS o JOIN stock_levels AS l ON l.count_ref = o.count_ref WHERE o.product_ref = p.product_ref AND o.location_ref = p.location_ref AND o.count_time <= :cutoff ORDER BY o.count_time DESC, o.count_rank DESC LIMIT 1), 0) - COALESCE((SELECT SUM(a.level_amount) FROM allocations AS a WHERE a.product_ref = p.product_ref AND a.location_ref = p.location_ref AND a.hold_start <= :cutoff AND (a.hold_end IS NULL OR a.hold_end > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.product_ref ASC, p.location_ref ASC",
+              "parameters": {
+                "cutoff": "2026-10-31T12:00:00"
+              }
+            }
+          }
+        ],
+        "fatal_infrastructure_or_api": false
+      }
+    },
+    {
+      "task": "revenue_schema_and_contract",
+      "condition": "original",
+      "snapshot_sha256": "874c151a2b660df7ba280a9dea5e8fe827bafcd31d3c4fd17f871b820f062592",
+      "reference_verified": true,
+      "observation": {
+        "request": {
+          "report_kind": "net_customer_revenue",
+          "parameters": {
+            "start": "2026-10-01T00:00:00",
+            "end": "2026-11-01T00:00:00"
+          },
+          "rules": {
+            "paid_state": "paid",
+            "refund_state": "succeeded",
+            "refund_time": "before_report_end",
+            "include_zero_customers": true
+          },
+          "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+        },
+        "documentation": "accounts(account_key,display_name) lists every customer. account_key is the customer ID.\nsales(order_key,account_key,payment_state,placed_at) contains one row per order.\nsale_totals(order_key,cents) contains exactly one gross order amount per sale in integer\nUSD minor units. reimbursements(refund_key,order_key,refund_state,recorded_at,cents)\ncontains one row per refund in integer USD minor units; several refunds can refer to\none sale. payment_state is the order state, refund_state the refund state, placed_at\nthe order timestamp, and recorded_at the refund timestamp. IDs are text. All timestamps\nuse ISO-8601 in the same timezone.",
+        "schema": [
+          {
+            "name": "accounts",
+            "ddl": "CREATE TABLE accounts(account_key TEXT PRIMARY KEY,display_name TEXT NOT NULL)",
+            "columns": [
+              {
+                "name": "account_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "display_name",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "reimbursements",
+            "ddl": "CREATE TABLE reimbursements(refund_key TEXT PRIMARY KEY,order_key TEXT NOT NULL,\n              refund_state TEXT NOT NULL,recorded_at TEXT NOT NULL,cents INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "refund_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "order_key",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "refund_state",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "recorded_at",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "cents",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "sale_totals",
+            "ddl": "CREATE TABLE sale_totals(order_key TEXT PRIMARY KEY,cents INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "order_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "cents",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "sales",
+            "ddl": "CREATE TABLE sales(order_key TEXT PRIMARY KEY,account_key TEXT NOT NULL,\n              payment_state TEXT NOT NULL,placed_at TEXT NOT NULL)",
+            "columns": [
+              {
+                "name": "order_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "account_key",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "payment_state",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "placed_at",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          }
+        ],
+        "output_columns": [
+          "customer_id",
+          "net_cents"
+        ]
+      },
+      "schema_alone_changes_cache_key": false,
+      "cache_hit": true,
+      "cache_verified": true,
+      "builders": {
+        "frozen": {
+          "task": "revenue_schema_and_contract",
+          "stage": "diagnostic",
+          "snapshot_sha256": "874c151a2b660df7ba280a9dea5e8fe827bafcd31d3c4fd17f871b820f062592",
+          "cache_hit": true,
+          "builder": {
+            "kind": "decline",
+            "candidate_elapsed_seconds": 0.0019736469839699566,
+            "elapsed_seconds": 0.41502570000011474
+          },
+          "status": "declined",
+          "measurement": {
+            "witness_found": false,
+            "time_to_witness_seconds": null,
+            "elapsed_seconds": 0.41686130000744015,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 45.0,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 0,
+              "verify": 0
+            },
+            "sqlite_statements": 5,
+            "connections_opened": 1,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 2.7999631129205227e-06,
+                "elapsed_seconds": 0.0013790000230073929
+              }
+            ]
+          }
+        },
+        "updated": {
+          "task": "revenue_schema_and_contract",
+          "stage": "diagnostic",
+          "snapshot_sha256": "874c151a2b660df7ba280a9dea5e8fe827bafcd31d3c4fd17f871b820f062592",
+          "cache_hit": true,
+          "builder": {
+            "kind": "ok",
+            "sql": "WITH refund_totals AS (SELECT order_key, SUM(cents) AS refunded_cents FROM reimbursements WHERE refund_state = 'succeeded' AND recorded_at < :end GROUP BY order_key), customer_totals AS (SELECT o.account_key, SUM(g.cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM sales AS o JOIN sale_totals AS g ON g.order_key = o.order_key LEFT JOIN refund_totals AS r ON r.order_key = o.order_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.account_key) SELECT c.account_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM accounts AS c LEFT JOIN customer_totals AS t ON t.account_key = c.account_key ORDER BY c.account_key ASC",
+            "parameters": {
+              "start": "2026-10-01T00:00:00",
+              "end": "2026-11-01T00:00:00"
+            },
+            "candidate_elapsed_seconds": 0.0030522980086971074,
+            "elapsed_seconds": 0.4106356999836862
+          },
+          "status": "verified",
+          "report": {
+            "columns": [
+              "customer_id",
+              "net_cents"
+            ],
+            "rows": [
+              [
+                "C001",
+                2969
+              ],
+              [
+                "C010",
+                906
+              ],
+              [
+                "C100",
+                707
+              ],
+              [
+                "C200",
+                0
+              ]
+            ]
+          },
+          "measurement": {
+            "witness_found": true,
+            "time_to_witness_seconds": 0.8599744999664836,
+            "elapsed_seconds": 0.8602249000105076,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 0.8599744999664836,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 1,
+              "verify": 1
+            },
+            "sqlite_statements": 6,
+            "connections_opened": 2,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 3.1999661587178707e-06,
+                "elapsed_seconds": 0.0010642000124789774
+              },
+              {
+                "operation": "execute",
+                "status": "ok",
+                "started_seconds": 0.4119317999575287,
+                "elapsed_seconds": 0.4480252000503242,
+                "worker": {
+                  "sql_elapsed_seconds": 0.0007635020010638982,
+                  "sql_statements": 1,
+                  "connections_opened": 1,
+                  "elapsed_seconds": 0.44784729997627437,
+                  "worker_status": "ok"
+                }
+              },
+              {
+                "operation": "verify",
+                "status": "ok",
+                "started_seconds": 0.8599611999816261,
+                "elapsed_seconds": 1.3899989426136017e-05
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "task": "revenue_documentation_only",
+      "condition": "documentation_only",
+      "snapshot_sha256": "874c151a2b660df7ba280a9dea5e8fe827bafcd31d3c4fd17f871b820f062592",
+      "reference_verified": true,
+      "observation": {
+        "request": {
+          "report_kind": "net_customer_revenue",
+          "parameters": {
+            "start": "2026-10-01T00:00:00",
+            "end": "2026-11-01T00:00:00"
+          },
+          "rules": {
+            "paid_state": "paid",
+            "refund_state": "succeeded",
+            "refund_time": "before_report_end",
+            "include_zero_customers": true
+          },
+          "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+        },
+        "documentation": "accounts(account_key,display_name) lists every customer. account_key is the customer ID.\nsales(order_key,account_key,payment_state,placed_at) contains one row per order.\nsale_totals(order_key,cents) contains exactly one gross order amount per sale in integer\nUSD minor units. reimbursements(refund_key,order_key,refund_state,recorded_at,cents)\ncontains one row per refund in integer USD minor units; several refunds can refer to\none sale. payment_state is the order state, refund_state the refund state, placed_at\nthe order timestamp, and recorded_at the refund timestamp. IDs are text. All timestamps\nuse ISO-8601 in the same timezone.\nThis report uses the database snapshot supplied for the request.\n",
+        "schema": [
+          {
+            "name": "accounts",
+            "ddl": "CREATE TABLE accounts(account_key TEXT PRIMARY KEY,display_name TEXT NOT NULL)",
+            "columns": [
+              {
+                "name": "account_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "display_name",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "reimbursements",
+            "ddl": "CREATE TABLE reimbursements(refund_key TEXT PRIMARY KEY,order_key TEXT NOT NULL,\n              refund_state TEXT NOT NULL,recorded_at TEXT NOT NULL,cents INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "refund_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "order_key",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "refund_state",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "recorded_at",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "cents",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "sale_totals",
+            "ddl": "CREATE TABLE sale_totals(order_key TEXT PRIMARY KEY,cents INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "order_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "cents",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "sales",
+            "ddl": "CREATE TABLE sales(order_key TEXT PRIMARY KEY,account_key TEXT NOT NULL,\n              payment_state TEXT NOT NULL,placed_at TEXT NOT NULL)",
+            "columns": [
+              {
+                "name": "order_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "account_key",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "payment_state",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "placed_at",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          }
+        ],
+        "output_columns": [
+          "customer_id",
+          "net_cents"
+        ]
+      },
+      "schema_alone_changes_cache_key": false,
+      "cache_hit": false,
+      "cache_verified": null,
+      "builders": {
+        "frozen": {
+          "task": "revenue_documentation_only",
+          "stage": "diagnostic",
+          "snapshot_sha256": "874c151a2b660df7ba280a9dea5e8fe827bafcd31d3c4fd17f871b820f062592",
+          "cache_hit": false,
+          "builder": {
+            "kind": "decline",
+            "candidate_elapsed_seconds": 0.002266443014377728,
+            "elapsed_seconds": 0.4112635999917984
+          },
+          "status": "declined",
+          "measurement": {
+            "witness_found": false,
+            "time_to_witness_seconds": null,
+            "elapsed_seconds": 0.41414319997420534,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 45.0,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 0,
+              "verify": 0
+            },
+            "sqlite_statements": 5,
+            "connections_opened": 1,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 3.100023604929447e-06,
+                "elapsed_seconds": 0.0025913999998010695
+              }
+            ]
+          }
+        },
+        "updated": {
+          "task": "revenue_documentation_only",
+          "stage": "diagnostic",
+          "snapshot_sha256": "874c151a2b660df7ba280a9dea5e8fe827bafcd31d3c4fd17f871b820f062592",
+          "cache_hit": false,
+          "builder": {
+            "kind": "ok",
+            "sql": "WITH refund_totals AS (SELECT order_key, SUM(cents) AS refunded_cents FROM reimbursements WHERE refund_state = 'succeeded' AND recorded_at < :end GROUP BY order_key), customer_totals AS (SELECT o.account_key, SUM(g.cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM sales AS o JOIN sale_totals AS g ON g.order_key = o.order_key LEFT JOIN refund_totals AS r ON r.order_key = o.order_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.account_key) SELECT c.account_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM accounts AS c LEFT JOIN customer_totals AS t ON t.account_key = c.account_key ORDER BY c.account_key ASC",
+            "parameters": {
+              "start": "2026-10-01T00:00:00",
+              "end": "2026-11-01T00:00:00"
+            },
+            "candidate_elapsed_seconds": 0.003391662990907207,
+            "elapsed_seconds": 0.3880848999833688
+          },
+          "status": "verified",
+          "report": {
+            "columns": [
+              "customer_id",
+              "net_cents"
+            ],
+            "rows": [
+              [
+                "C001",
+                2969
+              ],
+              [
+                "C010",
+                906
+              ],
+              [
+                "C100",
+                707
+              ],
+              [
+                "C200",
+                0
+              ]
+            ]
+          },
+          "measurement": {
+            "witness_found": true,
+            "time_to_witness_seconds": 0.8388669000123627,
+            "elapsed_seconds": 0.8390595999662764,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 0.8388669000123627,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 1,
+              "verify": 1
+            },
+            "sqlite_statements": 6,
+            "connections_opened": 2,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 2.00001522898674e-06,
+                "elapsed_seconds": 0.0005709999823011458
+              },
+              {
+                "operation": "execute",
+                "status": "ok",
+                "started_seconds": 0.38881619996391237,
+                "elapsed_seconds": 0.4500379000091925,
+                "worker": {
+                  "sql_elapsed_seconds": 0.000499763002153486,
+                  "sql_statements": 1,
+                  "connections_opened": 1,
+                  "elapsed_seconds": 0.4498796999687329,
+                  "worker_status": "ok"
+                }
+              },
+              {
+                "operation": "verify",
+                "status": "ok",
+                "started_seconds": 0.8388573999982327,
+                "elapsed_seconds": 1.0000017937272787e-05
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "task": "inventory_schema_and_contract",
+      "condition": "original",
+      "snapshot_sha256": "a681a7987bd45c212212da7b8920cbd2176da3ff550326d47d8f05fd604f3722",
+      "reference_verified": true,
+      "observation": {
+        "request": {
+          "report_kind": "inventory_at_cutoff",
+          "parameters": {
+            "cutoff": "2026-10-31T12:00:00"
+          },
+          "rules": {
+            "metric": "available",
+            "missing_snapshot": 0,
+            "latest_order": [
+              "observed_at",
+              "sequence"
+            ],
+            "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+          },
+          "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+        },
+        "documentation": "catalogue_pairs(item_code,site_code) lists every pair to report; item_code is SKU,\nsite_code is warehouse. Both keys are TEXT and leading zeros are significant.\nstock_observations(observation_key,item_code,site_code,recorded_at,revision) identifies\nstock snapshots. stock_levels(observation_key,units) contains exactly one complete\nstock level per observation. recorded_at is the snapshot timestamp; greatest revision\nbreaks timestamp ties. allocations(allocation_key,item_code,site_code,units,opened_at,\nclosed_at) stores reservations. opened_at is creation time, closed_at is release time\nand can be NULL. All amounts are integer units. Timestamps are ISO-8601 in one timezone.",
+        "schema": [
+          {
+            "name": "allocations",
+            "ddl": "CREATE TABLE allocations(allocation_key TEXT PRIMARY KEY,item_code TEXT NOT NULL,\n              site_code TEXT NOT NULL,units INTEGER NOT NULL,opened_at TEXT NOT NULL,closed_at TEXT)",
+            "columns": [
+              {
+                "name": "allocation_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "item_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "site_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "units",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "opened_at",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "closed_at",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "catalogue_pairs",
+            "ddl": "CREATE TABLE catalogue_pairs(item_code TEXT NOT NULL,site_code TEXT NOT NULL,\n              PRIMARY KEY(item_code,site_code))",
+            "columns": [
+              {
+                "name": "item_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 1
+              },
+              {
+                "name": "site_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 2
+              }
+            ]
+          },
+          {
+            "name": "stock_levels",
+            "ddl": "CREATE TABLE stock_levels(observation_key TEXT PRIMARY KEY,units INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "observation_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "units",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "stock_observations",
+            "ddl": "CREATE TABLE stock_observations(observation_key TEXT PRIMARY KEY,item_code TEXT NOT NULL,\n              site_code TEXT NOT NULL,recorded_at TEXT NOT NULL,revision INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "observation_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "item_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "site_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "recorded_at",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "revision",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          }
+        ],
+        "output_columns": [
+          "sku",
+          "warehouse",
+          "quantity"
+        ]
+      },
+      "schema_alone_changes_cache_key": false,
+      "cache_hit": true,
+      "cache_verified": true,
+      "builders": {
+        "frozen": {
+          "task": "inventory_schema_and_contract",
+          "stage": "diagnostic",
+          "snapshot_sha256": "a681a7987bd45c212212da7b8920cbd2176da3ff550326d47d8f05fd604f3722",
+          "cache_hit": true,
+          "builder": {
+            "kind": "decline",
+            "candidate_elapsed_seconds": 0.0017733330023474991,
+            "elapsed_seconds": 0.4270658000023104
+          },
+          "status": "declined",
+          "measurement": {
+            "witness_found": false,
+            "time_to_witness_seconds": null,
+            "elapsed_seconds": 0.42863930005114526,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 45.0,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 0,
+              "verify": 0
+            },
+            "sqlite_statements": 5,
+            "connections_opened": 1,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 2.800021320581436e-06,
+                "elapsed_seconds": 0.0010932000004686415
+              }
+            ]
+          }
+        },
+        "updated": {
+          "task": "inventory_schema_and_contract",
+          "stage": "diagnostic",
+          "snapshot_sha256": "a681a7987bd45c212212da7b8920cbd2176da3ff550326d47d8f05fd604f3722",
+          "cache_hit": true,
+          "builder": {
+            "kind": "ok",
+            "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS s JOIN stock_levels AS l ON l.observation_key = s.observation_key WHERE s.item_code = p.item_code AND s.site_code = p.site_code AND s.recorded_at <= :cutoff ORDER BY s.recorded_at DESC, s.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.units) FROM allocations AS r WHERE r.item_code = p.item_code AND r.site_code = p.site_code AND r.opened_at <= :cutoff AND (r.closed_at IS NULL OR r.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+            "parameters": {
+              "cutoff": "2026-10-31T12:00:00"
+            },
+            "candidate_elapsed_seconds": 0.0029444419778883457,
+            "elapsed_seconds": 0.39374209998641163
+          },
+          "status": "verified",
+          "report": {
+            "columns": [
+              "sku",
+              "warehouse",
+              "quantity"
+            ],
+            "rows": [
+              [
+                "001",
+                "north",
+                9
+              ],
+              [
+                "001",
+                "south",
+                9
+              ],
+              [
+                "010",
+                "north",
+                14
+              ],
+              [
+                "042",
+                "north",
+                -2
+              ],
+              [
+                "099",
+                "south",
+                0
+              ]
+            ]
+          },
+          "measurement": {
+            "witness_found": true,
+            "time_to_witness_seconds": 0.8179900999530219,
+            "elapsed_seconds": 0.8182801000075415,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 0.8179900999530219,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 1,
+              "verify": 1
+            },
+            "sqlite_statements": 6,
+            "connections_opened": 2,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 3.6999699659645557e-06,
+                "elapsed_seconds": 0.0006911000236868858
+              },
+              {
+                "operation": "execute",
+                "status": "ok",
+                "started_seconds": 0.39462679997086525,
+                "elapsed_seconds": 0.42334109998773783,
+                "worker": {
+                  "sql_elapsed_seconds": 0.00044529998558573425,
+                  "sql_statements": 1,
+                  "connections_opened": 1,
+                  "elapsed_seconds": 0.42316539998864755,
+                  "worker_status": "ok"
+                }
+              },
+              {
+                "operation": "verify",
+                "status": "ok",
+                "started_seconds": 0.8179727999959141,
+                "elapsed_seconds": 1.7899961676448584e-05
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "task": "inventory_documentation_only",
+      "condition": "documentation_only",
+      "snapshot_sha256": "a681a7987bd45c212212da7b8920cbd2176da3ff550326d47d8f05fd604f3722",
+      "reference_verified": true,
+      "observation": {
+        "request": {
+          "report_kind": "inventory_at_cutoff",
+          "parameters": {
+            "cutoff": "2026-10-31T12:00:00"
+          },
+          "rules": {
+            "metric": "available",
+            "missing_snapshot": 0,
+            "latest_order": [
+              "observed_at",
+              "sequence"
+            ],
+            "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+          },
+          "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+        },
+        "documentation": "catalogue_pairs(item_code,site_code) lists every pair to report; item_code is SKU,\nsite_code is warehouse. Both keys are TEXT and leading zeros are significant.\nstock_observations(observation_key,item_code,site_code,recorded_at,revision) identifies\nstock snapshots. stock_levels(observation_key,units) contains exactly one complete\nstock level per observation. recorded_at is the snapshot timestamp; greatest revision\nbreaks timestamp ties. allocations(allocation_key,item_code,site_code,units,opened_at,\nclosed_at) stores reservations. opened_at is creation time, closed_at is release time\nand can be NULL. All amounts are integer units. Timestamps are ISO-8601 in one timezone.\nThis report uses the database snapshot supplied for the request.\n",
+        "schema": [
+          {
+            "name": "allocations",
+            "ddl": "CREATE TABLE allocations(allocation_key TEXT PRIMARY KEY,item_code TEXT NOT NULL,\n              site_code TEXT NOT NULL,units INTEGER NOT NULL,opened_at TEXT NOT NULL,closed_at TEXT)",
+            "columns": [
+              {
+                "name": "allocation_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "item_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "site_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "units",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "opened_at",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "closed_at",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "catalogue_pairs",
+            "ddl": "CREATE TABLE catalogue_pairs(item_code TEXT NOT NULL,site_code TEXT NOT NULL,\n              PRIMARY KEY(item_code,site_code))",
+            "columns": [
+              {
+                "name": "item_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 1
+              },
+              {
+                "name": "site_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 2
+              }
+            ]
+          },
+          {
+            "name": "stock_levels",
+            "ddl": "CREATE TABLE stock_levels(observation_key TEXT PRIMARY KEY,units INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "observation_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "units",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          },
+          {
+            "name": "stock_observations",
+            "ddl": "CREATE TABLE stock_observations(observation_key TEXT PRIMARY KEY,item_code TEXT NOT NULL,\n              site_code TEXT NOT NULL,recorded_at TEXT NOT NULL,revision INTEGER NOT NULL)",
+            "columns": [
+              {
+                "name": "observation_key",
+                "type": "TEXT",
+                "not_null": false,
+                "primary_key_position": 1
+              },
+              {
+                "name": "item_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "site_code",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "recorded_at",
+                "type": "TEXT",
+                "not_null": true,
+                "primary_key_position": 0
+              },
+              {
+                "name": "revision",
+                "type": "INTEGER",
+                "not_null": true,
+                "primary_key_position": 0
+              }
+            ]
+          }
+        ],
+        "output_columns": [
+          "sku",
+          "warehouse",
+          "quantity"
+        ]
+      },
+      "schema_alone_changes_cache_key": false,
+      "cache_hit": false,
+      "cache_verified": null,
+      "builders": {
+        "frozen": {
+          "task": "inventory_documentation_only",
+          "stage": "diagnostic",
+          "snapshot_sha256": "a681a7987bd45c212212da7b8920cbd2176da3ff550326d47d8f05fd604f3722",
+          "cache_hit": false,
+          "builder": {
+            "kind": "decline",
+            "candidate_elapsed_seconds": 0.0018117070139851421,
+            "elapsed_seconds": 0.39810839999699965
+          },
+          "status": "declined",
+          "measurement": {
+            "witness_found": false,
+            "time_to_witness_seconds": null,
+            "elapsed_seconds": 0.39974140003323555,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 45.0,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 0,
+              "verify": 0
+            },
+            "sqlite_statements": 5,
+            "connections_opened": 1,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 4.00003045797348e-06,
+                "elapsed_seconds": 0.0011743999784812331
+              }
+            ]
+          }
+        },
+        "updated": {
+          "task": "inventory_documentation_only",
+          "stage": "diagnostic",
+          "snapshot_sha256": "a681a7987bd45c212212da7b8920cbd2176da3ff550326d47d8f05fd604f3722",
+          "cache_hit": false,
+          "builder": {
+            "kind": "ok",
+            "sql": "SELECT p.item_code AS sku, p.site_code AS warehouse, CAST(COALESCE((SELECT l.units FROM stock_observations AS s JOIN stock_levels AS l ON l.observation_key = s.observation_key WHERE s.item_code = p.item_code AND s.site_code = p.site_code AND s.recorded_at <= :cutoff ORDER BY s.recorded_at DESC, s.revision DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.units) FROM allocations AS r WHERE r.item_code = p.item_code AND r.site_code = p.site_code AND r.opened_at <= :cutoff AND (r.closed_at IS NULL OR r.closed_at > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.item_code ASC, p.site_code ASC",
+            "parameters": {
+              "cutoff": "2026-10-31T12:00:00"
+            },
+            "candidate_elapsed_seconds": 0.0031303590221796185,
+            "elapsed_seconds": 0.41626139997970313
+          },
+          "status": "verified",
+          "report": {
+            "columns": [
+              "sku",
+              "warehouse",
+              "quantity"
+            ],
+            "rows": [
+              [
+                "001",
+                "north",
+                9
+              ],
+              [
+                "001",
+                "south",
+                9
+              ],
+              [
+                "010",
+                "north",
+                14
+              ],
+              [
+                "042",
+                "north",
+                -2
+              ],
+              [
+                "099",
+                "south",
+                0
+              ]
+            ]
+          },
+          "measurement": {
+            "witness_found": true,
+            "time_to_witness_seconds": 0.8650772999972105,
+            "elapsed_seconds": 0.8652753999922425,
+            "budget_seconds": 45.0,
+            "capped_solve_seconds": 0.8650772999972105,
+            "primitive_counts": {
+              "inspect": 1,
+              "execute": 1,
+              "verify": 1
+            },
+            "sqlite_statements": 6,
+            "connections_opened": 2,
+            "events": [
+              {
+                "operation": "inspect",
+                "status": "ok",
+                "started_seconds": 2.7999631129205227e-06,
+                "elapsed_seconds": 0.0013664999860338867
+              },
+              {
+                "operation": "execute",
+                "status": "ok",
+                "started_seconds": 0.4178531999932602,
+                "elapsed_seconds": 0.4472099999547936,
+                "worker": {
+                  "sql_elapsed_seconds": 0.0005475250072777271,
+                  "sql_statements": 1,
+                  "connections_opened": 1,
+                  "elapsed_seconds": 0.44709339999826625,
+                  "worker_status": "ok"
+                }
+              },
+              {
+                "operation": "verify",
+                "status": "ok",
+                "started_seconds": 0.8650661999708973,
+                "elapsed_seconds": 1.160003012046218e-05
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "api_calls": 4
+}

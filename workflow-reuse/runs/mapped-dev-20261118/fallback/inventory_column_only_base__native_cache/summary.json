@@ -1,0 +1,111 @@
+{
+  "witness_found": true,
+  "time_to_witness_seconds": 3.268587100028526,
+  "elapsed_seconds": 3.270856300019659,
+  "budget_seconds": 180.0,
+  "capped_solve_seconds": 3.268587100028526,
+  "primitive_counts": {
+    "inspect": 1,
+    "execute": 1,
+    "verify": 1
+  },
+  "sqlite_statements": 6,
+  "connections_opened": 2,
+  "events": [
+    {
+      "operation": "inspect",
+      "status": "ok",
+      "started_seconds": 9.000010322779417e-06,
+      "elapsed_seconds": 0.0013476000167429447
+    },
+    {
+      "operation": "execute",
+      "status": "ok",
+      "started_seconds": 2.801968800020404,
+      "elapsed_seconds": 0.4665969999623485,
+      "worker": {
+        "sql_elapsed_seconds": 0.0004301109875086695,
+        "sql_statements": 1,
+        "connections_opened": 1,
+        "elapsed_seconds": 0.46634990000166,
+        "worker_status": "ok"
+      }
+    },
+    {
+      "operation": "verify",
+      "status": "ok",
+      "started_seconds": 3.268570800020825,
+      "elapsed_seconds": 1.7099955584853888e-05
+    }
+  ],
+  "task_id": "inventory_column_only_base",
+  "report_kind": "inventory_at_cutoff",
+  "snapshot_sha256": "3625650b5a353e1f63be1f4c74fd382c513b2c9e30791e42aa5ea5014c6e952d",
+  "history_examples": 3,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "verified",
+      "transport": {
+        "api_request_attempts": 1,
+        "usage": null,
+        "started_at_utc": "2026-11-18T17:42:58.987733+00:00",
+        "http_status": 200,
+        "request_id": "req_5a15925733bd4c80b65f956534ac3b8b",
+        "transport_status": "response_received",
+        "wall_seconds": 2.7969999999622814,
+        "finished_at_utc": "2026-11-18T17:43:01.782539+00:00",
+        "call_elapsed_seconds": 2.7969999999622814,
+        "requested_timeout_seconds": 80.0
+      },
+      "metadata": {
+        "id": "resp_02092b9d92a03b85016afde3a8506087d09fbf5aeff3ce74ef",
+        "model": "gpt-6.1-sol",
+        "status": "completed",
+        "usage": {
+          "input_tokens": 4175,
+          "input_tokens_details": {
+            "cache_write_tokens": 4172,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 4172
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 114,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 4289
+        },
+        "incomplete_details": null,
+        "error": null,
+        "created_at": 1795023784,
+        "refusals": []
+      },
+      "usage": {
+        "input_tokens": 4175,
+        "input_tokens_details": {
+          "cache_write_tokens": 4172,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 4172
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 114,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 4289
+      },
+      "query": {
+        "sql": "SELECT p.product_ref AS sku, p.location_ref AS warehouse, CAST(COALESCE((SELECT l.level_amount FROM stock_observations AS o JOIN stock_levels AS l ON l.count_ref = o.count_ref WHERE o.product_ref = p.product_ref AND o.location_ref = p.location_ref AND o.count_time <= :cutoff ORDER BY o.count_time DESC, o.count_rank DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.product_ref ASC, p.location_ref ASC",
+        "parameters": {
+          "cutoff": "2026-10-31T12:00:00"
+        }
+      }
+    }
+  ],
+  "fatal_infrastructure_or_api": false
+}

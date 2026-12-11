@@ -1,0 +1,77 @@
+{
+  "enrollment": [
+    "revenue_new_schema",
+    "inventory_new_schema",
+    "revenue_new_representation",
+    "inventory_new_representation"
+  ],
+  "tested_after_freeze": [
+    "revenue_new_schema_fresh",
+    "inventory_new_schema_fresh",
+    "revenue_schema_and_contract",
+    "inventory_schema_and_contract",
+    "revenue_representation_and_contract",
+    "inventory_representation_and_contract"
+  ],
+  "preservation_checks": [
+    "revenue_new_contract",
+    "inventory_new_contract"
+  ],
+  "sources_sha256": {
+    "builder_worker.py": "8f408b72edff12243cc357f90b69542825419508755b44e50f72c23c423090f8",
+    "calibrate.py": "6782975661536a2dc7455e56c22f013e324c99226b779b19bd1058ffa88538e0",
+    "dynamic_sql.py": "20b0a18c5fa89e2d83c76c8c2ca264d7d6f9bd7ba524b89935a725b1b2db35b5",
+    "engine.py": "252ec86887c6c05a15ae31f55c65089088ec2a56039bc78c138ea84e29fcc711",
+    "fixtures.py": "8032f81f2ef1f213feac746b161e3a709597e12d58bbfeb8c0e6768e567ba592",
+    "isolated_builder.py": "91c6979ca2fc66b84cc4cf6052da4a0d51baf88c33a580a79e2f7dd734857a8d",
+    "isolated_sql.py": "8a901a6496967498d7c87559aa15c9d1cd8ff0ac2beb975a3bc34a8c8f68f65e",
+    "reference_queries.py": "4445bb57146afcab3cca848e68888d564d6fd8cfa9e77d9a68907b0eafff6819",
+    "run_builder_pilot.py": "68575d8e319c7b10de9d0e63ccadb4d1b0f417ded51460cbc2f9bb5ddf2ff4c6",
+    "run_dynamic_pilot.py": "c9f78825299a4b379a4eb61f919805be3f41a2509faef6be7a66f0d2da3f3aca",
+    "run_update_pilot.py": "5572b4d6d35989e5f5e4e4de3bd429510b6d413930f01ffc148be41cb3f80011",
+    "sqlite_worker.py": "e6cf7265fd0fdcfcda4f36335b65bfcdf4b380c047100c50fc4062d852c7c34d",
+    "synthesize_builder.py": "27d900d79c8c516987613e0cfa77da429ee9b3d9151705c77e88f0ec312e8975",
+    "synthesize_update.py": "160db11e53263c6348f918d78484373c8e839b21d69c83af67b0bedb40d6fa49",
+    "test_engine.py": "d0d6561934741a9cfcab3e7cc5f4e13f4de15e28aecd5fe155319a4d6c5ad84e",
+    "run_solver_once.py": "312b51a5b0adb5ab5d8d4fb9d04ae6c45e43ea4f6583d98b2bd5b83bcf4f42c5"
+  },
+  "arm_order": {
+    "revenue_new_schema_fresh": [
+      "cache",
+      "updated",
+      "frozen"
+    ],
+    "inventory_new_schema_fresh": [
+      "updated",
+      "frozen",
+      "cache"
+    ],
+    "revenue_schema_and_contract": [
+      "frozen",
+      "updated",
+      "cache"
+    ],
+    "inventory_schema_and_contract": [
+      "cache",
+      "updated",
+      "frozen"
+    ],
+    "revenue_representation_and_contract": [
+      "frozen",
+      "cache",
+      "updated"
+    ],
+    "inventory_representation_and_contract": [
+      "updated",
+      "cache",
+      "frozen"
+    ]
+  },
+  "incumbent_sha256": "178cd41b30e8d3b1a0b97201060a5b3a5186791d99928261b4f7cda8b99a5c85",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "task_budget_seconds": 180.0,
+  "initial_program_seconds_from_step_3": 15.072186700010207,
+  "mode": "execute",
+  "worker_image": "sha256:beb1087c938540d469543218cd47ce157bb49c6f6198fcb3821e675a5cd24b8d"
+}

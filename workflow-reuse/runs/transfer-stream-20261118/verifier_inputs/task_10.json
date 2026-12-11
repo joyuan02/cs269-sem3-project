@@ -1,0 +1,71 @@
+{
+  "request": {
+    "report_kind": "net_customer_revenue",
+    "parameters": {
+      "start": "2029-11-28T11:42:22",
+      "end": "2029-12-02T11:42:22"
+    },
+    "rules": {
+      "paid_state": "paid",
+      "refund_state": "succeeded",
+      "refund_time": "all_successful",
+      "include_zero_customers": true
+    },
+    "description": "For every listed customer, sum gross amounts of paid orders with start <= order timestamp < end, then subtract eligible successful refunds of only those orders. all_successful includes refunds regardless of time; before_report_end includes only refunds with refund timestamp < end. Do not count pending orders or refunds. Return customer_id (TEXT) and net_cents (INTEGER), including zero customers, sorted ascending by customer_id. Do not clamp negative amounts."
+  },
+  "documentation": "accounts(field_fb56d2455e,field_80138a87ff) lists every customer. field_fb56d2455e is the customer ID.\nsales(field_fd5187829c,field_fb56d2455e,field_5aaa896483,field_85873b9127) contains one row per order.\nsale_totals(field_fd5187829c,field_f8b6906873) contains exactly one gross order amount per sale in integer\nUSD minor units. reimbursements(field_7d58ae8391,field_fd5187829c,field_cf97e421d2,field_fc3329d0e5,field_f8b6906873)\ncontains one row per refund in integer USD minor units; several refunds can refer to\none sale. field_5aaa896483 is the order state, field_cf97e421d2 the refund state, field_85873b9127\nthe order timestamp, and field_fc3329d0e5 the refund timestamp. IDs are text. All timestamps\nuse ISO-8601 in the same timezone.",
+  "output_columns": [
+    "customer_id",
+    "net_cents"
+  ],
+  "expected_rows": [
+    [
+      "00264505",
+      15962
+    ],
+    [
+      "0126339",
+      6455
+    ],
+    [
+      "0199278",
+      58735
+    ],
+    [
+      "0218397",
+      230124
+    ],
+    [
+      "0274683",
+      -9469
+    ],
+    [
+      "0281298",
+      146825
+    ],
+    [
+      "0305250",
+      0
+    ],
+    [
+      "0432717",
+      0
+    ],
+    [
+      "0479908",
+      0
+    ],
+    [
+      "0641791",
+      127774
+    ],
+    [
+      "0869770",
+      65711
+    ],
+    [
+      "264505",
+      6741
+    ]
+  ]
+}

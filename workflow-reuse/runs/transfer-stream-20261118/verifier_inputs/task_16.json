@@ -1,0 +1,126 @@
+{
+  "request": {
+    "report_kind": "inventory_at_cutoff",
+    "parameters": {
+      "cutoff": "2028-12-25T04:28:15"
+    },
+    "rules": {
+      "metric": "available",
+      "missing_snapshot": 0,
+      "latest_order": [
+        "observed_at",
+        "sequence"
+      ],
+      "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+    },
+    "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+  },
+  "documentation": "catalogue_pairs(field_90dc554a30,field_6e72ecb42f) lists every pair to report; field_90dc554a30 is SKU,\nfield_6e72ecb42f is warehouse. Both keys are TEXT and leading zeros are significant.\nstock_observations(field_948109347a,field_90dc554a30,field_6e72ecb42f,field_2d4730c135,field_977bd1a238) identifies\nstock snapshots. stock_levels(field_948109347a,field_01fa18d752) contains exactly one complete\nstock level per observation. field_2d4730c135 is the snapshot timestamp; greatest field_977bd1a238\nbreaks timestamp ties. allocations(field_c49d774f27,field_90dc554a30,field_6e72ecb42f,field_01fa18d752,field_d917c3dc6b,\nfield_d08c058775) stores reservations. field_d917c3dc6b is creation time, field_d08c058775 is release time\nand can be NULL. All amounts are integer units. Timestamps are ISO-8601 in one timezone.",
+  "output_columns": [
+    "sku",
+    "warehouse",
+    "quantity"
+  ],
+  "expected_rows": [
+    [
+      "00576584",
+      "depot-39",
+      202
+    ],
+    [
+      "00576584",
+      "depot-43",
+      3
+    ],
+    [
+      "0181617",
+      "depot-43",
+      121
+    ],
+    [
+      "0212126",
+      "depot-39",
+      0
+    ],
+    [
+      "0212126",
+      "depot-43",
+      87
+    ],
+    [
+      "0226221",
+      "depot-39",
+      73
+    ],
+    [
+      "0226221",
+      "depot-43",
+      17
+    ],
+    [
+      "0262451",
+      "depot-39",
+      170
+    ],
+    [
+      "0262451",
+      "depot-43",
+      191
+    ],
+    [
+      "0270030",
+      "depot-43",
+      -33
+    ],
+    [
+      "0396405",
+      "depot-39",
+      151
+    ],
+    [
+      "0396405",
+      "depot-43",
+      14
+    ],
+    [
+      "0493064",
+      "depot-39",
+      168
+    ],
+    [
+      "0493064",
+      "depot-43",
+      181
+    ],
+    [
+      "0799835",
+      "depot-39",
+      -21
+    ],
+    [
+      "0799835",
+      "depot-43",
+      108
+    ],
+    [
+      "0802923",
+      "depot-39",
+      0
+    ],
+    [
+      "0869592",
+      "depot-39",
+      -30
+    ],
+    [
+      "0883452",
+      "depot-43",
+      225
+    ],
+    [
+      "576584",
+      "depot-43",
+      -11
+    ]
+  ]
+}

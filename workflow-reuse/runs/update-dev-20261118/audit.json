@@ -1,0 +1,44 @@
+{
+  "api_calls": 13,
+  "tokens": 55985,
+  "input_provenance_verified": true,
+  "frozen_source_hashes_verified": true,
+  "matched_fallback_prompts_verified": true,
+  "cache_retest": [
+    {
+      "case": "revenue_schema_and_contract",
+      "stale_base_rule_query_rejected": true,
+      "new_bound_parameters": {
+        "start": "2026-10-01T00:00:00",
+        "end": "2026-10-20T00:00:00"
+      },
+      "warmed_cache_changed_parameter_verified": true
+    },
+    {
+      "case": "inventory_schema_and_contract",
+      "stale_base_rule_query_rejected": true,
+      "new_bound_parameters": {
+        "cutoff": "2026-10-31T11:59:59"
+      },
+      "warmed_cache_changed_parameter_verified": true
+    },
+    {
+      "case": "revenue_representation_and_contract",
+      "stale_base_rule_query_rejected": true,
+      "new_bound_parameters": {
+        "start": "2026-10-01T00:00:00",
+        "end": "2026-10-20T00:00:00"
+      },
+      "warmed_cache_changed_parameter_verified": true
+    },
+    {
+      "case": "inventory_representation_and_contract",
+      "stale_base_rule_query_rejected": true,
+      "new_bound_parameters": {
+        "cutoff": "2026-10-31T11:59:59"
+      },
+      "warmed_cache_changed_parameter_verified": true
+    }
+  ],
+  "shared_enrollment_witness_seconds": 15.753613200038671
+}

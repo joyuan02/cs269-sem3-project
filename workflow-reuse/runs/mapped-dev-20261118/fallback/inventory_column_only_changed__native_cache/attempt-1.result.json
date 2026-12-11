@@ -1,0 +1,63 @@
+{
+  "attempt": 1,
+  "status": "verified",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-11-18T17:43:02.266355+00:00",
+    "http_status": 200,
+    "request_id": "req_e658ec3071fd4de7b84c611b340c043d",
+    "transport_status": "response_received",
+    "wall_seconds": 3.844000000040978,
+    "finished_at_utc": "2026-11-18T17:43:06.109636+00:00",
+    "call_elapsed_seconds": 3.844000000040978,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_0818ef03b8d094b0016afde3abbc9487d092c804aa54789d11",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 5288,
+      "input_tokens_details": {
+        "cache_write_tokens": 5285,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 5285
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 175,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 5463
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1795023787,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 5288,
+    "input_tokens_details": {
+      "cache_write_tokens": 5285,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 5285
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 175,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 5463
+  },
+  "query": {
+    "sql": "SELECT p.product_ref AS sku, p.location_ref AS warehouse, CAST(COALESCE((SELECT l.level_amount FROM stock_observations AS o JOIN stock_levels AS l ON l.count_ref = o.count_ref WHERE o.product_ref = p.product_ref AND o.location_ref = p.location_ref AND o.count_time <= :cutoff ORDER BY o.count_time DESC, o.count_rank DESC LIMIT 1), 0) - COALESCE((SELECT SUM(a.level_amount) FROM allocations AS a WHERE a.product_ref = p.product_ref AND a.location_ref = p.location_ref AND a.hold_start <= :cutoff AND (a.hold_end IS NULL OR a.hold_end > :cutoff)), 0) AS INTEGER) AS quantity FROM catalogue_pairs AS p ORDER BY p.product_ref ASC, p.location_ref ASC",
+    "parameters": {
+      "cutoff": "2026-10-31T12:00:00"
+    }
+  }
+}

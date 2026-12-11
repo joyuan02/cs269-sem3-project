@@ -1,0 +1,2838 @@
+{
+  "status": "completed",
+  "rows": [
+    {
+      "case": "task_01",
+      "family": "revenue",
+      "rule": "changed",
+      "rename_kind": "v3",
+      "arm": "initial",
+      "route": "dynamic",
+      "verified": true,
+      "hit": false,
+      "map_hit": false,
+      "mapping": {
+        "tables": {
+          "clients": "clients",
+          "credit_notes": "credit_notes",
+          "invoices": "invoices"
+        },
+        "columns": {
+          "clients": {
+            "client_key": "client_key",
+            "label": "label"
+          },
+          "credit_notes": {
+            "credit_key": "credit_key",
+            "invoice_key": "invoice_key",
+            "state": "state",
+            "recorded_at": "recorded_at",
+            "amount_major": "amount_major"
+          },
+          "invoices": {
+            "invoice_key": "invoice_key",
+            "client_key": "client_key",
+            "payment_state": "payment_state",
+            "placed_at": "placed_at",
+            "gross_major": "gross_major"
+          }
+        }
+      },
+      "policy_context_key": "70a643d9676111ba105b9d48f94f506367c77ebcb474d5b8f557464a3dd2859a",
+      "errors": [
+        "builder_declined"
+      ],
+      "canonical_sql": "WITH refund_totals AS (\n  SELECT invoice_key,\n         SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+      "physical_sql": "WITH \"clients\" AS (SELECT \"clients\".\"client_key\" AS \"client_key\", \"clients\".\"label\" AS \"label\" FROM main.\"clients\"), \"credit_notes\" AS (SELECT \"credit_notes\".\"credit_key\" AS \"credit_key\", \"credit_notes\".\"invoice_key\" AS \"invoice_key\", \"credit_notes\".\"state\" AS \"state\", \"credit_notes\".\"recorded_at\" AS \"recorded_at\", \"credit_notes\".\"amount_major\" AS \"amount_major\" FROM main.\"credit_notes\"), \"invoices\" AS (SELECT \"invoices\".\"invoice_key\" AS \"invoice_key\", \"invoices\".\"client_key\" AS \"client_key\", \"invoices\".\"payment_state\" AS \"payment_state\", \"invoices\".\"placed_at\" AS \"placed_at\", \"invoices\".\"gross_major\" AS \"gross_major\" FROM main.\"invoices\"),  refund_totals AS (\n  SELECT invoice_key,\n         SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+      "parameters": {
+        "start": "2028-04-10T13:38:30",
+        "end": "2028-04-30T13:38:30"
+      },
+      "snapshot_sha256": "1a5a65fa67eb1d713b8c23b2919500dc58431bcc7cb57ec811119c22a81015ab",
+      "api_calls": 1,
+      "total_tokens": 4223,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 10.530013899959158,
+        "elapsed_seconds": 10.532870600000024,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 10.530013899959158,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 6.799993570894003e-06,
+            "elapsed_seconds": 0.0007364999619312584
+          },
+          {
+            "operation": "infer_and_check_mapping",
+            "status": "ok",
+            "started_seconds": 0.0008617999847047031,
+            "elapsed_seconds": 0.0003380000125616789
+          },
+          {
+            "operation": "build_query",
+            "status": "ok",
+            "started_seconds": 0.0012778000091202557,
+            "elapsed_seconds": 5.215280299948063
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 9.961913299979642,
+            "elapsed_seconds": 0.5680552999838255,
+            "worker": {
+              "sql_elapsed_seconds": 0.0009158719913102686,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5678490999853238,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 10.529977199970745,
+            "elapsed_seconds": 3.840000135824084e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 9.679998038336635e-05,
+      "fatal": false,
+      "index": 1,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "uncovered_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_01",
+      "family": "revenue",
+      "rule": "changed",
+      "rename_kind": "v3",
+      "arm": "updated",
+      "route": "builder",
+      "verified": true,
+      "hit": false,
+      "map_hit": false,
+      "mapping": {
+        "tables": {
+          "clients": "clients",
+          "credit_notes": "credit_notes",
+          "invoices": "invoices"
+        },
+        "columns": {
+          "clients": {
+            "client_key": "client_key",
+            "label": "label"
+          },
+          "credit_notes": {
+            "credit_key": "credit_key",
+            "invoice_key": "invoice_key",
+            "state": "state",
+            "recorded_at": "recorded_at",
+            "amount_major": "amount_major"
+          },
+          "invoices": {
+            "invoice_key": "invoice_key",
+            "client_key": "client_key",
+            "payment_state": "payment_state",
+            "placed_at": "placed_at",
+            "gross_major": "gross_major"
+          }
+        }
+      },
+      "policy_context_key": "70a643d9676111ba105b9d48f94f506367c77ebcb474d5b8f557464a3dd2859a",
+      "errors": [],
+      "canonical_sql": "WITH refund_totals AS (SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents FROM credit_notes WHERE state = 'succeeded' AND recorded_at < :end GROUP BY invoice_key), customer_totals AS (SELECT o.client_key, SUM(CAST(REPLACE(o.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents FROM invoices AS o LEFT JOIN refund_totals AS r ON r.invoice_key = o.invoice_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.client_key) SELECT c.client_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM clients AS c LEFT JOIN customer_totals AS t ON t.client_key = c.client_key ORDER BY c.client_key ASC",
+      "physical_sql": "WITH \"clients\" AS (SELECT \"clients\".\"client_key\" AS \"client_key\", \"clients\".\"label\" AS \"label\" FROM main.\"clients\"), \"credit_notes\" AS (SELECT \"credit_notes\".\"credit_key\" AS \"credit_key\", \"credit_notes\".\"invoice_key\" AS \"invoice_key\", \"credit_notes\".\"state\" AS \"state\", \"credit_notes\".\"recorded_at\" AS \"recorded_at\", \"credit_notes\".\"amount_major\" AS \"amount_major\" FROM main.\"credit_notes\"), \"invoices\" AS (SELECT \"invoices\".\"invoice_key\" AS \"invoice_key\", \"invoices\".\"client_key\" AS \"client_key\", \"invoices\".\"payment_state\" AS \"payment_state\", \"invoices\".\"placed_at\" AS \"placed_at\", \"invoices\".\"gross_major\" AS \"gross_major\" FROM main.\"invoices\"),  refund_totals AS (SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents FROM credit_notes WHERE state = 'succeeded' AND recorded_at < :end GROUP BY invoice_key), customer_totals AS (SELECT o.client_key, SUM(CAST(REPLACE(o.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents FROM invoices AS o LEFT JOIN refund_totals AS r ON r.invoice_key = o.invoice_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.client_key) SELECT c.client_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM clients AS c LEFT JOIN customer_totals AS t ON t.client_key = c.client_key ORDER BY c.client_key ASC",
+      "parameters": {
+        "start": "2028-04-10T13:38:30",
+        "end": "2028-04-30T13:38:30"
+      },
+      "snapshot_sha256": "1a5a65fa67eb1d713b8c23b2919500dc58431bcc7cb57ec811119c22a81015ab",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.9787891000160016,
+        "elapsed_seconds": 0.9787913999753073,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.9787891000160016,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 1.0200019460171461e-05,
+            "elapsed_seconds": 0.001242399972397834
+          },
+          {
+            "operation": "infer_and_check_mapping",
+            "status": "ok",
+            "started_seconds": 0.001353300001937896,
+            "elapsed_seconds": 0.0003386000171303749
+          },
+          {
+            "operation": "build_query",
+            "status": "ok",
+            "started_seconds": 0.0017564999870955944,
+            "elapsed_seconds": 0.44872960000066087
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.4506345000118017,
+            "elapsed_seconds": 0.5281237000017427,
+            "worker": {
+              "sql_elapsed_seconds": 0.0011833449825644493,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.527987600013148,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.978763599996455,
+            "elapsed_seconds": 2.6399968191981316e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.0001134999911300838,
+      "fatal": false,
+      "index": 1,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "uncovered_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_02",
+      "family": "revenue",
+      "rule": "changed",
+      "rename_kind": "v3",
+      "arm": "initial",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "clients": "clients",
+          "credit_notes": "credit_notes",
+          "invoices": "invoices"
+        },
+        "columns": {
+          "clients": {
+            "client_key": "client_key",
+            "label": "label"
+          },
+          "credit_notes": {
+            "credit_key": "credit_key",
+            "invoice_key": "invoice_key",
+            "state": "state",
+            "recorded_at": "recorded_at",
+            "amount_major": "amount_major"
+          },
+          "invoices": {
+            "invoice_key": "invoice_key",
+            "client_key": "client_key",
+            "payment_state": "payment_state",
+            "placed_at": "placed_at",
+            "gross_major": "gross_major"
+          }
+        }
+      },
+      "policy_context_key": "70a643d9676111ba105b9d48f94f506367c77ebcb474d5b8f557464a3dd2859a",
+      "errors": [],
+      "canonical_sql": "WITH refund_totals AS (\n  SELECT invoice_key,\n         SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+      "physical_sql": "WITH \"clients\" AS (SELECT \"clients\".\"client_key\" AS \"client_key\", \"clients\".\"label\" AS \"label\" FROM main.\"clients\"), \"credit_notes\" AS (SELECT \"credit_notes\".\"credit_key\" AS \"credit_key\", \"credit_notes\".\"invoice_key\" AS \"invoice_key\", \"credit_notes\".\"state\" AS \"state\", \"credit_notes\".\"recorded_at\" AS \"recorded_at\", \"credit_notes\".\"amount_major\" AS \"amount_major\" FROM main.\"credit_notes\"), \"invoices\" AS (SELECT \"invoices\".\"invoice_key\" AS \"invoice_key\", \"invoices\".\"client_key\" AS \"client_key\", \"invoices\".\"payment_state\" AS \"payment_state\", \"invoices\".\"placed_at\" AS \"placed_at\", \"invoices\".\"gross_major\" AS \"gross_major\" FROM main.\"invoices\"),  refund_totals AS (\n  SELECT invoice_key,\n         SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n    AND recorded_at < :end\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+      "parameters": {
+        "start": "2030-11-07T16:51:36",
+        "end": "2030-12-04T16:51:36"
+      },
+      "snapshot_sha256": "ea1b7dc4e344a5d3b3cb274e44664421154807547b730ee55e23aff63757eefe",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.5291108000092208,
+        "elapsed_seconds": 0.5291123000206426,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.5291108000092208,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 5.300040356814861e-06,
+            "elapsed_seconds": 0.0008073999779298902
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.001110800018068403,
+            "elapsed_seconds": 0.5279778999974951,
+            "worker": {
+              "sql_elapsed_seconds": 0.0006264419935178012,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5278638000017963,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.5290925999870524,
+            "elapsed_seconds": 1.8700025975704193e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 8.059997344389558e-05,
+      "fatal": false,
+      "index": 2,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "repeat",
+      "occurrence": 2
+    },
+    {
+      "case": "task_02",
+      "family": "revenue",
+      "rule": "changed",
+      "rename_kind": "v3",
+      "arm": "updated",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "clients": "clients",
+          "credit_notes": "credit_notes",
+          "invoices": "invoices"
+        },
+        "columns": {
+          "clients": {
+            "client_key": "client_key",
+            "label": "label"
+          },
+          "credit_notes": {
+            "credit_key": "credit_key",
+            "invoice_key": "invoice_key",
+            "state": "state",
+            "recorded_at": "recorded_at",
+            "amount_major": "amount_major"
+          },
+          "invoices": {
+            "invoice_key": "invoice_key",
+            "client_key": "client_key",
+            "payment_state": "payment_state",
+            "placed_at": "placed_at",
+            "gross_major": "gross_major"
+          }
+        }
+      },
+      "policy_context_key": "70a643d9676111ba105b9d48f94f506367c77ebcb474d5b8f557464a3dd2859a",
+      "errors": [],
+      "canonical_sql": "WITH refund_totals AS (SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents FROM credit_notes WHERE state = 'succeeded' AND recorded_at < :end GROUP BY invoice_key), customer_totals AS (SELECT o.client_key, SUM(CAST(REPLACE(o.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents FROM invoices AS o LEFT JOIN refund_totals AS r ON r.invoice_key = o.invoice_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.client_key) SELECT c.client_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM clients AS c LEFT JOIN customer_totals AS t ON t.client_key = c.client_key ORDER BY c.client_key ASC",
+      "physical_sql": "WITH \"clients\" AS (SELECT \"clients\".\"client_key\" AS \"client_key\", \"clients\".\"label\" AS \"label\" FROM main.\"clients\"), \"credit_notes\" AS (SELECT \"credit_notes\".\"credit_key\" AS \"credit_key\", \"credit_notes\".\"invoice_key\" AS \"invoice_key\", \"credit_notes\".\"state\" AS \"state\", \"credit_notes\".\"recorded_at\" AS \"recorded_at\", \"credit_notes\".\"amount_major\" AS \"amount_major\" FROM main.\"credit_notes\"), \"invoices\" AS (SELECT \"invoices\".\"invoice_key\" AS \"invoice_key\", \"invoices\".\"client_key\" AS \"client_key\", \"invoices\".\"payment_state\" AS \"payment_state\", \"invoices\".\"placed_at\" AS \"placed_at\", \"invoices\".\"gross_major\" AS \"gross_major\" FROM main.\"invoices\"),  refund_totals AS (SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents FROM credit_notes WHERE state = 'succeeded' AND recorded_at < :end GROUP BY invoice_key), customer_totals AS (SELECT o.client_key, SUM(CAST(REPLACE(o.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents FROM invoices AS o LEFT JOIN refund_totals AS r ON r.invoice_key = o.invoice_key WHERE o.payment_state = 'paid' AND o.placed_at >= :start AND o.placed_at < :end GROUP BY o.client_key) SELECT c.client_key AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM clients AS c LEFT JOIN customer_totals AS t ON t.client_key = c.client_key ORDER BY c.client_key ASC",
+      "parameters": {
+        "start": "2030-11-07T16:51:36",
+        "end": "2030-12-04T16:51:36"
+      },
+      "snapshot_sha256": "ea1b7dc4e344a5d3b3cb274e44664421154807547b730ee55e23aff63757eefe",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.501201500010211,
+        "elapsed_seconds": 0.5012029999634251,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.501201500010211,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 3.1999661587178707e-06,
+            "elapsed_seconds": 0.0006362000131048262
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.0008548999903723598,
+            "elapsed_seconds": 0.5003234000178054,
+            "worker": {
+              "sql_elapsed_seconds": 0.001043841999489814,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.500188700039871,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.5011818999773823,
+            "elapsed_seconds": 2.0200037397444248e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 8.85000335983932e-05,
+      "fatal": false,
+      "index": 2,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "repeat",
+      "occurrence": 2
+    },
+    {
+      "case": "task_03",
+      "family": "inventory",
+      "rule": "changed",
+      "rename_kind": "v3",
+      "arm": "updated",
+      "route": "builder",
+      "verified": true,
+      "hit": false,
+      "map_hit": false,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "stock_events": "stock_events",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "stock_events": {
+            "event_id": "event_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "event_at": "event_at",
+            "sequence": "sequence",
+            "delta_units": "delta_units"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"stock_events\" AS (SELECT \"stock_events\".\"event_id\" AS \"event_id\", \"stock_events\".\"sku\" AS \"sku\", \"stock_events\".\"warehouse\" AS \"warehouse\", \"stock_events\".\"event_at\" AS \"event_at\", \"stock_events\".\"sequence\" AS \"sequence\", \"stock_events\".\"delta_units\" AS \"delta_units\" FROM main.\"stock_events\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2029-12-22T09:01:20"
+      },
+      "snapshot_sha256": "0b8389460d1b6aa3ff02f858bd59b753c54ab454149e0c6130244d3fd364e784",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.9679896000307053,
+        "elapsed_seconds": 0.9679916000459343,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.9679896000307053,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 8.000002708286047e-06,
+            "elapsed_seconds": 0.000985099992249161
+          },
+          {
+            "operation": "infer_and_check_mapping",
+            "status": "ok",
+            "started_seconds": 0.0010909000411629677,
+            "elapsed_seconds": 0.00041089998558163643
+          },
+          {
+            "operation": "build_query",
+            "status": "ok",
+            "started_seconds": 0.0015804000431671739,
+            "elapsed_seconds": 0.46739700000034645
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.4690758000360802,
+            "elapsed_seconds": 0.49886990000959486,
+            "worker": {
+              "sql_elapsed_seconds": 0.0008185899932868779,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.4986884000245482,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.9679508000263013,
+            "elapsed_seconds": 3.950000973418355e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00011840002844110131,
+      "fatal": false,
+      "index": 3,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "uncovered_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_03",
+      "family": "inventory",
+      "rule": "changed",
+      "rename_kind": "v3",
+      "arm": "initial",
+      "route": "dynamic",
+      "verified": true,
+      "hit": false,
+      "map_hit": false,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "stock_events": "stock_events",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "stock_events": {
+            "event_id": "event_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "event_at": "event_at",
+            "sequence": "sequence",
+            "delta_units": "delta_units"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056",
+      "errors": [
+        "builder_declined"
+      ],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"stock_events\" AS (SELECT \"stock_events\".\"event_id\" AS \"event_id\", \"stock_events\".\"sku\" AS \"sku\", \"stock_events\".\"warehouse\" AS \"warehouse\", \"stock_events\".\"event_at\" AS \"event_at\", \"stock_events\".\"sequence\" AS \"sequence\", \"stock_events\".\"delta_units\" AS \"delta_units\" FROM main.\"stock_events\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2029-12-22T09:01:20"
+      },
+      "snapshot_sha256": "0b8389460d1b6aa3ff02f858bd59b753c54ab454149e0c6130244d3fd364e784",
+      "api_calls": 1,
+      "total_tokens": 4219,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 4.091747700003907,
+        "elapsed_seconds": 4.094665599986911,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 4.091747700003907,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 4.300032742321491e-06,
+            "elapsed_seconds": 0.0008293999708257616
+          },
+          {
+            "operation": "infer_and_check_mapping",
+            "status": "ok",
+            "started_seconds": 0.000979800010100007,
+            "elapsed_seconds": 0.00032400002237409353
+          },
+          {
+            "operation": "build_query",
+            "status": "ok",
+            "started_seconds": 0.0013697000104002655,
+            "elapsed_seconds": 0.43187590001616627
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 3.5694488000008278,
+            "elapsed_seconds": 0.5222581999842077,
+            "worker": {
+              "sql_elapsed_seconds": 0.0007689240155741572,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5219347999664024,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 4.0917144999839365,
+            "elapsed_seconds": 3.3800024539232254e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00014870002632960677,
+      "fatal": false,
+      "index": 3,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "uncovered_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_04",
+      "family": "revenue",
+      "rule": "base",
+      "rename_kind": "v2",
+      "arm": "updated",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": false,
+      "mapping": {
+        "tables": {
+          "accounts": "rel_eea5ae2aac",
+          "reimbursements": "rel_ca7cbff228",
+          "sale_totals": "rel_be9daa323d",
+          "sales": "rel_836cb69f34"
+        },
+        "columns": {
+          "accounts": {
+            "account_key": "account_key",
+            "display_name": "display_name"
+          },
+          "reimbursements": {
+            "refund_key": "refund_key",
+            "order_key": "order_key",
+            "refund_state": "refund_state",
+            "recorded_at": "recorded_at",
+            "cents": "cents"
+          },
+          "sale_totals": {
+            "order_key": "order_key",
+            "cents": "cents"
+          },
+          "sales": {
+            "order_key": "order_key",
+            "account_key": "account_key",
+            "payment_state": "payment_state",
+            "placed_at": "placed_at"
+          }
+        }
+      },
+      "policy_context_key": "4535713c3190e52ecf3fb1fa8ce25e9c73a5d7ed3bc9e20abb2a99cea1133168",
+      "errors": [],
+      "canonical_sql": "WITH refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_state = 'succeeded'\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT s.account_key, SUM(t.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.order_key = s.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = s.order_key\n  WHERE s.payment_state = 'paid'\n    AND s.placed_at >= :start\n    AND s.placed_at < :end\n  GROUP BY s.account_key\n)\nSELECT a.account_key AS customer_id, CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.account_key = a.account_key\nORDER BY a.account_key ASC",
+      "physical_sql": "WITH \"accounts\" AS (SELECT \"rel_eea5ae2aac\".\"account_key\" AS \"account_key\", \"rel_eea5ae2aac\".\"display_name\" AS \"display_name\" FROM main.\"rel_eea5ae2aac\"), \"reimbursements\" AS (SELECT \"rel_ca7cbff228\".\"refund_key\" AS \"refund_key\", \"rel_ca7cbff228\".\"order_key\" AS \"order_key\", \"rel_ca7cbff228\".\"refund_state\" AS \"refund_state\", \"rel_ca7cbff228\".\"recorded_at\" AS \"recorded_at\", \"rel_ca7cbff228\".\"cents\" AS \"cents\" FROM main.\"rel_ca7cbff228\"), \"sale_totals\" AS (SELECT \"rel_be9daa323d\".\"order_key\" AS \"order_key\", \"rel_be9daa323d\".\"cents\" AS \"cents\" FROM main.\"rel_be9daa323d\"), \"sales\" AS (SELECT \"rel_836cb69f34\".\"order_key\" AS \"order_key\", \"rel_836cb69f34\".\"account_key\" AS \"account_key\", \"rel_836cb69f34\".\"payment_state\" AS \"payment_state\", \"rel_836cb69f34\".\"placed_at\" AS \"placed_at\" FROM main.\"rel_836cb69f34\"),  refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_state = 'succeeded'\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT s.account_key, SUM(t.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.order_key = s.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = s.order_key\n  WHERE s.payment_state = 'paid'\n    AND s.placed_at >= :start\n    AND s.placed_at < :end\n  GROUP BY s.account_key\n)\nSELECT a.account_key AS customer_id, CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.account_key = a.account_key\nORDER BY a.account_key ASC",
+      "parameters": {
+        "start": "2029-06-10T12:34:21",
+        "end": "2029-07-13T12:34:21"
+      },
+      "snapshot_sha256": "45b2d0f2595591f585f8365e63e11dec879e9e4b60b18655fdfec35970aad996",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.46475959999952465,
+        "elapsed_seconds": 0.4647611000109464,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.46475959999952465,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 6,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 7.299997378140688e-06,
+            "elapsed_seconds": 0.0009243999957107008
+          },
+          {
+            "operation": "infer_and_check_mapping",
+            "status": "ok",
+            "started_seconds": 0.0010169000015594065,
+            "elapsed_seconds": 0.0010501000215299428
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.002243500028271228,
+            "elapsed_seconds": 0.4624953999882564,
+            "worker": {
+              "sql_elapsed_seconds": 0.001494345982791856,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.46236710000084713,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.4647427000454627,
+            "elapsed_seconds": 1.73999578692019e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 9.609997505322099e-05,
+      "fatal": false,
+      "index": 4,
+      "layout": "v2",
+      "rename": "table_only",
+      "bucket": "prefix_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_04",
+      "family": "revenue",
+      "rule": "base",
+      "rename_kind": "v2",
+      "arm": "initial",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": false,
+      "mapping": {
+        "tables": {
+          "accounts": "rel_eea5ae2aac",
+          "reimbursements": "rel_ca7cbff228",
+          "sale_totals": "rel_be9daa323d",
+          "sales": "rel_836cb69f34"
+        },
+        "columns": {
+          "accounts": {
+            "account_key": "account_key",
+            "display_name": "display_name"
+          },
+          "reimbursements": {
+            "refund_key": "refund_key",
+            "order_key": "order_key",
+            "refund_state": "refund_state",
+            "recorded_at": "recorded_at",
+            "cents": "cents"
+          },
+          "sale_totals": {
+            "order_key": "order_key",
+            "cents": "cents"
+          },
+          "sales": {
+            "order_key": "order_key",
+            "account_key": "account_key",
+            "payment_state": "payment_state",
+            "placed_at": "placed_at"
+          }
+        }
+      },
+      "policy_context_key": "4535713c3190e52ecf3fb1fa8ce25e9c73a5d7ed3bc9e20abb2a99cea1133168",
+      "errors": [],
+      "canonical_sql": "WITH refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_state = 'succeeded'\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT s.account_key, SUM(t.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.order_key = s.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = s.order_key\n  WHERE s.payment_state = 'paid'\n    AND s.placed_at >= :start\n    AND s.placed_at < :end\n  GROUP BY s.account_key\n)\nSELECT a.account_key AS customer_id, CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.account_key = a.account_key\nORDER BY a.account_key ASC",
+      "physical_sql": "WITH \"accounts\" AS (SELECT \"rel_eea5ae2aac\".\"account_key\" AS \"account_key\", \"rel_eea5ae2aac\".\"display_name\" AS \"display_name\" FROM main.\"rel_eea5ae2aac\"), \"reimbursements\" AS (SELECT \"rel_ca7cbff228\".\"refund_key\" AS \"refund_key\", \"rel_ca7cbff228\".\"order_key\" AS \"order_key\", \"rel_ca7cbff228\".\"refund_state\" AS \"refund_state\", \"rel_ca7cbff228\".\"recorded_at\" AS \"recorded_at\", \"rel_ca7cbff228\".\"cents\" AS \"cents\" FROM main.\"rel_ca7cbff228\"), \"sale_totals\" AS (SELECT \"rel_be9daa323d\".\"order_key\" AS \"order_key\", \"rel_be9daa323d\".\"cents\" AS \"cents\" FROM main.\"rel_be9daa323d\"), \"sales\" AS (SELECT \"rel_836cb69f34\".\"order_key\" AS \"order_key\", \"rel_836cb69f34\".\"account_key\" AS \"account_key\", \"rel_836cb69f34\".\"payment_state\" AS \"payment_state\", \"rel_836cb69f34\".\"placed_at\" AS \"placed_at\" FROM main.\"rel_836cb69f34\"),  refund_totals AS (\n  SELECT order_key, SUM(cents) AS refunded_cents\n  FROM reimbursements\n  WHERE refund_state = 'succeeded'\n  GROUP BY order_key\n), customer_totals AS (\n  SELECT s.account_key, SUM(t.cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM sales AS s\n  JOIN sale_totals AS t ON t.order_key = s.order_key\n  LEFT JOIN refund_totals AS r ON r.order_key = s.order_key\n  WHERE s.payment_state = 'paid'\n    AND s.placed_at >= :start\n    AND s.placed_at < :end\n  GROUP BY s.account_key\n)\nSELECT a.account_key AS customer_id, CAST(COALESCE(c.net_cents, 0) AS INTEGER) AS net_cents\nFROM accounts AS a\nLEFT JOIN customer_totals AS c ON c.account_key = a.account_key\nORDER BY a.account_key ASC",
+      "parameters": {
+        "start": "2029-06-10T12:34:21",
+        "end": "2029-07-13T12:34:21"
+      },
+      "snapshot_sha256": "45b2d0f2595591f585f8365e63e11dec879e9e4b60b18655fdfec35970aad996",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.48029569996288046,
+        "elapsed_seconds": 0.480297599977348,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.48029569996288046,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 6,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 3.7999707274138927e-06,
+            "elapsed_seconds": 0.0006664000102318823
+          },
+          {
+            "operation": "infer_and_check_mapping",
+            "status": "ok",
+            "started_seconds": 0.0007345000049099326,
+            "elapsed_seconds": 0.00033710000570863485
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.001270500011742115,
+            "elapsed_seconds": 0.4789971999707632,
+            "worker": {
+              "sql_elapsed_seconds": 0.0009961210016626865,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.47881950001465157,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.48027259996160865,
+            "elapsed_seconds": 2.3800006601959467e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00013749999925494194,
+      "fatal": false,
+      "index": 4,
+      "layout": "v2",
+      "rename": "table_only",
+      "bucket": "prefix_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_05",
+      "family": "inventory",
+      "rule": "base",
+      "rename_kind": "v1",
+      "arm": "initial",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": false,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "snapshots": "snapshots",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "snapshots": {
+            "snapshot_id": "snapshot_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "observed_at": "observed_at",
+            "sequence": "sequence",
+            "on_hand": "on_hand"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "6f5fa1cb525ecb37ccf6a57f4eed7f5277fd39ab26f17bf1828dfbbbb27de709",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"snapshots\" AS (SELECT \"snapshots\".\"snapshot_id\" AS \"snapshot_id\", \"snapshots\".\"sku\" AS \"sku\", \"snapshots\".\"warehouse\" AS \"warehouse\", \"snapshots\".\"observed_at\" AS \"observed_at\", \"snapshots\".\"sequence\" AS \"sequence\", \"snapshots\".\"on_hand\" AS \"on_hand\" FROM main.\"snapshots\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2030-06-04T01:12:55"
+      },
+      "snapshot_sha256": "5d7e03003ec77cff86a7bb89b2ad39c0e61df5d4204ef19b3d503f271249208c",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.5187257000361569,
+        "elapsed_seconds": 0.5187277000513859,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.5187257000361569,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 5.700043402612209e-06,
+            "elapsed_seconds": 0.0011100999545305967
+          },
+          {
+            "operation": "infer_and_check_mapping",
+            "status": "ok",
+            "started_seconds": 0.0011995999957434833,
+            "elapsed_seconds": 0.0003244000254198909
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.0016626000287942588,
+            "elapsed_seconds": 0.5170023000100628,
+            "worker": {
+              "sql_elapsed_seconds": 0.000771858001826331,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5168059000279754,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.5186696000164375,
+            "elapsed_seconds": 5.6800025049597025e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00010759994620457292,
+      "fatal": false,
+      "index": 5,
+      "layout": "v1",
+      "rename": "identity",
+      "bucket": "prefix_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_05",
+      "family": "inventory",
+      "rule": "base",
+      "rename_kind": "v1",
+      "arm": "updated",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": false,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "snapshots": "snapshots",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "snapshots": {
+            "snapshot_id": "snapshot_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "observed_at": "observed_at",
+            "sequence": "sequence",
+            "on_hand": "on_hand"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "6f5fa1cb525ecb37ccf6a57f4eed7f5277fd39ab26f17bf1828dfbbbb27de709",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"snapshots\" AS (SELECT \"snapshots\".\"snapshot_id\" AS \"snapshot_id\", \"snapshots\".\"sku\" AS \"sku\", \"snapshots\".\"warehouse\" AS \"warehouse\", \"snapshots\".\"observed_at\" AS \"observed_at\", \"snapshots\".\"sequence\" AS \"sequence\", \"snapshots\".\"on_hand\" AS \"on_hand\" FROM main.\"snapshots\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2030-06-04T01:12:55"
+      },
+      "snapshot_sha256": "5d7e03003ec77cff86a7bb89b2ad39c0e61df5d4204ef19b3d503f271249208c",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.49898279999615625,
+        "elapsed_seconds": 0.49898480001138523,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.49898279999615625,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 3.6999699659645557e-06,
+            "elapsed_seconds": 0.0006783000426366925
+          },
+          {
+            "operation": "infer_and_check_mapping",
+            "status": "ok",
+            "started_seconds": 0.00074819999281317,
+            "elapsed_seconds": 0.0002837000065483153
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.0011405000113882124,
+            "elapsed_seconds": 0.4977851999574341,
+            "worker": {
+              "sql_elapsed_seconds": 0.0007311550143640488,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.4976030000252649,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.49893030000384897,
+            "elapsed_seconds": 5.319999763742089e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.0001018000184558332,
+      "fatal": false,
+      "index": 5,
+      "layout": "v1",
+      "rename": "identity",
+      "bucket": "prefix_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_06",
+      "family": "inventory",
+      "rule": "changed",
+      "rename_kind": "v3",
+      "arm": "initial",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "stock_events": "stock_events",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "stock_events": {
+            "event_id": "event_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "event_at": "event_at",
+            "sequence": "sequence",
+            "delta_units": "delta_units"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"stock_events\" AS (SELECT \"stock_events\".\"event_id\" AS \"event_id\", \"stock_events\".\"sku\" AS \"sku\", \"stock_events\".\"warehouse\" AS \"warehouse\", \"stock_events\".\"event_at\" AS \"event_at\", \"stock_events\".\"sequence\" AS \"sequence\", \"stock_events\".\"delta_units\" AS \"delta_units\" FROM main.\"stock_events\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2027-01-08T16:00:13"
+      },
+      "snapshot_sha256": "d831de402dee55c11bca334456331c4c5566faf8cb83a47a1082a4ed2d780b03",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.5029645999893546,
+        "elapsed_seconds": 0.5029660000000149,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.5029645999893546,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 6.799993570894003e-06,
+            "elapsed_seconds": 0.0013128999853506684
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.0016204999992623925,
+            "elapsed_seconds": 0.5013105999678373,
+            "worker": {
+              "sql_elapsed_seconds": 0.0007306940096896142,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5011776000028476,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.5029350999975577,
+            "elapsed_seconds": 2.9999995604157448e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00012690003495663404,
+      "fatal": false,
+      "index": 6,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "repeat",
+      "occurrence": 2
+    },
+    {
+      "case": "task_06",
+      "family": "inventory",
+      "rule": "changed",
+      "rename_kind": "v3",
+      "arm": "updated",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "stock_events": "stock_events",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "stock_events": {
+            "event_id": "event_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "event_at": "event_at",
+            "sequence": "sequence",
+            "delta_units": "delta_units"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"stock_events\" AS (SELECT \"stock_events\".\"event_id\" AS \"event_id\", \"stock_events\".\"sku\" AS \"sku\", \"stock_events\".\"warehouse\" AS \"warehouse\", \"stock_events\".\"event_at\" AS \"event_at\", \"stock_events\".\"sequence\" AS \"sequence\", \"stock_events\".\"delta_units\" AS \"delta_units\" FROM main.\"stock_events\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2027-01-08T16:00:13"
+      },
+      "snapshot_sha256": "d831de402dee55c11bca334456331c4c5566faf8cb83a47a1082a4ed2d780b03",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.5142247999901883,
+        "elapsed_seconds": 0.514227400009986,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.5142247999901883,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 5.599984433501959e-06,
+            "elapsed_seconds": 0.0010974000324495137
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.0014504999853670597,
+            "elapsed_seconds": 0.5127192999934778,
+            "worker": {
+              "sql_elapsed_seconds": 0.000625048007350415,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5125129000516608,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.514175400021486,
+            "elapsed_seconds": 5.0399976316839457e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00013729999773204327,
+      "fatal": false,
+      "index": 6,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "repeat",
+      "occurrence": 2
+    },
+    {
+      "case": "task_07",
+      "family": "inventory",
+      "rule": "changed",
+      "rename_kind": "v1",
+      "arm": "initial",
+      "route": "builder",
+      "verified": true,
+      "hit": false,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "snapshots": "snapshots",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "snapshots": {
+            "snapshot_id": "snapshot_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "observed_at": "observed_at",
+            "sequence": "sequence",
+            "on_hand": "on_hand"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "f9647e34fa39c730f1849e68bee3e42c68e9bf713efa4cef7ce63b3144e2be25",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"snapshots\" AS (SELECT \"snapshots\".\"snapshot_id\" AS \"snapshot_id\", \"snapshots\".\"sku\" AS \"sku\", \"snapshots\".\"warehouse\" AS \"warehouse\", \"snapshots\".\"observed_at\" AS \"observed_at\", \"snapshots\".\"sequence\" AS \"sequence\", \"snapshots\".\"on_hand\" AS \"on_hand\" FROM main.\"snapshots\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2029-06-04T21:58:52"
+      },
+      "snapshot_sha256": "6e6cf2eaf61194e725152bbdb59d5533ad288c249d45c9a550cfbfa9990beef5",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 1.0495161000289954,
+        "elapsed_seconds": 1.04951780004194,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 1.0495161000289954,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 5.100038833916187e-06,
+            "elapsed_seconds": 0.0011890999739989638
+          },
+          {
+            "operation": "build_query",
+            "status": "ok",
+            "started_seconds": 0.001382300048135221,
+            "elapsed_seconds": 0.47586039995076135
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.4774298000265844,
+            "elapsed_seconds": 0.5720205000252463,
+            "worker": {
+              "sql_elapsed_seconds": 0.0008929500181693584,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5718203000142239,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 1.049455400032457,
+            "elapsed_seconds": 6.120000034570694e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00012739998055621982,
+      "fatal": false,
+      "index": 7,
+      "layout": "v1",
+      "rename": "identity",
+      "bucket": "uncovered_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_07",
+      "family": "inventory",
+      "rule": "changed",
+      "rename_kind": "v1",
+      "arm": "updated",
+      "route": "builder",
+      "verified": true,
+      "hit": false,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "snapshots": "snapshots",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "snapshots": {
+            "snapshot_id": "snapshot_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "observed_at": "observed_at",
+            "sequence": "sequence",
+            "on_hand": "on_hand"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "f9647e34fa39c730f1849e68bee3e42c68e9bf713efa4cef7ce63b3144e2be25",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"snapshots\" AS (SELECT \"snapshots\".\"snapshot_id\" AS \"snapshot_id\", \"snapshots\".\"sku\" AS \"sku\", \"snapshots\".\"warehouse\" AS \"warehouse\", \"snapshots\".\"observed_at\" AS \"observed_at\", \"snapshots\".\"sequence\" AS \"sequence\", \"snapshots\".\"on_hand\" AS \"on_hand\" FROM main.\"snapshots\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2029-06-04T21:58:52"
+      },
+      "snapshot_sha256": "6e6cf2eaf61194e725152bbdb59d5533ad288c249d45c9a550cfbfa9990beef5",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.9435962000279687,
+        "elapsed_seconds": 0.9435982000431977,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.9435962000279687,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 3.400025889277458e-06,
+            "elapsed_seconds": 0.0005751000135205686
+          },
+          {
+            "operation": "build_query",
+            "status": "ok",
+            "started_seconds": 0.0006730000022798777,
+            "elapsed_seconds": 0.4534456000546925
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.4543429000186734,
+            "elapsed_seconds": 0.48912789998576045,
+            "worker": {
+              "sql_elapsed_seconds": 0.0008864019764587283,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.4887902000336908,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.9434759000432678,
+            "elapsed_seconds": 0.00012099999003112316
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00011260004248470068,
+      "fatal": false,
+      "index": 7,
+      "layout": "v1",
+      "rename": "identity",
+      "bucket": "uncovered_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_08",
+      "family": "revenue",
+      "rule": "base",
+      "rename_kind": "v3",
+      "arm": "initial",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "clients": "clients",
+          "credit_notes": "credit_notes",
+          "invoices": "invoices"
+        },
+        "columns": {
+          "clients": {
+            "client_key": "client_key",
+            "label": "label"
+          },
+          "credit_notes": {
+            "credit_key": "credit_key",
+            "invoice_key": "invoice_key",
+            "state": "state",
+            "recorded_at": "recorded_at",
+            "amount_major": "amount_major"
+          },
+          "invoices": {
+            "invoice_key": "invoice_key",
+            "client_key": "client_key",
+            "payment_state": "payment_state",
+            "placed_at": "placed_at",
+            "gross_major": "gross_major"
+          }
+        }
+      },
+      "policy_context_key": "9392838b4e44aaaf7beedad9b88c432b77f6c1e0df16580bfc8b1c36794ccaa8",
+      "errors": [],
+      "canonical_sql": "WITH refund_totals AS (\n  SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+      "physical_sql": "WITH \"clients\" AS (SELECT \"clients\".\"client_key\" AS \"client_key\", \"clients\".\"label\" AS \"label\" FROM main.\"clients\"), \"credit_notes\" AS (SELECT \"credit_notes\".\"credit_key\" AS \"credit_key\", \"credit_notes\".\"invoice_key\" AS \"invoice_key\", \"credit_notes\".\"state\" AS \"state\", \"credit_notes\".\"recorded_at\" AS \"recorded_at\", \"credit_notes\".\"amount_major\" AS \"amount_major\" FROM main.\"credit_notes\"), \"invoices\" AS (SELECT \"invoices\".\"invoice_key\" AS \"invoice_key\", \"invoices\".\"client_key\" AS \"client_key\", \"invoices\".\"payment_state\" AS \"payment_state\", \"invoices\".\"placed_at\" AS \"placed_at\", \"invoices\".\"gross_major\" AS \"gross_major\" FROM main.\"invoices\"),  refund_totals AS (\n  SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+      "parameters": {
+        "start": "2027-12-26T15:32:16",
+        "end": "2028-01-28T15:32:16"
+      },
+      "snapshot_sha256": "6c7e44250db26690ac258d57358c78b4dd918a470e4b46988f169515e2e5d1c9",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.5035280000302009,
+        "elapsed_seconds": 0.5035295999841765,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.5035280000302009,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 5.399982910603285e-06,
+            "elapsed_seconds": 0.000716000038664788
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.0009763999842107296,
+            "elapsed_seconds": 0.5025329000200145,
+            "worker": {
+              "sql_elapsed_seconds": 0.001099140994483605,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5024072999949567,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.503513399977237,
+            "elapsed_seconds": 1.5099998563528061e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 9.009998757392168e-05,
+      "fatal": false,
+      "index": 8,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "prefix_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_08",
+      "family": "revenue",
+      "rule": "base",
+      "rename_kind": "v3",
+      "arm": "updated",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "clients": "clients",
+          "credit_notes": "credit_notes",
+          "invoices": "invoices"
+        },
+        "columns": {
+          "clients": {
+            "client_key": "client_key",
+            "label": "label"
+          },
+          "credit_notes": {
+            "credit_key": "credit_key",
+            "invoice_key": "invoice_key",
+            "state": "state",
+            "recorded_at": "recorded_at",
+            "amount_major": "amount_major"
+          },
+          "invoices": {
+            "invoice_key": "invoice_key",
+            "client_key": "client_key",
+            "payment_state": "payment_state",
+            "placed_at": "placed_at",
+            "gross_major": "gross_major"
+          }
+        }
+      },
+      "policy_context_key": "9392838b4e44aaaf7beedad9b88c432b77f6c1e0df16580bfc8b1c36794ccaa8",
+      "errors": [],
+      "canonical_sql": "WITH refund_totals AS (\n  SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+      "physical_sql": "WITH \"clients\" AS (SELECT \"clients\".\"client_key\" AS \"client_key\", \"clients\".\"label\" AS \"label\" FROM main.\"clients\"), \"credit_notes\" AS (SELECT \"credit_notes\".\"credit_key\" AS \"credit_key\", \"credit_notes\".\"invoice_key\" AS \"invoice_key\", \"credit_notes\".\"state\" AS \"state\", \"credit_notes\".\"recorded_at\" AS \"recorded_at\", \"credit_notes\".\"amount_major\" AS \"amount_major\" FROM main.\"credit_notes\"), \"invoices\" AS (SELECT \"invoices\".\"invoice_key\" AS \"invoice_key\", \"invoices\".\"client_key\" AS \"client_key\", \"invoices\".\"payment_state\" AS \"payment_state\", \"invoices\".\"placed_at\" AS \"placed_at\", \"invoices\".\"gross_major\" AS \"gross_major\" FROM main.\"invoices\"),  refund_totals AS (\n  SELECT invoice_key, SUM(CAST(REPLACE(amount_major, '.', '') AS INTEGER)) AS refunded_cents\n  FROM credit_notes\n  WHERE state = 'succeeded'\n  GROUP BY invoice_key\n), customer_totals AS (\n  SELECT i.client_key,\n         SUM(CAST(REPLACE(i.gross_major, '.', '') AS INTEGER) - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM invoices AS i\n  LEFT JOIN refund_totals AS r ON r.invoice_key = i.invoice_key\n  WHERE i.payment_state = 'paid'\n    AND i.placed_at >= :start\n    AND i.placed_at < :end\n  GROUP BY i.client_key\n)\nSELECT c.client_key AS customer_id,\n       CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM clients AS c\nLEFT JOIN customer_totals AS t ON t.client_key = c.client_key\nORDER BY c.client_key ASC",
+      "parameters": {
+        "start": "2027-12-26T15:32:16",
+        "end": "2028-01-28T15:32:16"
+      },
+      "snapshot_sha256": "6c7e44250db26690ac258d57358c78b4dd918a470e4b46988f169515e2e5d1c9",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.5214325000415556,
+        "elapsed_seconds": 0.5214343999978155,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.5214325000415556,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 5.400041118264198e-06,
+            "elapsed_seconds": 0.0009579999605193734
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.0014067000010982156,
+            "elapsed_seconds": 0.5199988000094891,
+            "worker": {
+              "sql_elapsed_seconds": 0.0013184930139686912,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5196657000342384,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.5214109999942593,
+            "elapsed_seconds": 2.2199994418770075e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00012199999764561653,
+      "fatal": false,
+      "index": 8,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "prefix_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_09",
+      "family": "inventory",
+      "rule": "base",
+      "rename_kind": "v1",
+      "arm": "updated",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "snapshots": "snapshots",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "snapshots": {
+            "snapshot_id": "snapshot_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "observed_at": "observed_at",
+            "sequence": "sequence",
+            "on_hand": "on_hand"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "6f5fa1cb525ecb37ccf6a57f4eed7f5277fd39ab26f17bf1828dfbbbb27de709",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"snapshots\" AS (SELECT \"snapshots\".\"snapshot_id\" AS \"snapshot_id\", \"snapshots\".\"sku\" AS \"sku\", \"snapshots\".\"warehouse\" AS \"warehouse\", \"snapshots\".\"observed_at\" AS \"observed_at\", \"snapshots\".\"sequence\" AS \"sequence\", \"snapshots\".\"on_hand\" AS \"on_hand\" FROM main.\"snapshots\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2028-09-18T06:08:21"
+      },
+      "snapshot_sha256": "5219bcb11c66e896222d0423688b519e9812b2d72bb0772d17f916afa0c7dbb7",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.5255876999581233,
+        "elapsed_seconds": 0.5255893999710679,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.5255876999581233,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 5.199981387704611e-06,
+            "elapsed_seconds": 0.001050200022291392
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.0013648999738506973,
+            "elapsed_seconds": 0.5241820000228472,
+            "worker": {
+              "sql_elapsed_seconds": 0.000531934987520799,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5239696000353433,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.52555239998037,
+            "elapsed_seconds": 3.589998232200742e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.0002337999758310616,
+      "fatal": false,
+      "index": 9,
+      "layout": "v1",
+      "rename": "identity",
+      "bucket": "repeat",
+      "occurrence": 2
+    },
+    {
+      "case": "task_09",
+      "family": "inventory",
+      "rule": "base",
+      "rename_kind": "v1",
+      "arm": "initial",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "snapshots": "snapshots",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "snapshots": {
+            "snapshot_id": "snapshot_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "observed_at": "observed_at",
+            "sequence": "sequence",
+            "on_hand": "on_hand"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "6f5fa1cb525ecb37ccf6a57f4eed7f5277fd39ab26f17bf1828dfbbbb27de709",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"snapshots\" AS (SELECT \"snapshots\".\"snapshot_id\" AS \"snapshot_id\", \"snapshots\".\"sku\" AS \"sku\", \"snapshots\".\"warehouse\" AS \"warehouse\", \"snapshots\".\"observed_at\" AS \"observed_at\", \"snapshots\".\"sequence\" AS \"sequence\", \"snapshots\".\"on_hand\" AS \"on_hand\" FROM main.\"snapshots\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT s.on_hand FROM snapshots AS s WHERE s.sku = p.sku AND s.warehouse = p.warehouse AND s.observed_at <= :cutoff ORDER BY s.observed_at DESC, s.sequence DESC LIMIT 1), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2028-09-18T06:08:21"
+      },
+      "snapshot_sha256": "5219bcb11c66e896222d0423688b519e9812b2d72bb0772d17f916afa0c7dbb7",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.5278893000213429,
+        "elapsed_seconds": 0.5278914000373334,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.5278893000213429,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 5.800044164061546e-06,
+            "elapsed_seconds": 0.0011312999995425344
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.0014067000010982156,
+            "elapsed_seconds": 0.5264422000036575,
+            "worker": {
+              "sql_elapsed_seconds": 0.0005117649852763861,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5262435000040568,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.5278534000390209,
+            "elapsed_seconds": 3.679998917505145e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00012989999959245324,
+      "fatal": false,
+      "index": 9,
+      "layout": "v1",
+      "rename": "identity",
+      "bucket": "repeat",
+      "occurrence": 2
+    },
+    {
+      "case": "task_10",
+      "family": "revenue",
+      "rule": "changed",
+      "rename_kind": "v1",
+      "arm": "updated",
+      "route": "builder",
+      "verified": true,
+      "hit": false,
+      "map_hit": false,
+      "mapping": {
+        "tables": {
+          "customers": "customers",
+          "orders": "orders",
+          "refunds": "refunds"
+        },
+        "columns": {
+          "customers": {
+            "customer_id": "customer_id",
+            "name": "name"
+          },
+          "orders": {
+            "order_id": "order_id",
+            "customer_id": "customer_id",
+            "state": "state",
+            "ordered_at": "ordered_at",
+            "gross_cents": "gross_cents"
+          },
+          "refunds": {
+            "refund_id": "refund_id",
+            "order_id": "order_id",
+            "state": "state",
+            "created_at": "created_at",
+            "cents": "cents"
+          }
+        }
+      },
+      "policy_context_key": "2be7fbed550cb0ad4d13a199ea6f2aee51ee3f5ff3ee6585224e7682a1419941",
+      "errors": [],
+      "canonical_sql": "WITH refund_totals AS (SELECT order_id, SUM(cents) AS refunded_cents FROM refunds WHERE state = 'succeeded' AND created_at < :end GROUP BY order_id), customer_totals AS (SELECT o.customer_id, SUM(o.gross_cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM orders AS o LEFT JOIN refund_totals AS r ON r.order_id = o.order_id WHERE o.state = 'paid' AND o.ordered_at >= :start AND o.ordered_at < :end GROUP BY o.customer_id) SELECT c.customer_id AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM customers AS c LEFT JOIN customer_totals AS t ON t.customer_id = c.customer_id ORDER BY c.customer_id ASC",
+      "physical_sql": "WITH \"customers\" AS (SELECT \"customers\".\"customer_id\" AS \"customer_id\", \"customers\".\"name\" AS \"name\" FROM main.\"customers\"), \"orders\" AS (SELECT \"orders\".\"order_id\" AS \"order_id\", \"orders\".\"customer_id\" AS \"customer_id\", \"orders\".\"state\" AS \"state\", \"orders\".\"ordered_at\" AS \"ordered_at\", \"orders\".\"gross_cents\" AS \"gross_cents\" FROM main.\"orders\"), \"refunds\" AS (SELECT \"refunds\".\"refund_id\" AS \"refund_id\", \"refunds\".\"order_id\" AS \"order_id\", \"refunds\".\"state\" AS \"state\", \"refunds\".\"created_at\" AS \"created_at\", \"refunds\".\"cents\" AS \"cents\" FROM main.\"refunds\"),  refund_totals AS (SELECT order_id, SUM(cents) AS refunded_cents FROM refunds WHERE state = 'succeeded' AND created_at < :end GROUP BY order_id), customer_totals AS (SELECT o.customer_id, SUM(o.gross_cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM orders AS o LEFT JOIN refund_totals AS r ON r.order_id = o.order_id WHERE o.state = 'paid' AND o.ordered_at >= :start AND o.ordered_at < :end GROUP BY o.customer_id) SELECT c.customer_id AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM customers AS c LEFT JOIN customer_totals AS t ON t.customer_id = c.customer_id ORDER BY c.customer_id ASC",
+      "parameters": {
+        "start": "2027-05-23T03:55:48",
+        "end": "2027-06-21T03:55:48"
+      },
+      "snapshot_sha256": "450eedb73073bf7dc2b0a54d874ebbea9b7e242a49cd99bad8d544ad07d9c746",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.9931533000199124,
+        "elapsed_seconds": 0.9931554000359029,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.9931533000199124,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 6.400048732757568e-06,
+            "elapsed_seconds": 0.0007799000013619661
+          },
+          {
+            "operation": "infer_and_check_mapping",
+            "status": "ok",
+            "started_seconds": 0.0008483999990858138,
+            "elapsed_seconds": 0.00031890004174783826
+          },
+          {
+            "operation": "build_query",
+            "status": "ok",
+            "started_seconds": 0.0012454999960027635,
+            "elapsed_seconds": 0.4639325000462122
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.4652990000322461,
+            "elapsed_seconds": 0.5278182000038214,
+            "worker": {
+              "sql_elapsed_seconds": 0.0012958100123796612,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5276271000038832,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.9931231000227854,
+            "elapsed_seconds": 3.0800001695752144e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.0001154000055976212,
+      "fatal": false,
+      "index": 10,
+      "layout": "v1",
+      "rename": "identity",
+      "bucket": "uncovered_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_10",
+      "family": "revenue",
+      "rule": "changed",
+      "rename_kind": "v1",
+      "arm": "initial",
+      "route": "builder",
+      "verified": true,
+      "hit": false,
+      "map_hit": false,
+      "mapping": {
+        "tables": {
+          "customers": "customers",
+          "orders": "orders",
+          "refunds": "refunds"
+        },
+        "columns": {
+          "customers": {
+            "customer_id": "customer_id",
+            "name": "name"
+          },
+          "orders": {
+            "order_id": "order_id",
+            "customer_id": "customer_id",
+            "state": "state",
+            "ordered_at": "ordered_at",
+            "gross_cents": "gross_cents"
+          },
+          "refunds": {
+            "refund_id": "refund_id",
+            "order_id": "order_id",
+            "state": "state",
+            "created_at": "created_at",
+            "cents": "cents"
+          }
+        }
+      },
+      "policy_context_key": "2be7fbed550cb0ad4d13a199ea6f2aee51ee3f5ff3ee6585224e7682a1419941",
+      "errors": [],
+      "canonical_sql": "WITH refund_totals AS (SELECT order_id, SUM(cents) AS refunded_cents FROM refunds WHERE state = 'succeeded' AND created_at < :end GROUP BY order_id), customer_totals AS (SELECT o.customer_id, SUM(o.gross_cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM orders AS o LEFT JOIN refund_totals AS r ON r.order_id = o.order_id WHERE o.state = 'paid' AND o.ordered_at >= :start AND o.ordered_at < :end GROUP BY o.customer_id) SELECT c.customer_id AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM customers AS c LEFT JOIN customer_totals AS t ON t.customer_id = c.customer_id ORDER BY c.customer_id ASC",
+      "physical_sql": "WITH \"customers\" AS (SELECT \"customers\".\"customer_id\" AS \"customer_id\", \"customers\".\"name\" AS \"name\" FROM main.\"customers\"), \"orders\" AS (SELECT \"orders\".\"order_id\" AS \"order_id\", \"orders\".\"customer_id\" AS \"customer_id\", \"orders\".\"state\" AS \"state\", \"orders\".\"ordered_at\" AS \"ordered_at\", \"orders\".\"gross_cents\" AS \"gross_cents\" FROM main.\"orders\"), \"refunds\" AS (SELECT \"refunds\".\"refund_id\" AS \"refund_id\", \"refunds\".\"order_id\" AS \"order_id\", \"refunds\".\"state\" AS \"state\", \"refunds\".\"created_at\" AS \"created_at\", \"refunds\".\"cents\" AS \"cents\" FROM main.\"refunds\"),  refund_totals AS (SELECT order_id, SUM(cents) AS refunded_cents FROM refunds WHERE state = 'succeeded' AND created_at < :end GROUP BY order_id), customer_totals AS (SELECT o.customer_id, SUM(o.gross_cents - COALESCE(r.refunded_cents, 0)) AS net_cents FROM orders AS o LEFT JOIN refund_totals AS r ON r.order_id = o.order_id WHERE o.state = 'paid' AND o.ordered_at >= :start AND o.ordered_at < :end GROUP BY o.customer_id) SELECT c.customer_id AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents FROM customers AS c LEFT JOIN customer_totals AS t ON t.customer_id = c.customer_id ORDER BY c.customer_id ASC",
+      "parameters": {
+        "start": "2027-05-23T03:55:48",
+        "end": "2027-06-21T03:55:48"
+      },
+      "snapshot_sha256": "450eedb73073bf7dc2b0a54d874ebbea9b7e242a49cd99bad8d544ad07d9c746",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.9728643000125885,
+        "elapsed_seconds": 0.9728659999673255,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.9728643000125885,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 6.89999433234334e-06,
+            "elapsed_seconds": 0.0013184999697841704
+          },
+          {
+            "operation": "infer_and_check_mapping",
+            "status": "ok",
+            "started_seconds": 0.0014069000026211143,
+            "elapsed_seconds": 0.0003923999611288309
+          },
+          {
+            "operation": "build_query",
+            "status": "ok",
+            "started_seconds": 0.0018665000097826123,
+            "elapsed_seconds": 0.4758773999637924
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.47793280001496896,
+            "elapsed_seconds": 0.49490759999025613,
+            "worker": {
+              "sql_elapsed_seconds": 0.0009915340051520616,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.4947710999986157,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.9728445999789983,
+            "elapsed_seconds": 2.0200037397444248e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00010789994848892093,
+      "fatal": false,
+      "index": 10,
+      "layout": "v1",
+      "rename": "identity",
+      "bucket": "uncovered_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_11",
+      "family": "inventory",
+      "rule": "base",
+      "rename_kind": "v3",
+      "arm": "updated",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "stock_events": "stock_events",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "stock_events": {
+            "event_id": "event_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "event_at": "event_at",
+            "sequence": "sequence",
+            "delta_units": "delta_units"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "85424dc06be5bd25aac41a4690ccfc8646fb3ce4bf80ecb535f4754378458727",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"stock_events\" AS (SELECT \"stock_events\".\"event_id\" AS \"event_id\", \"stock_events\".\"sku\" AS \"sku\", \"stock_events\".\"warehouse\" AS \"warehouse\", \"stock_events\".\"event_at\" AS \"event_at\", \"stock_events\".\"sequence\" AS \"sequence\", \"stock_events\".\"delta_units\" AS \"delta_units\" FROM main.\"stock_events\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2028-07-04T18:06:22"
+      },
+      "snapshot_sha256": "78a317f57baa893d6aa853809a3c0c0196f3d9c185cfce290246ba4bed7e7a4f",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.4840484000160359,
+        "elapsed_seconds": 0.48405029997229576,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.4840484000160359,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 5.699985194951296e-06,
+            "elapsed_seconds": 0.0010974000324495137
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.001367799995932728,
+            "elapsed_seconds": 0.48264459997881204,
+            "worker": {
+              "sql_elapsed_seconds": 0.0004849570104852319,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.48246929998276755,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.4840167000074871,
+            "elapsed_seconds": 3.2400013878941536e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00011419999646022916,
+      "fatal": false,
+      "index": 11,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "prefix_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_11",
+      "family": "inventory",
+      "rule": "base",
+      "rename_kind": "v3",
+      "arm": "initial",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "stock_events": "stock_events",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "stock_events": {
+            "event_id": "event_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "event_at": "event_at",
+            "sequence": "sequence",
+            "delta_units": "delta_units"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "85424dc06be5bd25aac41a4690ccfc8646fb3ce4bf80ecb535f4754378458727",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"stock_events\" AS (SELECT \"stock_events\".\"event_id\" AS \"event_id\", \"stock_events\".\"sku\" AS \"sku\", \"stock_events\".\"warehouse\" AS \"warehouse\", \"stock_events\".\"event_at\" AS \"event_at\", \"stock_events\".\"sequence\" AS \"sequence\", \"stock_events\".\"delta_units\" AS \"delta_units\" FROM main.\"stock_events\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2028-07-04T18:06:22"
+      },
+      "snapshot_sha256": "78a317f57baa893d6aa853809a3c0c0196f3d9c185cfce290246ba4bed7e7a4f",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.5005486999871209,
+        "elapsed_seconds": 0.5005508000031114,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.5005486999871209,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 5.499983672052622e-06,
+            "elapsed_seconds": 0.0009335000067949295
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.0013069999986328185,
+            "elapsed_seconds": 0.4991980000049807,
+            "worker": {
+              "sql_elapsed_seconds": 0.0004366939829196781,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.49898790003499016,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.5005109999910928,
+            "elapsed_seconds": 3.850000211969018e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00011930003529414535,
+      "fatal": false,
+      "index": 11,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "prefix_first",
+      "occurrence": 1
+    },
+    {
+      "case": "task_12",
+      "family": "inventory",
+      "rule": "changed",
+      "rename_kind": "v3",
+      "arm": "updated",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "stock_events": "stock_events",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "stock_events": {
+            "event_id": "event_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "event_at": "event_at",
+            "sequence": "sequence",
+            "delta_units": "delta_units"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"stock_events\" AS (SELECT \"stock_events\".\"event_id\" AS \"event_id\", \"stock_events\".\"sku\" AS \"sku\", \"stock_events\".\"warehouse\" AS \"warehouse\", \"stock_events\".\"event_at\" AS \"event_at\", \"stock_events\".\"sequence\" AS \"sequence\", \"stock_events\".\"delta_units\" AS \"delta_units\" FROM main.\"stock_events\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2028-02-11T13:37:35"
+      },
+      "snapshot_sha256": "0f7a41dd76b677046ccbe08fc901038a55f8d3f8c84753c8c1c687b8e4ca0e19",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.49707939999643713,
+        "elapsed_seconds": 0.4970814000116661,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.49707939999643713,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 6.100046448409557e-06,
+            "elapsed_seconds": 0.0010986999841406941
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.0014589999918825924,
+            "elapsed_seconds": 0.4955506000551395,
+            "worker": {
+              "sql_elapsed_seconds": 0.0008329399861395359,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.4953331999713555,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.4970150000299327,
+            "elapsed_seconds": 6.499997107312083e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 0.00014240003656595945,
+      "fatal": false,
+      "index": 12,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "repeat",
+      "occurrence": 3
+    },
+    {
+      "case": "task_12",
+      "family": "inventory",
+      "rule": "changed",
+      "rename_kind": "v3",
+      "arm": "initial",
+      "route": "cache",
+      "verified": true,
+      "hit": true,
+      "map_hit": true,
+      "mapping": {
+        "tables": {
+          "reservations": "reservations",
+          "stock_events": "stock_events",
+          "tracked_pairs": "tracked_pairs"
+        },
+        "columns": {
+          "reservations": {
+            "reservation_id": "reservation_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "quantity": "quantity",
+            "created_at": "created_at",
+            "released_at": "released_at"
+          },
+          "stock_events": {
+            "event_id": "event_id",
+            "sku": "sku",
+            "warehouse": "warehouse",
+            "event_at": "event_at",
+            "sequence": "sequence",
+            "delta_units": "delta_units"
+          },
+          "tracked_pairs": {
+            "sku": "sku",
+            "warehouse": "warehouse"
+          }
+        }
+      },
+      "policy_context_key": "a37d757b634c76318c75fce18946588b5c017f24f8135cb7de0f2ab14d8ce056",
+      "errors": [],
+      "canonical_sql": "SELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "physical_sql": "WITH \"reservations\" AS (SELECT \"reservations\".\"reservation_id\" AS \"reservation_id\", \"reservations\".\"sku\" AS \"sku\", \"reservations\".\"warehouse\" AS \"warehouse\", \"reservations\".\"quantity\" AS \"quantity\", \"reservations\".\"created_at\" AS \"created_at\", \"reservations\".\"released_at\" AS \"released_at\" FROM main.\"reservations\"), \"stock_events\" AS (SELECT \"stock_events\".\"event_id\" AS \"event_id\", \"stock_events\".\"sku\" AS \"sku\", \"stock_events\".\"warehouse\" AS \"warehouse\", \"stock_events\".\"event_at\" AS \"event_at\", \"stock_events\".\"sequence\" AS \"sequence\", \"stock_events\".\"delta_units\" AS \"delta_units\" FROM main.\"stock_events\"), \"tracked_pairs\" AS (SELECT \"tracked_pairs\".\"sku\" AS \"sku\", \"tracked_pairs\".\"warehouse\" AS \"warehouse\" FROM main.\"tracked_pairs\")\nSELECT p.sku AS sku, p.warehouse AS warehouse, CAST(COALESCE((SELECT SUM(e.delta_units) FROM stock_events AS e WHERE e.sku = p.sku AND e.warehouse = p.warehouse AND e.event_at <= :cutoff), 0) - COALESCE((SELECT SUM(r.quantity) FROM reservations AS r WHERE r.sku = p.sku AND r.warehouse = p.warehouse AND r.created_at <= :cutoff AND (r.released_at IS NULL OR r.released_at > :cutoff)), 0) AS INTEGER) AS quantity FROM tracked_pairs AS p ORDER BY p.sku ASC, p.warehouse ASC",
+      "parameters": {
+        "cutoff": "2028-02-11T13:37:35"
+      },
+      "snapshot_sha256": "0f7a41dd76b677046ccbe08fc901038a55f8d3f8c84753c8c1c687b8e4ca0e19",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "measurement": {
+        "witness_found": true,
+        "time_to_witness_seconds": 0.5307088000117801,
+        "elapsed_seconds": 0.5307102000224404,
+        "budget_seconds": 180.0,
+        "capped_solve_seconds": 0.5307088000117801,
+        "primitive_counts": {
+          "inspect": 1,
+          "execute": 1,
+          "verify": 1
+        },
+        "sqlite_statements": 5,
+        "connections_opened": 2,
+        "events": [
+          {
+            "operation": "inspect",
+            "status": "ok",
+            "started_seconds": 4.400033503770828e-06,
+            "elapsed_seconds": 0.0007858999888412654
+          },
+          {
+            "operation": "execute",
+            "status": "ok",
+            "started_seconds": 0.0011826999834738672,
+            "elapsed_seconds": 0.5294900000444613,
+            "worker": {
+              "sql_elapsed_seconds": 0.0006839440029580146,
+              "sql_statements": 1,
+              "connections_opened": 1,
+              "elapsed_seconds": 0.5293562999577262,
+              "worker_status": "ok"
+            }
+          },
+          {
+            "operation": "verify",
+            "status": "ok",
+            "started_seconds": 0.5306760999956168,
+            "elapsed_seconds": 3.320001997053623e-05
+          }
+        ]
+      },
+      "cache_maintenance_seconds": 8.11999780125916e-05,
+      "fatal": false,
+      "index": 12,
+      "layout": "v3",
+      "rename": "identity",
+      "bucket": "repeat",
+      "occurrence": 3
+    }
+  ],
+  "totals": {
+    "initial": {
+      "tasks": 12,
+      "verified": 12,
+      "api_calls": 2,
+      "evaluation_seconds": 20.739267499942798,
+      "incremental_update_seconds": 0,
+      "decision_seconds": 20.739267499942798,
+      "total_seconds": 35.811454199953005,
+      "total_tokens": 8442
+    },
+    "updated": {
+      "tasks": 12,
+      "verified": 12,
+      "api_calls": 0,
+      "evaluation_seconds": 7.892340900201816,
+      "incremental_update_seconds": 27.5487755999784,
+      "decision_seconds": 35.441116500180215,
+      "total_seconds": 50.51330320019042,
+      "total_tokens": 0
+    }
+  },
+  "by_bucket": {
+    "prefix_first": {
+      "initial": {
+        "tasks": 4,
+        "verified": 4,
+        "api_calls": 0,
+        "evaluation_seconds": 2.003552599984687
+      },
+      "updated": {
+        "tasks": 4,
+        "verified": 4,
+        "api_calls": 0,
+        "evaluation_seconds": 1.9696574000408873
+      }
+    },
+    "uncovered_first": {
+      "initial": {
+        "tasks": 4,
+        "verified": 4,
+        "api_calls": 2,
+        "evaluation_seconds": 16.644622799940407
+      },
+      "updated": {
+        "tasks": 4,
+        "verified": 4,
+        "api_calls": 0,
+        "evaluation_seconds": 3.8839881001622416
+      }
+    },
+    "repeat": {
+      "initial": {
+        "tasks": 4,
+        "verified": 4,
+        "api_calls": 0,
+        "evaluation_seconds": 2.091092100017704
+      },
+      "updated": {
+        "tasks": 4,
+        "verified": 4,
+        "api_calls": 0,
+        "evaluation_seconds": 2.038695399998687
+      }
+    }
+  },
+  "pairs": [
+    {
+      "index": 1,
+      "case": "task_01",
+      "family": "revenue",
+      "layout": "v3",
+      "rule": "changed",
+      "bucket": "uncovered_first",
+      "initial_route": "dynamic",
+      "initial_api_calls": 1,
+      "initial_verified": true,
+      "updated_route": "builder",
+      "updated_api_calls": 0,
+      "updated_verified": true,
+      "calls_saved": 1,
+      "seconds_saved": 9.55120809993241,
+      "additional_direct_coverage": true
+    },
+    {
+      "index": 2,
+      "case": "task_02",
+      "family": "revenue",
+      "layout": "v3",
+      "rule": "changed",
+      "bucket": "repeat",
+      "initial_route": "cache",
+      "initial_api_calls": 0,
+      "initial_verified": true,
+      "updated_route": "cache",
+      "updated_api_calls": 0,
+      "updated_verified": true,
+      "calls_saved": 0,
+      "seconds_saved": 0.02790139993885532,
+      "additional_direct_coverage": false
+    },
+    {
+      "index": 3,
+      "case": "task_03",
+      "family": "inventory",
+      "layout": "v3",
+      "rule": "changed",
+      "bucket": "uncovered_first",
+      "updated_route": "builder",
+      "updated_api_calls": 0,
+      "updated_verified": true,
+      "initial_route": "dynamic",
+      "initial_api_calls": 1,
+      "initial_verified": true,
+      "calls_saved": 1,
+      "seconds_saved": 3.1237883999710903,
+      "additional_direct_coverage": true
+    },
+    {
+      "index": 4,
+      "case": "task_04",
+      "family": "revenue",
+      "layout": "v2",
+      "rule": "base",
+      "bucket": "prefix_first",
+      "updated_route": "cache",
+      "updated_api_calls": 0,
+      "updated_verified": true,
+      "initial_route": "cache",
+      "initial_api_calls": 0,
+      "initial_verified": true,
+      "calls_saved": 0,
+      "seconds_saved": 0.01557749998755753,
+      "additional_direct_coverage": false
+    },
+    {
+      "index": 5,
+      "case": "task_05",
+      "family": "inventory",
+      "layout": "v1",
+      "rule": "base",
+      "bucket": "prefix_first",
+      "initial_route": "cache",
+      "initial_api_calls": 0,
+      "initial_verified": true,
+      "updated_route": "cache",
+      "updated_api_calls": 0,
+      "updated_verified": true,
+      "calls_saved": 0,
+      "seconds_saved": 0.019748699967749417,
+      "additional_direct_coverage": false
+    },
+    {
+      "index": 6,
+      "case": "task_06",
+      "family": "inventory",
+      "layout": "v3",
+      "rule": "changed",
+      "bucket": "repeat",
+      "initial_route": "cache",
+      "initial_api_calls": 0,
+      "initial_verified": true,
+      "updated_route": "cache",
+      "updated_api_calls": 0,
+      "updated_verified": true,
+      "calls_saved": 0,
+      "seconds_saved": -0.01127059996360913,
+      "additional_direct_coverage": false
+    },
+    {
+      "index": 7,
+      "case": "task_07",
+      "family": "inventory",
+      "layout": "v1",
+      "rule": "changed",
+      "bucket": "uncovered_first",
+      "initial_route": "builder",
+      "initial_api_calls": 0,
+      "initial_verified": true,
+      "updated_route": "builder",
+      "updated_api_calls": 0,
+      "updated_verified": true,
+      "calls_saved": 0,
+      "seconds_saved": 0.10593469993909821,
+      "additional_direct_coverage": false
+    },
+    {
+      "index": 8,
+      "case": "task_08",
+      "family": "revenue",
+      "layout": "v3",
+      "rule": "base",
+      "bucket": "prefix_first",
+      "initial_route": "cache",
+      "initial_api_calls": 0,
+      "initial_verified": true,
+      "updated_route": "cache",
+      "updated_api_calls": 0,
+      "updated_verified": true,
+      "calls_saved": 0,
+      "seconds_saved": -0.01793640002142638,
+      "additional_direct_coverage": false
+    },
+    {
+      "index": 9,
+      "case": "task_09",
+      "family": "inventory",
+      "layout": "v1",
+      "rule": "base",
+      "bucket": "repeat",
+      "updated_route": "cache",
+      "updated_api_calls": 0,
+      "updated_verified": true,
+      "initial_route": "cache",
+      "initial_api_calls": 0,
+      "initial_verified": true,
+      "calls_saved": 0,
+      "seconds_saved": 0.002197700086981058,
+      "additional_direct_coverage": false
+    },
+    {
+      "index": 10,
+      "case": "task_10",
+      "family": "revenue",
+      "layout": "v1",
+      "rule": "changed",
+      "bucket": "uncovered_first",
+      "updated_route": "builder",
+      "updated_api_calls": 0,
+      "updated_verified": true,
+      "initial_route": "builder",
+      "initial_api_calls": 0,
+      "initial_verified": true,
+      "calls_saved": 0,
+      "seconds_saved": -0.02029650006443262,
+      "additional_direct_coverage": false
+    },
+    {
+      "index": 11,
+      "case": "task_11",
+      "family": "inventory",
+      "layout": "v3",
+      "rule": "base",
+      "bucket": "prefix_first",
+      "updated_route": "cache",
+      "updated_api_calls": 0,
+      "updated_verified": true,
+      "initial_route": "cache",
+      "initial_api_calls": 0,
+      "initial_verified": true,
+      "calls_saved": 0,
+      "seconds_saved": 0.016505400009918958,
+      "additional_direct_coverage": false
+    },
+    {
+      "index": 12,
+      "case": "task_12",
+      "family": "inventory",
+      "layout": "v3",
+      "rule": "changed",
+      "bucket": "repeat",
+      "updated_route": "cache",
+      "updated_api_calls": 0,
+      "updated_verified": true,
+      "initial_route": "cache",
+      "initial_api_calls": 0,
+      "initial_verified": true,
+      "calls_saved": 0,
+      "seconds_saved": 0.03356819995678961,
+      "additional_direct_coverage": false
+    }
+  ],
+  "cumulative": [
+    {
+      "initial": 10.530110699939542,
+      "updated": 28.52767819998553,
+      "index": 1,
+      "case": "task_01",
+      "updated_minus_initial_seconds": 17.99756750004599
+    },
+    {
+      "initial": 11.059302099922206,
+      "updated": 29.02896820002934,
+      "index": 2,
+      "case": "task_02",
+      "updated_minus_initial_seconds": 17.969666100107133
+    },
+    {
+      "initial": 15.151198499952443,
+      "updated": 29.997076200088486,
+      "index": 3,
+      "case": "task_03",
+      "updated_minus_initial_seconds": 14.845877700136043
+    },
+    {
+      "initial": 15.631631699914578,
+      "updated": 30.461931900063064,
+      "index": 4,
+      "case": "task_04",
+      "updated_minus_initial_seconds": 14.830300200148486
+    },
+    {
+      "initial": 16.15046499989694,
+      "updated": 30.961016500077676,
+      "index": 5,
+      "case": "task_05",
+      "updated_minus_initial_seconds": 14.810551500180736
+    },
+    {
+      "initial": 16.65355649992125,
+      "updated": 31.475378600065596,
+      "index": 6,
+      "case": "task_06",
+      "updated_minus_initial_seconds": 14.821822100144345
+    },
+    {
+      "initial": 17.703199999930803,
+      "updated": 32.41908740013605,
+      "index": 7,
+      "case": "task_07",
+      "updated_minus_initial_seconds": 14.715887400205247
+    },
+    {
+      "initial": 18.206818099948578,
+      "updated": 32.94064190017525,
+      "index": 8,
+      "case": "task_08",
+      "updated_minus_initial_seconds": 14.733823800226673
+    },
+    {
+      "initial": 18.734837299969513,
+      "updated": 33.466463400109205,
+      "index": 9,
+      "case": "task_09",
+      "updated_minus_initial_seconds": 14.731626100139692
+    },
+    {
+      "initial": 19.70780949993059,
+      "updated": 34.459732100134715,
+      "index": 10,
+      "case": "task_10",
+      "updated_minus_initial_seconds": 14.751922600204125
+    },
+    {
+      "initial": 20.208477499953005,
+      "updated": 34.94389470014721,
+      "index": 11,
+      "case": "task_11",
+      "updated_minus_initial_seconds": 14.735417200194206
+    },
+    {
+      "initial": 20.739267499942798,
+      "updated": 35.441116500180215,
+      "index": 12,
+      "case": "task_12",
+      "updated_minus_initial_seconds": 14.701849000237416
+    }
+  ],
+  "decision_check": {
+    "choice": "initial",
+    "actual_lowest_time_arm": "initial",
+    "chosen_minus_alternative_seconds": -14.701849000237416,
+    "realized_solve_seconds_saved": 12.846926599740982,
+    "projected_saving_for_draw_seconds": 6.481649000023026,
+    "eligible_distinct": 2,
+    "observed_additional_direct_cases": [
+      "task_01",
+      "task_03"
+    ],
+    "correct_on_all_tasks": true
+  }
+}

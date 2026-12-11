@@ -1,0 +1,64 @@
+{
+  "attempt": 1,
+  "status": "verified",
+  "transport": {
+    "api_request_attempts": 1,
+    "usage": null,
+    "started_at_utc": "2026-11-18T08:40:48.733834+00:00",
+    "http_status": 200,
+    "request_id": "req_bc6eb3a0f91a43c1bbf0b562ca55b7ff",
+    "transport_status": "response_received",
+    "wall_seconds": 3.9219999999622814,
+    "finished_at_utc": "2026-11-18T08:40:52.655235+00:00",
+    "call_elapsed_seconds": 3.9219999999622814,
+    "requested_timeout_seconds": 80.0
+  },
+  "metadata": {
+    "id": "resp_02665d79cf4374da016afd64962e2887d0a80eef4dc597dd6e",
+    "model": "gpt-6.1-sol",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 868,
+      "input_tokens_details": {
+        "cache_write_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 0
+        },
+        "cached_tokens": 0
+      },
+      "output_tokens": 202,
+      "output_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "total_tokens": 1070
+    },
+    "incomplete_details": null,
+    "error": null,
+    "created_at": 1794991254,
+    "refusals": []
+  },
+  "usage": {
+    "input_tokens": 868,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 202,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 1070
+  },
+  "query": {
+    "sql": "WITH refund_totals AS (\n  SELECT order_id, SUM(cents) AS refunded_cents\n  FROM refunds\n  WHERE state = 'succeeded'\n  GROUP BY order_id\n), customer_totals AS (\n  SELECT o.customer_id, SUM(o.gross_cents - COALESCE(r.refunded_cents, 0)) AS net_cents\n  FROM orders AS o\n  LEFT JOIN refund_totals AS r ON r.order_id = o.order_id\n  WHERE o.state = 'paid'\n    AND o.ordered_at >= :start\n    AND o.ordered_at < :end\n  GROUP BY o.customer_id\n)\nSELECT c.customer_id AS customer_id, CAST(COALESCE(t.net_cents, 0) AS INTEGER) AS net_cents\nFROM customers AS c\nLEFT JOIN customer_totals AS t ON t.customer_id = c.customer_id\nORDER BY c.customer_id ASC",
+    "parameters": {
+      "start": "2026-10-01T00:00:00",
+      "end": "2026-11-01T00:00:00"
+    }
+  }
+}

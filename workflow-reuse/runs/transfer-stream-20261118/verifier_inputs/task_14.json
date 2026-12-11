@@ -1,0 +1,106 @@
+{
+  "request": {
+    "report_kind": "inventory_at_cutoff",
+    "parameters": {
+      "cutoff": "2027-09-30T13:37:23"
+    },
+    "rules": {
+      "metric": "available",
+      "missing_snapshot": 0,
+      "latest_order": [
+        "observed_at",
+        "sequence"
+      ],
+      "active_reservations": "created_at<=cutoff and (released_at is null or released_at>cutoff)"
+    },
+    "description": "Report every listed SKU/warehouse pair at cutoff. For snapshot storage, choose the latest snapshot with timestamp <= cutoff separately for each pair; greatest sequence breaks equal-timestamp ties. For event storage, sum all changes with timestamp <= cutoff from an initial zero. Missing stock is zero. metric=on_hand reports that stock; metric=available subtracts reservations created at or before cutoff and not yet released at cutoff (NULL release or release strictly after cutoff). Do not clamp negative stock. Return sku (TEXT), warehouse (TEXT), quantity (INTEGER), sorted ascending by sku then warehouse. Leading zeros are significant."
+  },
+  "documentation": "rel_9d2445e854(item_code,site_code) lists every pair to report; item_code is SKU,\nsite_code is warehouse. Both keys are TEXT and leading zeros are significant.\nrel_36dfa65887(observation_key,item_code,site_code,recorded_at,revision) identifies\nstock snapshots. rel_45a4a26259(observation_key,units) contains exactly one complete\nstock level per observation. recorded_at is the snapshot timestamp; greatest revision\nbreaks timestamp ties. rel_db71bc8e52(allocation_key,item_code,site_code,units,opened_at,\nclosed_at) stores reservations. opened_at is creation time, closed_at is release time\nand can be NULL. All amounts are integer units. Timestamps are ISO-8601 in one timezone.",
+  "output_columns": [
+    "sku",
+    "warehouse",
+    "quantity"
+  ],
+  "expected_rows": [
+    [
+      "00180264",
+      "depot-44",
+      146
+    ],
+    [
+      "00180264",
+      "depot-48",
+      -16
+    ],
+    [
+      "0185656",
+      "depot-18",
+      0
+    ],
+    [
+      "0185656",
+      "depot-35",
+      124
+    ],
+    [
+      "0185656",
+      "depot-48",
+      93
+    ],
+    [
+      "029150",
+      "depot-35",
+      211
+    ],
+    [
+      "029150",
+      "depot-44",
+      0
+    ],
+    [
+      "029150",
+      "depot-48",
+      20
+    ],
+    [
+      "0366588",
+      "depot-44",
+      -18
+    ],
+    [
+      "0366588",
+      "depot-48",
+      -41
+    ],
+    [
+      "0520903",
+      "depot-18",
+      -44
+    ],
+    [
+      "0520903",
+      "depot-44",
+      230
+    ],
+    [
+      "0775288",
+      "depot-44",
+      100
+    ],
+    [
+      "0821246",
+      "depot-18",
+      152
+    ],
+    [
+      "0973168",
+      "depot-48",
+      155
+    ],
+    [
+      "180264",
+      "depot-44",
+      -10
+    ]
+  ]
+}
